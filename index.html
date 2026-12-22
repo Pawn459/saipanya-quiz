@@ -599,6 +599,39 @@
     .opt-text { flex: 1; padding-top: 2px; }
     .opt-mark { font-size: 20px; flex-shrink: 0; }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .speak-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .speak-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+    .speak-btn.speaking { background: #e0e7ff; border-color: #6366f1; color: #3730a3; }
+    .exp-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
     /* Explanation Box */
     .exp-box {
       margin-top: 18px;
@@ -760,6 +793,75 @@
       pointer-events: none;
       z-index: 1000;
     }
+
+    /* === Smart TV & One-Screen Fit Improvements === */
+    html, body { overflow-x: hidden; }
+    .app-wrap { max-width: 1040px; padding: 10px 14px 28px; }
+    .topbar { margin-bottom: 10px; }
+    .status-card { padding: 10px 14px; margin-bottom: 10px; }
+    .status-row { margin-bottom: 6px; }
+    .card { padding: 16px 18px; }
+    .q-header { margin-bottom: 8px; }
+    .q-title { margin: 0 0 10px; font-size: 18px; line-height: 1.4; }
+    .q-sub { margin: 0 0 10px; font-size: 16.5px; line-height: 1.4; }
+    .q-media { margin-bottom: 12px; }
+    .q-media img { max-height: 36vh; width: auto; max-width: 100%; object-fit: contain; }
+    .img-frame { padding: 6px; }
+    .exam-table { font-size: 14px; table-layout: auto; word-break: break-word; }
+    .exam-table th, .exam-table td { padding: 6px 8px; }
+    .quiz-footer { margin-top: 12px; padding-top: 10px; }
+    .exp-box { margin-top: 12px; padding: 12px 14px; font-size: 14.5px; line-height: 1.5; }
+    .hint-text { margin-top: 8px; }
+
+    /* 2x2 Option Grid on landscape / TV / desktop so all 4 choices fit on 1 screen! */
+    @media (min-width: 680px) {
+      .options-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .option-btn {
+        padding: 11px 14px;
+        font-size: 15.5px;
+      }
+    }
+
+    /* Extra-compact TV mode (toggleable with button in topbar) */
+    body.tv-mode { font-size: 13.5px; }
+    body.tv-mode .app-wrap { max-width: 96vw; padding: 6px 10px 14px; }
+    body.tv-mode .brand-icon { width: 34px; height: 34px; font-size: 18px; }
+    body.tv-mode .brand-title { font-size: 15px; }
+    body.tv-mode .brand-sub { font-size: 11px; }
+    body.tv-mode .topbar { margin-bottom: 6px; }
+    body.tv-mode .pill-btn { padding: 5px 10px; font-size: 12px; }
+    body.tv-mode .status-card { padding: 7px 12px; margin-bottom: 8px; border-radius: 14px; }
+    body.tv-mode .progress-text { font-size: 14px; }
+    body.tv-mode .card { padding: 12px 14px; border-radius: 16px; }
+    body.tv-mode .q-title { font-size: 15.5px; margin-bottom: 6px; line-height: 1.35; }
+    body.tv-mode .q-sub { font-size: 14.5px; margin-bottom: 6px; line-height: 1.35; }
+    body.tv-mode .q-media { margin-bottom: 8px; }
+    body.tv-mode .q-media img { max-height: 29vh; }
+    body.tv-mode .exam-table { font-size: 12.5px; }
+    body.tv-mode .exam-table th, body.tv-mode .exam-table td { padding: 4px 6px; }
+    body.tv-mode .passage-box { padding: 8px 12px; font-size: 13.5px; line-height: 1.45; }
+    body.tv-mode .stmt-box { margin-top: 6px; padding: 6px 10px; font-size: 12.5px; line-height: 1.4; }
+    body.tv-mode .options-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+    body.tv-mode .option-btn { padding: 8px 10px; font-size: 13.5px; border-radius: 12px; gap: 8px; }
+    body.tv-mode .opt-num { width: 25px; height: 25px; font-size: 12.5px; border-radius: 7px; }
+    body.tv-mode .exp-box { margin-top: 8px; padding: 9px 12px; font-size: 13px; line-height: 1.42; }
+    body.tv-mode .quiz-footer { margin-top: 8px; padding-top: 8px; }
+    body.tv-mode .btn-secondary, body.tv-mode .btn-indigo, body.tv-mode .btn-danger-soft {
+      padding: 7px 13px; font-size: 13px;
+    }
+    body.tv-mode .hint-text { display: none; }
+    body.tv-mode .tv-active-btn { background: #e0e7ff; border-color: #6366f1; color: #3730a3; }
+
+    /* Compact single-choice column when option text is very long (e.g. Q28) */
+    .options-list.single-col { grid-template-columns: 1fr !important; }
   </style>
 </head>
 <body>
@@ -775,10 +877,20 @@
           <div class="brand-sub">วิทยาศาสตร์และเทคโนโลยี ฉบับที่ 4 (ครบ 40 ข้อ)</div>
         </div>
       </button>
-      <button id="soundToggleBtn" type="button" class="pill-btn" title="เปิด/ปิดเสียงเอฟเฟกต์">
-        <span id="soundIcon">🔊</span>
-        <span id="soundLabel">เปิดเสียง</span>
-      </button>
+      <div class="header-actions">
+        <button id="tvModeBtn" type="button" class="pill-btn" title="ย่อขนาดให้พอดี 1 หน้าจอทีวี ไม่ต้องเลื่อนขึ้นลง">
+          <span id="tvModeIcon">🖥️</span>
+          <span id="tvModeLabel">โหมดจอทีวี: ปิด</span>
+        </button>
+        <button id="ttsToggleBtn" type="button" class="pill-btn" title="เปิด/ปิดเสียงอ่านคำอธิบาย">
+          <span id="ttsIcon">🗣️</span>
+          <span id="ttsLabel">อ่านเฉลย: เปิด</span>
+        </button>
+        <button id="soundToggleBtn" type="button" class="pill-btn" title="เปิด/ปิดเสียงเอฟเฟกต์">
+          <span id="soundIcon">🔊</span>
+          <span id="soundLabel">เปิดเสียง</span>
+        </button>
+      </div>
     </header>
 
     <!-- SCREEN 1: HOME -->
@@ -1723,6 +1835,98 @@
       playTone(1046.5, 0.45, 'triangle', 0.1, 0.36);
     }
 
+    // =========================================================================
+    // Thai Text-to-Speech (Web Speech API - zero external files!)
+    // =========================================================================
+    var ttsEnabled = true;
+    var ttsTimeout = null;
+    var thaiVoice = null;
+
+    function pickThaiVoice() {
+      try {
+        if (!('speechSynthesis' in window)) return null;
+        var voices = window.speechSynthesis.getVoices() || [];
+        for (var i = 0; i < voices.length; i++) {
+          if (voices[i].lang && voices[i].lang.toLowerCase().indexOf('th') === 0) {
+            return voices[i];
+          }
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    if ('speechSynthesis' in window) {
+      thaiVoice = pickThaiVoice();
+      if (window.speechSynthesis.onvoiceschanged !== undefined) {
+        window.speechSynthesis.onvoiceschanged = function() {
+          thaiVoice = pickThaiVoice();
+        };
+      }
+    }
+
+    function stopSpeech() {
+      if (ttsTimeout) { clearTimeout(ttsTimeout); ttsTimeout = null; }
+      try {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      } catch (e) {}
+    }
+
+    function cleanForSpeech(str) {
+      if (!str) return '';
+      return str
+        .replace(/<br\s*\/?>/gi, ', ')
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/•/g, ', ')
+        .replace(/\|/g, ', ')
+        .replace(/→/g, ' ไป ')
+        .replace(/\(\+\s*,\s*\+\)/g, ' ต่างฝ่ายต่างได้ประโยชน์ ')
+        .replace(/\(\+\s*,\s*0\)/g, ' ฝ่ายหนึ่งได้ประโยชน์ อีกฝ่ายไม่ได้และไม่เสียประโยชน์ ')
+        .replace(/\(\+\s*,\s*-\)/g, ' ฝ่ายหนึ่งได้ประโยชน์ อีกฝ่ายเสียประโยชน์ ')
+        .replace(/g\/cm³/g, ' กรัมต่อลูกบาศก์เซนติเมตร ')
+        .replace(/°C/g, ' องศาเซลเซียส ')
+        .replace(/ΣF/g, ' แรงลัพธ์ ')
+        .replace(/</g, ' น้อยกว่า ')
+        .replace(/\*/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function buildFeedbackSpeech(q, chosenIdx) {
+      var isRight = chosenIdx === q.answer;
+      var ansNum = q.answer + 1;
+      var ansText = cleanForSpeech(q.options[q.answer]);
+      var expText = cleanForSpeech(q.explanation);
+      if (isRight) {
+        return 'เก่งมาก คุณตอบถูก! คำตอบที่ถูกคือข้อ ' + ansNum + ' ' + ansText + '. ' + expText;
+      } else {
+        return 'รอบหน้าค่อยตอบใหม่ รอบนี้ผิด คำตอบที่ถูกคือข้อ ' + ansNum + ' ' + ansText + '. ' + expText;
+      }
+    }
+
+    function speakText(text, force) {
+      if (!force && !ttsEnabled) return;
+      stopSpeech();
+      try {
+        if (!('speechSynthesis' in window)) return;
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = 'th-TH';
+        u.rate = 0.96;
+        u.pitch = 1.02;
+        if (!thaiVoice) thaiVoice = pickThaiVoice();
+        if (thaiVoice) u.voice = thaiVoice;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function speakQuestionFeedbackDelayed(q, chosenIdx) {
+      if (!ttsEnabled) return;
+      stopSpeech();
+      var txt = buildFeedbackSpeech(q, chosenIdx);
+      ttsTimeout = setTimeout(function() {
+        speakText(txt, false);
+      }, 380);
+    }
+
     // Pure JS mini confetti (no external CDN!)
     function launchConfetti() {
       try {
@@ -1846,6 +2050,7 @@
     }
 
     function showScreen(name) {
+      stopSpeech();
       homeScreen.classList.add('hidden');
       quizScreen.classList.add('hidden');
       resultScreen.classList.add('hidden');
@@ -1886,6 +2091,32 @@
       document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
       document.getElementById('soundLabel').textContent = soundEnabled ? 'เปิดเสียง' : 'ปิดเสียง';
       if (soundEnabled) playClickSound();
+    });
+
+    var tvModeOn = false;
+    function applyTvMode(on) {
+      tvModeOn = !!on;
+      document.body.classList.toggle('tv-mode', tvModeOn);
+      var btn = document.getElementById('tvModeBtn');
+      if (btn) btn.classList.toggle('tv-active-btn', tvModeOn);
+      var lbl = document.getElementById('tvModeLabel');
+      if (lbl) lbl.textContent = tvModeOn ? 'โหมดจอทีวี: เปิด' : 'โหมดจอทีวี: ปิด';
+      try { localStorage.setItem('saipanya_tv_mode', tvModeOn ? '1' : '0'); } catch (e) {}
+    }
+    try {
+      if (localStorage.getItem('saipanya_tv_mode') === '1') applyTvMode(true);
+    } catch (e) {}
+    document.getElementById('tvModeBtn').addEventListener('click', function() {
+      applyTvMode(!tvModeOn);
+      playClickSound();
+    });
+
+    document.getElementById('ttsToggleBtn').addEventListener('click', function() {
+      ttsEnabled = !ttsEnabled;
+      document.getElementById('ttsIcon').textContent = ttsEnabled ? '🗣️' : '🔕';
+      document.getElementById('ttsLabel').textContent = ttsEnabled ? 'อ่านเฉลย: เปิด' : 'อ่านเฉลย: ปิด';
+      if (!ttsEnabled) stopSpeech();
+      else playClickSound();
     });
 
     document.getElementById('brandHomeBtn').addEventListener('click', function() {
@@ -1944,6 +2175,7 @@
           b.className = cls;
           b.textContent = idx + 1;
           b.addEventListener('click', function() {
+            stopSpeech();
             currentIndex = idx;
             playClickSound();
             renderQuestion();
@@ -2003,6 +2235,11 @@
 
       var optsEl = document.getElementById('optionsContainer');
       optsEl.innerHTML = '';
+      var hasLongOpt = false;
+      for (var li = 0; li < q.options.length; li++) {
+        if (q.options[li].length > 78) { hasLongOpt = true; break; }
+      }
+      optsEl.classList.toggle('single-col', hasLongOpt);
       var chosen = userAnswers[q.id];
       var locked = selectedMode === 'practice' && chosen !== undefined;
 
@@ -2031,8 +2268,23 @@
       if (locked) {
         var isRight = chosen === q.answer;
         expEl.className = isRight ? 'exp-box ok' : 'exp-box bad';
-        expEl.innerHTML = '<div class="exp-head">' + (isRight ? '🎉 ตอบถูกต้อง!' : '💡 ยังไม่ถูกนะ คำตอบที่ถูกคือข้อ ' + (q.answer + 1)) + '</div><div>' + q.explanation + '</div>';
+        var headText = isRight
+          ? '🎉 เก่งมาก คุณตอบถูก!'
+          : '💡 รอบหน้าค่อยตอบใหม่ รอบนี้ผิด คำตอบที่ถูกคือข้อ ' + (q.answer + 1) + ' (' + q.options[q.answer] + ')';
+        expEl.innerHTML =
+          '<div class="exp-top-row">' +
+            '<div class="exp-head" style="margin-bottom:0;">' + headText + '</div>' +
+            '<div style="display:flex;gap:6px;">' +
+              '<button type="button" id="replayExpBtn" class="speak-btn">🔊 ฟังคำอธิบาย</button>' +
+              '<button type="button" id="stopExpBtn" class="speak-btn">⏹️ หยุด</button>' +
+            '</div>' +
+          '</div>' +
+          '<div>' + q.explanation + '</div>';
         expEl.classList.remove('hidden');
+        document.getElementById('replayExpBtn').addEventListener('click', function() {
+          speakText(buildFeedbackSpeech(q, chosen), true);
+        });
+        document.getElementById('stopExpBtn').addEventListener('click', stopSpeech);
       } else {
         expEl.classList.add('hidden');
       }
@@ -2051,6 +2303,9 @@
       if (selectedMode === 'practice') {
         if (idx === q.answer) { streak++; playCorrectSound(); }
         else { streak = 0; playWrongSound(); }
+        renderQuestion();
+        speakQuestionFeedbackDelayed(q, idx);
+        return;
       } else {
         playClickSound();
       }
@@ -2070,11 +2325,11 @@
     });
 
     document.getElementById('prevBtn').addEventListener('click', function() {
-      if (currentIndex > 0) { currentIndex--; playClickSound(); renderQuestion(); }
+      if (currentIndex > 0) { stopSpeech(); currentIndex--; playClickSound(); renderQuestion(); }
     });
 
     document.getElementById('nextBtn').addEventListener('click', function() {
-      if (currentIndex < activeQuestions.length - 1) { currentIndex++; playClickSound(); renderQuestion(); }
+      if (currentIndex < activeQuestions.length - 1) { stopSpeech(); currentIndex++; playClickSound(); renderQuestion(); }
       else openSubmitModal();
     });
 
@@ -2223,9 +2478,24 @@
           (q.subText ? '<div style="font-weight:700;font-size:15.5px;margin-bottom:10px;color:#1e293b;">' + q.subText + '</div>' : '') +
           '<div style="margin-bottom:12px;">' + optsHtml + '</div>' +
           '<div class="exp-box" style="margin-top:8px;">' +
-            '<div class="exp-head" style="color:#3730a3;">💡 เหตุผลและคำอธิบาย</div>' +
+            '<div class="exp-top-row">' +
+              '<div class="exp-head" style="color:#3730a3;margin-bottom:0;">💡 เหตุผลและคำอธิบาย</div>' +
+              '<button type="button" class="speak-btn rev-speak-btn">🔊 ฟังเฉลย</button>' +
+            '</div>' +
             '<div>' + q.explanation + '</div>' +
           '</div>';
+        (function(qq, aa) {
+          var sp = card.querySelector('.rev-speak-btn');
+          if (sp) {
+            sp.addEventListener('click', function() {
+              if (aa === undefined) {
+                speakText('ข้อนี้ยังไม่ได้ตอบ คำตอบที่ถูกคือข้อ ' + (qq.answer + 1) + ' ' + cleanForSpeech(qq.options[qq.answer]) + '. ' + cleanForSpeech(qq.explanation), true);
+              } else {
+                speakText(buildFeedbackSpeech(qq, aa), true);
+              }
+            });
+          }
+        })(q, ans);
         container.appendChild(card);
       }
     }
