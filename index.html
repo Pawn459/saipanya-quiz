@@ -890,6 +890,10 @@
           <span id="tvModeIcon">🖥️</span>
           <span id="tvModeLabel">โหมดจอทีวี: ปิด</span>
         </button>
+        <button id="ttsToggleBtn" type="button" class="pill-btn" title="เปิด/ปิดเสียงอ่านคำอธิบาย">
+          <span id="ttsIcon">🗣️</span>
+          <span id="ttsLabel">อ่านเฉลย: เปิด</span>
+        </button>
         <button id="soundToggleBtn" type="button" class="pill-btn" title="เปิด/ปิดเสียงเอฟเฟกต์">
           <span id="soundIcon">🔊</span>
           <span id="soundLabel">เปิดเสียง</span>
@@ -1822,121 +1826,27 @@
         o.stop(audioCtx.currentTime + (delay || 0) + dur);
       } catch (e) {}
     }
-    // เสียงปรบมือรัว ๆ + เสียงดีใจ (Applause + Cheerful Chime)
-    function playApplause(durationSec) {
-      if (!soundEnabled) return;
-      try {
-        ensureAudio();
-        if (!audioCtx) return;
-        var dur = durationSec || 1.45;
-        var sampleRate = audioCtx.sampleRate;
-        var bufSize = Math.floor(sampleRate * dur);
-        var buf = audioCtx.createBuffer(1, bufSize, sampleRate);
-        var data = buf.getChannelData(0);
-        // Generate crisp overlapping clap bursts
-        var t = 0;
-        while (t < bufSize) {
-          var clapGap = Math.floor((0.032 + Math.random() * 0.048) * sampleRate);
-          var clapLen = Math.floor((0.025 + Math.random() * 0.03) * sampleRate);
-          var fadeEnv = t < bufSize * 0.72 ? 1.0 : Math.max(0, 1.0 - (t - bufSize * 0.72) / (bufSize * 0.28));
-          var amp = (0.35 + Math.random() * 0.45) * fadeEnv;
-          for (var j = 0; j < clapLen && (t + j) < bufSize; j++) {
-            var env = Math.pow(1 - j / clapLen, 2.2);
-            data[t + j] += (Math.random() * 2 - 1) * env * amp;
-          }
-          // Add extra overlapping hand clap for rich crowd sound
-          var off = Math.floor((0.01 + Math.random() * 0.025) * sampleRate);
-          for (var k = 0; k < clapLen && (t + off + k) < bufSize; k++) {
-            var env2 = Math.pow(1 - k / clapLen, 2.4);
-            data[t + off + k] += (Math.random() * 2 - 1) * env2 * amp * 0.75;
-          }
-          t += clapGap;
-        }
-        var src = audioCtx.createBufferSource();
-        src.buffer = buf;
-        var filter = audioCtx.createBiquadFilter();
-        filter.type = 'bandpass';
-        filter.frequency.value = 1450;
-        filter.Q.value = 0.7;
-        var gain = audioCtx.createGain();
-        gain.gain.value = 0.38;
-        src.connect(filter);
-        filter.connect(gain);
-        gain.connect(audioCtx.destination);
-        src.start();
-      } catch (e) {}
-    }
-
     function playCorrectSound() {
-      // Bright cheerful fanfare + rapid applause!
-      playTone(523.25, 0.13, 'triangle', 0.11, 0);
-      playTone(659.25, 0.13, 'triangle', 0.11, 0.08);
-      playTone(783.99, 0.15, 'triangle', 0.11, 0.16);
-      playTone(1046.5, 0.32, 'triangle', 0.12, 0.24);
-      playApplause(1.5);
+      playTone(523.25, 0.14, 'triangle', 0.1, 0);
+      playTone(659.25, 0.14, 'triangle', 0.1, 0.09);
+      playTone(783.99, 0.25, 'triangle', 0.1, 0.18);
     }
-
-    // เสียงตอบผิด "แ๋วๆๆๆๆๆ" แบบเกมโชว์ (Funny descending wobble buzzer)
     function playWrongSound() {
-      if (!soundEnabled) return;
-      try {
-        ensureAudio();
-        if (!audioCtx) return;
-        var now = audioCtx.currentTime;
-        var notes = [
-          { start: 0.00, f1: 350, f2: 295, dur: 0.19 },
-          { start: 0.18, f1: 300, f2: 235, dur: 0.20 },
-          { start: 0.36, f1: 240, f2: 145, dur: 0.50 }
-        ];
-        notes.forEach(function(n) {
-          var osc = audioCtx.createOscillator();
-          var lfo = audioCtx.createOscillator();
-          var lfoGain = audioCtx.createGain();
-          var gain = audioCtx.createGain();
-          var filter = audioCtx.createBiquadFilter();
-
-          osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(n.f1, now + n.start);
-          osc.frequency.linearRampToValueAtTime(n.f2, now + n.start + n.dur);
-
-          // Fast wobble vibrato ("แ๋วๆๆๆ")
-          lfo.type = 'sine';
-          lfo.frequency.setValueAtTime(16, now + n.start);
-          lfoGain.gain.setValueAtTime(20, now + n.start);
-          lfo.connect(lfoGain);
-          lfoGain.connect(osc.frequency);
-
-          filter.type = 'lowpass';
-          filter.frequency.setValueAtTime(1100, now + n.start);
-
-          gain.gain.setValueAtTime(0.001, now + n.start);
-          gain.gain.linearRampToValueAtTime(0.11, now + n.start + 0.025);
-          gain.gain.exponentialRampToValueAtTime(0.0008, now + n.start + n.dur);
-
-          osc.connect(filter);
-          filter.connect(gain);
-          gain.connect(audioCtx.destination);
-
-          osc.start(now + n.start);
-          lfo.start(now + n.start);
-          osc.stop(now + n.start + n.dur + 0.02);
-          lfo.stop(now + n.start + n.dur + 0.02);
-        });
-      } catch (e) {}
+      playTone(260, 0.18, 'sawtooth', 0.05, 0);
+      playTone(210, 0.25, 'sawtooth', 0.05, 0.12);
     }
     function playClickSound() { playTone(440, 0.05, 'sine', 0.04, 0); }
     function playFanfare() {
-      playTone(523.25, 0.14, 'triangle', 0.1, 0);
-      playTone(659.25, 0.14, 'triangle', 0.1, 0.12);
-      playTone(783.99, 0.16, 'triangle', 0.1, 0.24);
-      playTone(1046.5, 0.45, 'triangle', 0.12, 0.36);
-      playApplause(2.0);
+      playTone(523.25, 0.14, 'triangle', 0.09, 0);
+      playTone(659.25, 0.14, 'triangle', 0.09, 0.12);
+      playTone(783.99, 0.16, 'triangle', 0.09, 0.24);
+      playTone(1046.5, 0.45, 'triangle', 0.1, 0.36);
     }
 
     // =========================================================================
     // Thai Text-to-Speech (Web Speech API - zero external files!)
     // =========================================================================
-    var ttsEnabled = false;
+    var ttsEnabled = true;
     var ttsTimeout = null;
     var thaiVoice = null;
 
@@ -2009,7 +1919,10 @@
       }
     }
 
-    function showNoThaiVoiceNote() {}
+    function showNoThaiVoiceNote() {
+      var lbl = document.getElementById('ttsLabel');
+      if (lbl) lbl.textContent = 'เครื่องนี้ไม่มีเสียงไทย';
+    }
 
     function speakText(text, force) {
       if (!force && !ttsEnabled) return;
@@ -2227,7 +2140,13 @@
       playClickSound();
     });
 
-
+    document.getElementById('ttsToggleBtn').addEventListener('click', function() {
+      ttsEnabled = !ttsEnabled;
+      document.getElementById('ttsIcon').textContent = ttsEnabled ? '🗣️' : '🔕';
+      document.getElementById('ttsLabel').textContent = ttsEnabled ? 'อ่านเฉลย: เปิด' : 'อ่านเฉลย: ปิด';
+      if (!ttsEnabled) stopSpeech();
+      else playClickSound();
+    });
 
     document.getElementById('brandHomeBtn').addEventListener('click', function() {
       stopTimer();
@@ -2385,15 +2304,16 @@
           '<div class="exp-top-row">' +
             '<div class="exp-head" style="margin-bottom:0;">' + headText + '</div>' +
             '<div style="display:flex;gap:6px;">' +
-              '<button type="button" id="replayExpBtn" class="speak-btn">' + (isRight ? '👏 ปรบมืออีกครั้ง' : '🔊 ฟังเสียงอีกครั้ง') + '</button>' +
+              '<button type="button" id="replayExpBtn" class="speak-btn">🔊 ฟังคำอธิบาย</button>' +
+              '<button type="button" id="stopExpBtn" class="speak-btn">⏹️ หยุด</button>' +
             '</div>' +
           '</div>' +
           '<div>' + q.explanation + '</div>';
         expEl.classList.remove('hidden');
         document.getElementById('replayExpBtn').addEventListener('click', function() {
-          if (isRight) playCorrectSound();
-          else playWrongSound();
+          speakText(buildFeedbackSpeech(q, chosen), true);
         });
+        document.getElementById('stopExpBtn').addEventListener('click', stopSpeech);
       } else {
         expEl.classList.add('hidden');
       }
@@ -2601,7 +2521,7 @@
           '<div class="exp-box" style="margin-top:8px;">' +
             '<div class="exp-top-row">' +
               '<div class="exp-head" style="color:#3730a3;margin-bottom:0;">💡 เหตุผลและคำอธิบาย</div>' +
-              '' +
+              '<button type="button" class="speak-btn rev-speak-btn">🔊 ฟังเฉลย</button>' +
             '</div>' +
             '<div>' + q.explanation + '</div>' +
           '</div>';
