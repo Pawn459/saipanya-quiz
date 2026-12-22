@@ -1846,11 +1846,19 @@
       try {
         if (!('speechSynthesis' in window)) return null;
         var voices = window.speechSynthesis.getVoices() || [];
+        var fallbackTh = null;
         for (var i = 0; i < voices.length; i++) {
-          if (voices[i].lang && voices[i].lang.toLowerCase().indexOf('th') === 0) {
-            return voices[i];
+          var v = voices[i];
+          var lang = (v.lang || '').toLowerCase();
+          var name = (v.name || '').toLowerCase();
+          if (lang.indexOf('th') === 0 || name.indexOf('thai') !== -1 || name.indexOf('ไทย') !== -1) {
+            if (name.indexOf('google') !== -1 || name.indexOf('premwadee') !== -1 || name.indexOf('niwat') !== -1) {
+              return v;
+            }
+            if (!fallbackTh) fallbackTh = v;
           }
         }
+        return fallbackTh;
       } catch (e) {}
       return null;
     }
@@ -1903,17 +1911,30 @@
       }
     }
 
+    function showNoThaiVoiceNote() {
+      var lbl = document.getElementById('ttsLabel');
+      if (lbl) lbl.textContent = 'เครื่องนี้ไม่มีเสียงไทย';
+    }
+
     function speakText(text, force) {
       if (!force && !ttsEnabled) return;
       stopSpeech();
       try {
-        if (!('speechSynthesis' in window)) return;
-        var u = new SpeechSynthesisUtterance(text);
-        u.lang = 'th-TH';
-        u.rate = 0.96;
-        u.pitch = 1.02;
+        if (!('speechSynthesis' in window)) {
+          if (force) showNoThaiVoiceNote();
+          return;
+        }
         if (!thaiVoice) thaiVoice = pickThaiVoice();
-        if (thaiVoice) u.voice = thaiVoice;
+        // NEVER feed Thai text into an English voice (causes unintelligible gibberish!)
+        if (!thaiVoice) {
+          showNoThaiVoiceNote();
+          return;
+        }
+        var u = new SpeechSynthesisUtterance(text);
+        u.voice = thaiVoice;
+        u.lang = thaiVoice.lang || 'th-TH';
+        u.rate = 0.9;
+        u.pitch = 1.0;
         window.speechSynthesis.speak(u);
       } catch (e) {}
     }
