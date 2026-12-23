@@ -3555,29 +3555,65 @@
         if (typeof currentIndex !== 'undefined') currentIndex = targetIdx;
         if (typeof qIndex !== 'undefined') qIndex = targetIdx;
 
-        var fnNames = ['goToQuestion', 'jumpTo', 'selectQuestion', 'openQuestion', 'renderQuiz', 'renderQuestion', 'render'];
+        // 1) ลองเรียกฟังก์ชันเปลี่ยนข้อโดยตรงของไฟล์
+        var fnNames = ['goToQuestion', 'jumpTo', 'selectQuestion', 'openQuestion', 'renderQuestion', 'renderQuiz', 'showQuestion'];
         for (var i = 0; i < fnNames.length; i++) {
           var name = fnNames[i];
           if (typeof window[name] === 'function') {
             try {
               window[name](targetIdx);
-              setTimeout(syncCurrent, 40);
+              setTimeout(syncCurrent, 50);
               return;
             } catch (e) {}
           }
         }
 
-        var prevBtn = document.getElementById('prevBtn');
-        var nextBtn = document.getElementById('nextBtn');
+        // 2) สำรอง: กดปุ่ม "แผนที่ข้อ" แล้วกดเลขข้อที่ต้องการ
+        var mapBtn = document.getElementById('mapBtn');
+        if (!mapBtn) {
+          var allBtns = document.querySelectorAll('button');
+          for (var b = 0; b < allBtns.length; b++) {
+            if ((allBtns[b].textContent || '').indexOf('แผนที่ข้อ') !== -1) {
+              mapBtn = allBtns[b];
+              break;
+            }
+          }
+        }
+
+        if (mapBtn) {
+          mapBtn.click();
+          setTimeout(function() {
+            var targetNum = String(targetIdx + 1);
+            var scope = document.getElementById('mapModal') || document.querySelector('.modal:not(.hidden), [role="dialog"]') || document;
+            var btns = scope.querySelectorAll('button');
+            for (var j = 0; j < btns.length; j++) {
+              var btn = btns[j];
+              if (btn.classList && btn.classList.contains('qbar-btn')) continue;
+              var t = (btn.textContent || '').trim();
+              if (t === targetNum || t.indexOf(targetNum + ' ') === 0 || t.indexOf(targetNum + '.') === 0) {
+                btn.click();
+                break;
+              }
+            }
+            var closeBtn = document.querySelector('#mapModal .close, #mapModal [data-close], #closeMapBtn');
+            if (closeBtn) closeBtn.click();
+            setTimeout(syncCurrent, 60);
+          }, 80);
+          return;
+        }
+
+        // 3) สำรองสุดท้าย: กดปุ่มถัดไป/ก่อนหน้าไล่ทีละข้อ
         var m = (document.body.innerText || '').match(/ข้อ(?:\s*ที่)?\s*(\d+)\s*\/\s*\d+/);
         var curIdx = m ? parseInt(m[1], 10) - 1 : 0;
         var diff = targetIdx - curIdx;
+        var prevBtn = document.getElementById('prevBtn');
+        var nextBtn = document.getElementById('nextBtn');
         if (diff > 0 && nextBtn) {
-          for (var j = 0; j < diff; j++) nextBtn.click();
+          for (var k = 0; k < diff; k++) nextBtn.click();
         } else if (diff < 0 && prevBtn) {
-          for (var k = 0; k < Math.abs(diff); k++) prevBtn.click();
+          for (var l = 0; l < Math.abs(diff); l++) prevBtn.click();
         }
-        setTimeout(syncCurrent, 40);
+        setTimeout(syncCurrent, 60);
       }
 
       function syncCurrent() {
