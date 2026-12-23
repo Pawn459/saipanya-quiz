@@ -3704,63 +3704,21 @@
       }, false);
 
       setTimeout(buildBar, 120);
-    })();
-  </script>
-  <script>
-  (function() {
-    function startNow() {
-      if (typeof window.stopNarration === "function") {
-        try { window.stopNarration(); } catch (_) {}
-      }
-      var fns = ["startQuiz", "beginQuiz", "startExam", "startTest"];
-      for (var i = 0; i < fns.length; i++) {
-        if (typeof window[fns[i]] === "function") {
-          try { window[fns[i]](); return; } catch (_) {}
-        }
-      }
-      var home = document.getElementById("homeScreen") || document.getElementById("home-screen");
-      var quiz = document.getElementById("quizScreen") || document.getElementById("quiz-screen");
-      if (typeof showScreen === "function") {
-        try { showScreen("quiz"); return; } catch (_) {}
-      }
-      if (home && quiz) {
-        home.classList.add("hidden");
-        quiz.classList.remove("hidden");
-      }
-    }
 
-    function bindStart() {
-      var btn = document.getElementById("startQuizBtn") ||
+      const startBtn = document.getElementById("startQuizBtn") ||
         document.getElementById("startBtn") ||
-        Array.from(document.querySelectorAll("button, [role='button']")).find(function(el) {
-          return (el.textContent || "").indexOf("เริ่มทำแบบทดสอบ") !== -1;
+        Array.from(document.querySelectorAll("button, [role='button']")).find(el => (el.textContent || "").includes("เริ่มทำแบบทดสอบ"));
+      if (startBtn && !startBtn.dataset.tvFix) {
+        startBtn.dataset.tvFix = "1";
+        startBtn.setAttribute("tabindex", "0");
+        startBtn.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " " || e.keyCode === 13 || e.keyCode === 32) {
+            e.preventDefault();
+            startBtn.click();
+          }
         });
-      if (!btn || btn.dataset.tvBound === "1") return;
-      btn.dataset.tvBound = "1";
-      btn.setAttribute("tabindex", "0");
-
-      btn.addEventListener("keydown", function(e) {
-        var k = e.keyCode || e.which;
-        if (e.key === "Enter" || e.key === " " || k === 13 || k === 32) {
-          e.preventDefault();
-          startNow();
-        }
-      });
-
-      btn.addEventListener("click", function() {
-        setTimeout(function() {
-          var quiz = document.getElementById("quizScreen") || document.getElementById("quiz-screen");
-          if (!quiz || quiz.classList.contains("hidden")) startNow();
-        }, 150);
-      });
-    }
-
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", bindStart);
-    } else {
-      bindStart();
-    }
-  })();
+      }
+    })();
   </script>
 </body>
 </html>
