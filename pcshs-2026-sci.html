@@ -3493,8 +3493,7 @@
  // Init
     if ("speechSynthesis" in window) window.speechSynthesis.getVoices();
     renderCountPills();
-
-  /* ===== แถบเลือกข้อแบบปุ่มตัวเลข (ES5 TV-safe) ===== */
+/* ===== แถบเลือกข้อแบบปุ่มตัวเลข (ตรงตัวแปรจริงของ pcshs-2026-sci.html) ===== */
     (function() {
       var STYLE_ID = 'qbar-style';
       var BAR_ID = 'qbar-strip';
@@ -3511,127 +3510,43 @@
           '.qbar-btn { min-width:42px; height:36px; padding:0 10px; border-radius:10px; border:1.5px solid #cbd5e1; background:#ffffff; color:#1e293b; font-family:inherit; font-size:14px; font-weight:700; cursor:pointer; line-height:1; }' +
           '.qbar-btn:hover { border-color:#6366f1; background:#f8fafc; }' +
           '.qbar-btn:focus { outline:3px solid #4f46e5; outline-offset:2px; }' +
-          '.qbar-btn.is-current { border-color:#4f46e5; box-shadow:0 0 0 3px rgba(79,70,229,.14); color:#3730a3; }';
+          '.qbar-btn.is-current { border-color:#4f46e5; box-shadow:0 0 0 3px rgba(79,70,229,.14); color:#3730a3; }' +
+          '.qbar-btn.is-correct { border-color:#16a34a; background:#f0fdf4; color:#15803d; }' +
+          '.qbar-btn.is-wrong { border-color:#ef4444; background:#fef2f2; color:#dc2626; }' +
+          '.qbar-btn.is-answered { border-color:#818cf8; background:#eef2ff; color:#3730a3; }' +
+          '.qbar-btn.is-flagged::after { content:"•"; color:#dc2626; margin-left:3px; }';
         document.head.appendChild(style);
       }
 
-      function getQuestionList() {
-        if (typeof state !== 'undefined' && state && state.questions && state.questions.length) {
-          return state.questions;
-        }
-        if (typeof QUESTIONS !== 'undefined' && QUESTIONS && QUESTIONS.length) {
-          return QUESTIONS;
-        }
-        return [];
-      }
-
-      function stopNarration() {
-        if (typeof stopSpeech === 'function') {
-          try { stopSpeech(); } catch (e) {}
-        }
-        try {
-          if (typeof speechSynthesis !== 'undefined' && speechSynthesis) speechSynthesis.cancel();
-        } catch (e) {}
-        try {
-          if (window.speechSynthesis) window.speechSynthesis.cancel();
-        } catch (e) {}
-        var audios = document.querySelectorAll('audio');
-        for (var i = 0; i < audios.length; i++) {
-          try {
-            audios[i].pause();
-            audios[i].currentTime = 0;
-          } catch (e) {}
-        }
-      }
-      window.stopNarration = stopNarration;
-
       function jumpToIndex(targetIdx) {
-        var list = getQuestionList();
-        if (!list.length || targetIdx < 0 || targetIdx >= list.length) return;
-
-        stopNarration();
-
-        if (typeof state !== 'undefined' && state) state.index = targetIdx;
-        if (typeof currentIndex !== 'undefined') currentIndex = targetIdx;
-        if (typeof qIndex !== 'undefined') qIndex = targetIdx;
-
-        // 1) ลองเรียกฟังก์ชันเปลี่ยนข้อโดยตรงของไฟล์
-        var fnNames = ['goToQuestion', 'jumpTo', 'selectQuestion', 'openQuestion', 'renderQuestion', 'renderQuiz', 'showQuestion'];
-        for (var i = 0; i < fnNames.length; i++) {
-          var name = fnNames[i];
-          if (typeof window[name] === 'function') {
-            try {
-              window[name](targetIdx);
-              setTimeout(syncCurrent, 50);
-              return;
-            } catch (e) {}
-          }
-        }
-
-        // 2) สำรอง: กดปุ่ม "แผนที่ข้อ" แล้วกดเลขข้อที่ต้องการ
-        var mapBtn = document.getElementById('mapBtn');
-        if (!mapBtn) {
-          var allBtns = document.querySelectorAll('button');
-          for (var b = 0; b < allBtns.length; b++) {
-            if ((allBtns[b].textContent || '').indexOf('แผนที่ข้อ') !== -1) {
-              mapBtn = allBtns[b];
-              break;
-            }
-          }
-        }
-
-        if (mapBtn) {
-          mapBtn.click();
-          setTimeout(function() {
-            var targetNum = String(targetIdx + 1);
-            var scope = document.getElementById('mapModal') || document.querySelector('.modal:not(.hidden), [role="dialog"]') || document;
-            var btns = scope.querySelectorAll('button');
-            for (var j = 0; j < btns.length; j++) {
-              var btn = btns[j];
-              if (btn.classList && btn.classList.contains('qbar-btn')) continue;
-              var t = (btn.textContent || '').trim();
-              if (t === targetNum || t.indexOf(targetNum + ' ') === 0 || t.indexOf(targetNum + '.') === 0) {
-                btn.click();
-                break;
-              }
-            }
-            var closeBtn = document.querySelector('#mapModal .close, #mapModal [data-close], #closeMapBtn');
-            if (closeBtn) closeBtn.click();
-            setTimeout(syncCurrent, 60);
-          }, 80);
-          return;
-        }
-
-        // 3) สำรองสุดท้าย: กดปุ่มถัดไป/ก่อนหน้าไล่ทีละข้อ
-        var m = (document.body.innerText || '').match(/ข้อ(?:\s*ที่)?\s*(\d+)\s*\/\s*\d+/);
-        var curIdx = m ? parseInt(m[1], 10) - 1 : 0;
-        var diff = targetIdx - curIdx;
-        var prevBtn = document.getElementById('prevBtn');
-        var nextBtn = document.getElementById('nextBtn');
-        if (diff > 0 && nextBtn) {
-          for (var k = 0; k < diff; k++) nextBtn.click();
-        } else if (diff < 0 && prevBtn) {
-          for (var l = 0; l < Math.abs(diff); l++) prevBtn.click();
-        }
-        setTimeout(syncCurrent, 60);
+        if (!state.sessionQuestions || !state.sessionQuestions.length) return;
+        if (targetIdx < 0 || targetIdx >= state.sessionQuestions.length) return;
+        stopSpeech();
+        state.currentIndex = targetIdx;
+        renderQuestion();
+        syncCurrent();
       }
 
       function syncCurrent() {
         var bar = document.getElementById(BAR_ID);
-        if (!bar) return;
-        var idx = 0;
-        if (typeof state !== 'undefined' && state && typeof state.index === 'number') {
-          idx = state.index;
-        } else {
-          var m = (document.body.innerText || '').match(/ข้อ(?:\s*ที่)?\s*(\d+)\s*\/\s*\d+/);
-          if (m) idx = parseInt(m[1], 10) - 1;
-        }
+        if (!bar || !state.sessionQuestions) return;
         var btns = bar.querySelectorAll('.qbar-btn');
         for (var i = 0; i < btns.length; i++) {
           var b = btns[i];
-          var bIdx = parseInt(b.getAttribute('data-idx'), 10);
-          if (bIdx === idx) b.classList.add('is-current');
-          else b.classList.remove('is-current');
+          var idx = parseInt(b.getAttribute('data-idx'), 10);
+          var q = state.sessionQuestions[idx];
+          var ua = state.answers[idx];
+
+          b.classList.toggle('is-current', idx === state.currentIndex);
+          b.classList.remove('is-correct', 'is-wrong', 'is-answered');
+          if (ua !== null && ua !== undefined) {
+            if (state.mode === 'practice') {
+              b.classList.add(ua === q.answer ? 'is-correct' : 'is-wrong');
+            } else {
+              b.classList.add('is-answered');
+            }
+          }
+          b.classList.toggle('is-flagged', Boolean(state.flags[idx]));
         }
       }
 
@@ -3641,9 +3556,7 @@
         try {
           var quizScreen = document.getElementById('quizScreen');
           if (!quizScreen || quizScreen.classList.contains('hidden')) return;
-
-          var list = getQuestionList();
-          if (!list.length) return;
+          if (!state.sessionQuestions || !state.sessionQuestions.length) return;
 
           injectStyle();
 
@@ -3653,7 +3566,7 @@
             bar.id = BAR_ID;
             bar.setAttribute('role', 'navigation');
             bar.setAttribute('aria-label', 'เลือกข้อสอบ');
-            var anchor = quizScreen.querySelector('.progress-wrap, .topbar, header') || quizScreen.firstElementChild;
+            var anchor = quizScreen.querySelector('.status-bar') || quizScreen.firstElementChild;
             if (anchor && anchor.parentNode) {
               anchor.parentNode.insertBefore(bar, anchor.nextSibling);
             } else {
@@ -3661,9 +3574,9 @@
             }
           }
 
-          if (bar.childElementCount !== list.length) {
+          if (bar.childElementCount !== state.sessionQuestions.length) {
             bar.innerHTML = '';
-            for (var i = 0; i < list.length; i++) {
+            for (var i = 0; i < state.sessionQuestions.length; i++) {
               (function(idx) {
                 var btn = document.createElement('button');
                 btn.type = 'button';
@@ -3671,7 +3584,6 @@
                 btn.setAttribute('data-idx', String(idx));
                 btn.textContent = String(idx + 1);
                 btn.addEventListener('click', function() {
-                  stopNarration();
                   jumpToIndex(idx);
                 });
                 bar.appendChild(btn);
@@ -3688,7 +3600,7 @@
       if (quizScreen && typeof MutationObserver !== 'undefined') {
         var obs = new MutationObserver(function() {
           clearTimeout(obsTimer);
-          obsTimer = setTimeout(buildBar, 120);
+          obsTimer = setTimeout(buildBar, 80);
         });
         obs.observe(quizScreen, { attributes: true, attributeFilter: ['class'] });
       }
@@ -3696,17 +3608,24 @@
       document.addEventListener('click', function(e) {
         var el = e.target;
         while (el && el !== document) {
-          if (el.id === 'nextBtn' || el.id === 'prevBtn' || el.id === 'qbar-strip' || el.id === 'mapBtn' || (el.className && String(el.className).indexOf('map-item') !== -1)) {
-            stopNarration();
-            setTimeout(syncCurrent, 50);
+          if (el.id === 'nextBtn' || el.id === 'prevBtn' || el.id === 'flagBtn' || el.classList && (el.classList.contains('choice-btn') || el.classList.contains('map-cell'))) {
+            setTimeout(syncCurrent, 40);
             break;
           }
           el = el.parentNode;
         }
       }, false);
 
+      var startBtn = document.getElementById('startBtn');
+      if (startBtn) {
+        startBtn.addEventListener('click', function() {
+          setTimeout(buildBar, 60);
+        });
+      }
+
       setTimeout(buildBar, 120);
     })();
   </script>
 </body>
 </html>
+  
