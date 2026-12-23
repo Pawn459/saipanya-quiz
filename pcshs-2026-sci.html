@@ -3493,7 +3493,7 @@
  // Init
     if ("speechSynthesis" in window) window.speechSynthesis.getVoices();
     renderCountPills();
-/* ===== แถบเลือกข้อแบบปุ่มตัวเลข (ตรงตัวแปรจริง + รองรับปุ่มส่งคำตอบบนทีวี) ===== */
+/* ===== แถบเลือกข้อแบบปุ่มตัวเลข (ตรงตัวแปรจริงของ pcshs-2026-sci.html) ===== */
     (function() {
       var STYLE_ID = 'qbar-style';
       var BAR_ID = 'qbar-strip';
@@ -3514,8 +3514,7 @@
           '.qbar-btn.is-correct { border-color:#16a34a; background:#f0fdf4; color:#15803d; }' +
           '.qbar-btn.is-wrong { border-color:#ef4444; background:#fef2f2; color:#dc2626; }' +
           '.qbar-btn.is-answered { border-color:#818cf8; background:#eef2ff; color:#3730a3; }' +
-          '.qbar-btn.is-flagged::after { content:"•"; color:#dc2626; margin-left:3px; }' +
-          '.modal-backdrop { display:flex !important; align-items:center !important; justify-content:center !important; top:0 !important; left:0 !important; right:0 !important; bottom:0 !important; z-index:9999 !important; }';
+          '.qbar-btn.is-flagged::after { content:"•"; color:#dc2626; margin-left:3px; }';
         document.head.appendChild(style);
       }
 
@@ -3624,40 +3623,9 @@
         });
       }
 
-      // แก้ปุ่มส่งคำตอบ / ดูผลสรุป / ยืนยันส่งคำตอบ ให้กดบนทีวีติด 100%
-      var tvSafeIds = ['finishBtn', 'nextBtn', 'confirmSubmitBtn', 'cancelSubmitBtn'];
-      for (var t = 0; t < tvSafeIds.length; t++) {
-        (function(id) {
-          var btn = document.getElementById(id);
-          if (!btn) return;
-          btn.style.cursor = 'pointer';
-          btn.style.position = 'relative';
-          btn.style.zIndex = '10000';
-          btn.setAttribute('tabindex', '0');
-          btn.addEventListener('keydown', function(e) {
-            if (e.key === 'Enter' || e.keyCode === 13 || e.keyCode === 32) {
-              e.preventDefault();
-              btn.click();
-            }
-          });
-        })(tvSafeIds[t]);
-      }
-
-      // เมื่อ Modal ยืนยันเปิดขึ้น ให้ย้ายโฟกัสรีโมททีวีไปที่ปุ่ม "ส่งคำตอบเลย" ทันที
-      var origRequestFinish = requestFinish;
-      requestFinish = function() {
-        origRequestFinish();
-        setTimeout(function() {
-          var cm = document.getElementById('confirmModal');
-          var okBtn = document.getElementById('confirmSubmitBtn');
-          if (cm && !cm.classList.contains('hidden') && okBtn) {
-            okBtn.focus();
-          }
-        }, 50);
-      };
-
       setTimeout(buildBar, 120);
     })();
   </script>
 </body>
 </html>
+  
