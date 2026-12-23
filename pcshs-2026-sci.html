@@ -3550,11 +3550,30 @@
         return [];
       }
 
- function jumpToIndex(targetIdx) {
+function stopNarration() {
+      if (typeof stopSpeech === "function") {
+        try { stopSpeech(); } catch (_) {}
+      }
+      if (typeof speechSynthesis !== "undefined" && speechSynthesis) {
+        try { speechSynthesis.cancel(); } catch (_) {}
+      }
+      if (window.speechSynthesis) {
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+      }
+      document.querySelectorAll("audio").forEach((el) => {
+        try {
+          el.pause();
+          el.currentTime = 0;
+        } catch (_) {}
+      });
+    }
+
+    function jumpToIndex(targetIdx) {
       const list = getQuestionList();
       if (!list.length || targetIdx < 0 || targetIdx >= list.length) return;
 
-      // 1) ลองอัปเดตตัวแปร/ฟังก์ชันหลักของแอปก่อน
+      stopNarration();
+
       if (typeof state !== "undefined" && state) {
         state.index = targetIdx;
       }
@@ -3576,7 +3595,6 @@
         }
       }
 
-      // 2) ทางสำรอง: กดปุ่ม "แผนที่ข้อ" เพื่อคลิกข้อเป้าหมายใน modal
       const mapBtn = document.getElementById("mapBtn") ||
         Array.from(document.querySelectorAll("button")).find(b => (b.textContent || "").includes("แผนที่ข้อ"));
       const targetLabel = String(list[targetIdx]?.orig ?? list[targetIdx]?.id ?? (targetIdx + 1));
@@ -3600,7 +3618,6 @@
         return;
       }
 
-      // 3) ทางสุดท้าย: กด prevBtn / nextBtn ไล่ไปจนถึงข้อที่ต้องการ
       const curMatch = beforeText.match(/(\d+)/);
       const curIdx = curMatch ? Number(curMatch[1]) - 1 : 0;
       const diff = targetIdx - curIdx;
@@ -3660,7 +3677,10 @@
             btn.className = "qbar-btn";
             btn.dataset.idx = String(idx);
             btn.textContent = String(idx + 1);
-            btn.addEventListener("click", () => jumpToIndex(idx));
+            btn.addEventListener("click", () => {
+              stopNarration();
+              jumpToIndex(idx);
+            });
             bar.appendChild(btn);
           });
         }
@@ -3670,10 +3690,12 @@
       }
     }
 
-    // ผูกกับปุ่มเริ่มสอบแบบไม่ทับของเดิม + สังเกตเฉพาะตอนสลับหน้า
     const startBtn = document.getElementById("startBtn");
     if (startBtn) {
-      startBtn.addEventListener("click", () => setTimeout(buildBar, 60));
+      startBtn.addEventListener("click", () => {
+        stopNarration();
+        setTimeout(buildBar, 60);
+      });
     }
 
     const quizScreen = document.getElementById("quizScreen");
@@ -3683,10 +3705,11 @@
     }
 
     document.addEventListener("click", (e) => {
-      if (e.target && e.target.closest("#nextBtn, #prevBtn, #qbar-strip")) {
+      if (e.target && e.target.closest("#nextBtn, #prevBtn, #qbar-strip, #mapBtn, .map-item")) {
+        stopNarration();
         setTimeout(syncCurrent, 40);
       }
-    });
+    }, true);
 
     buildBar();
   })();
