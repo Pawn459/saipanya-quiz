@@ -2514,6 +2514,149 @@
       playClickSound();
       showScreen('home');
     });
+
+    /* ===== แถบเลือกข้อแบบปุ่มตัวเลข (สไตล์เดียวกับภาพขวามือ) ===== */
+(() => {
+  const STYLE_ID = 'qbar-style';
+  const BAR_ID = 'qbar-strip';
+
+  function injectStyle() {
+    if (document.getElementById(STYLE_ID)) return;
+    const style = document.createElement('style');
+    style.id = STYLE_ID;
+    style.textContent = `
+      /* ซ่อนปุ่มลอยมุมขวาล่างเดิม */
+      #qp-fab { display: none !important; }
+
+      #${BAR_ID} {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        padding: 10px 4px 14px;
+        margin: 8px 0 12px;
+        border-bottom: 1px solid #e2e8f0;
+      }
+      .qbar-btn {
+        min-width: 42px;
+        height: 36px;
+        padding: 0 10px;
+        border-radius: 10px;
+        border: 1.5px solid #cbd5e1;
+        background: #ffffff;
+        color: #1e293b;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all .15s ease;
+        line-height: 1;
+      }
+      .qbar-btn:hover {
+        border-color: #6366f1;
+        background: #f8fafc;
+      }
+      .qbar-btn.is-current {
+        border-color: #4f46e5;
+        box-shadow: 0 0 0 3px rgba(79, 70, 229, .14);
+        color: #3730a3;
+      }
+      .qbar-btn.is-correct {
+        border-color: #16a34a;
+        background: #f0fdf4;
+        color: #15803d;
+      }
+      .qbar-btn.is-wrong {
+        border-color: #ef4444;
+        background: #fef2f2;
+        color: #dc2626;
+      }
+      .qbar-btn.is-flagged::after {
+        content: "•";
+        color: #dc2626;
+        margin-left: 3px;
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  function findAnchor() {
+    // หาแถบ progress / โหมดฝึกฝน ด้านบนของหน้าทำข้อสอบ
+    const candidates = Array.from(document.querySelectorAll('div, section, header'));
+    return candidates.find(el => {
+      const txt = (el.textContent || '');
+      return txt.includes('ตอบแล้ว') && txt.includes('เปลี่ยนโหมด') && el.offsetHeight > 0 && el.offsetHeight < 180;
+    }) || document.querySelector('#quiz-view, .quiz-container, main') || null;
+  }
+
+  function jumpToQuestion(idx) {
+    if (typeof currentIndex !== 'undefined') {
+      try { currentIndex = idx; } catch (_) {}
+    }
+    if (typeof renderQuestion === 'function') {
+      renderQuestion(idx);
+    } else if (typeof showQuestion === 'function') {
+      showQuestion(idx);
+    }
+    syncActiveState(idx);
+  }
+
+  function syncActiveState(currentIdx) {
+    const bar = document.getElementById(BAR_ID);
+    if (!bar) return;
+    bar.querySelectorAll('.qbar-btn').forEach(btn => {
+      const i = Number(btn.dataset.idx);
+      btn.classList.toggle('is-current', i === currentIdx);
+    });
+  }
+
+  function buildBar() {
+    if (typeof QUESTIONS === 'undefined' || !Array.isArray(QUESTIONS) || !QUESTIONS.length) return;
+    injectStyle();
+
+    const anchor = findAnchor();
+    if (!anchor) return;
+
+    let bar = document.getElementById(BAR_ID);
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = BAR_ID;
+      bar.setAttribute('role', 'navigation');
+      bar.setAttribute('aria-label', 'เลือกข้อสอบ');
+      anchor.insertAdjacentElement('afterend', bar);
+    }
+
+    if (bar.childElementCount !== QUESTIONS.length) {
+      bar.innerHTML = '';
+      QUESTIONS.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'qbar-btn';
+        btn.dataset.idx = String(idx);
+        btn.textContent = String(q.orig ?? (idx + 1));
+        btn.title = `ข้อ ${q.orig ?? (idx + 1)}${q.cat ? ' • ' + q.cat : ''}`;
+        btn.addEventListener('click', () => jumpToQuestion(idx));
+        bar.appendChild(btn);
+      });
+    }
+
+    // อัปเดตกรอบข้อปัจจุบันจากข้อความ "ข้อที่ X / Y" ถ้ามี
+    const m = (document.body.innerText || '').match(/ข้อที่\s*(\d+)\s*\/\s*\d+/);
+    if (m) syncActiveState(Number(m[1]) - 1);
+  }
+
+  function start() {
+    buildBar();
+    const obs = new MutationObserver(() => buildBar());
+    obs.observe(document.body, { childList: true, subtree: true });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
+  }
+})();
   </script>
 </body>
 </html>
