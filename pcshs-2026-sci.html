@@ -1468,6 +1468,464 @@
             </tbody>
           </table>
         </div>
+      `,
+      q11_water_cycle: `
+        <div class="img-frame">
+          <svg viewBox="0 0 600 295" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="แบบจำลองวัฏจักรน้ำในระบบปิด บีกเกอร์น้ำอุ่น A และฝาครอบพลาสติกใสที่มีน้ำแข็ง B ด้านบน">
+            <defs>
+              <marker id="arr-q11" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0,1 L8,5 L0,9 z" fill="#1d4ed8"/>
+              </marker>
+            </defs>
+
+            <!-- Left setup: Beaker A over heat source -->
+            <g>
+              <!-- Tripod stand -->
+              <line x1="88" y1="162" x2="210" y2="162" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+              <line x1="104" y1="162" x2="88" y2="255" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
+              <line x1="194" y1="162" x2="210" y2="255" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
+              <!-- Bunsen burner -->
+              <rect x="130" y="246" width="38" height="10" rx="3" fill="#475569"/>
+              <rect x="143" y="206" width="12" height="40" fill="#64748b"/>
+              <path d="M149,170 C138,188 139,202 149,208 C159,202 160,188 149,170 Z" fill="#60a5fa" opacity="0.88"/>
+              <path d="M149,182 C144,193 144,202 149,206 C154,202 154,193 149,182 Z" fill="#fef08a"/>
+
+              <!-- Beaker A (left) -->
+              <rect x="108" y="88" width="82" height="71" fill="#bae6fd" opacity="0.82"/>
+              <path d="M106,56 L106,155 Q106,161 112,161 L186,161 Q192,161 192,155 L192,56" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+              <line x1="101" y1="56" x2="197" y2="56" stroke="#1e293b" stroke-width="2.2"/>
+              <ellipse cx="149" cy="88" rx="41" ry="4" fill="#7dd3fc" stroke="#0284c7" stroke-width="1"/>
+              <!-- Upward arrows (heating) -->
+              <line x1="130" y1="150" x2="130" y2="112" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr-q11)"/>
+              <line x1="168" y1="150" x2="168" y2="112" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr-q11)"/>
+              <text x="149" y="128" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">A</text>
+
+              <!-- Labels left -->
+              <text x="66" y="102" text-anchor="end" font-size="13.5" font-weight="700" fill="#0f172a">น้ำอุ่น</text>
+              <line x1="72" y1="98" x2="105" y2="98" stroke="#0f172a" stroke-width="1.3"/>
+              <text x="76" y="218" text-anchor="end" font-size="13.5" font-weight="700" fill="#0f172a">แหล่งความร้อน</text>
+              <line x1="82" y1="214" x2="135" y2="198" stroke="#0f172a" stroke-width="1.3"/>
+            </g>
+
+            <!-- Right setup: Closed dome with ice B -->
+            <g>
+              <!-- Base tray -->
+              <rect x="296" y="256" width="228" height="10" rx="3" fill="#475569"/>
+              <!-- Clear plastic bell jar dome -->
+              <path d="M312,256 L312,130 C312,82 342,60 374,56 L374,30 C374,24 380,22 386,22 L434,22 C440,22 446,24 446,30 L446,56 C478,60 508,82 508,130 L508,256 Z"
+                    fill="#f0f9ff" fill-opacity="0.55" stroke="#1e293b" stroke-width="2.4"/>
+              <!-- Ice cavity & cubes (B) -->
+              <rect x="378" y="26" width="64" height="44" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
+              <g fill="#ffffff" stroke="#38bdf8" stroke-width="1.3">
+                <rect x="385" y="42" width="20" height="18" rx="3" transform="rotate(-8 395 51)"/>
+                <rect x="406" y="45" width="20" height="18" rx="3" transform="rotate(6 416 54)"/>
+                <rect x="394" y="30" width="18" height="16" rx="3" transform="rotate(10 403 38)"/>
+              </g>
+              <text x="410" y="54" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">B</text>
+
+              <!-- Condensation droplets under dome -->
+              <g fill="#0284c7" opacity="0.72">
+                <circle cx="348" cy="84" r="2.2"/><circle cx="364" cy="79" r="2.6"/><circle cx="380" cy="82" r="2.2"/>
+                <circle cx="396" cy="86" r="2.4"/><circle cx="412" cy="81" r="2.5"/><circle cx="428" cy="84" r="2.2"/>
+                <circle cx="446" cy="80" r="2.6"/><circle cx="464" cy="85" r="2.2"/><circle cx="478" cy="96" r="2.1"/>
+                <circle cx="334" cy="98" r="2"/><circle cx="356" cy="96" r="1.9"/><circle cx="388" cy="98" r="1.8"/>
+                <circle cx="422" cy="97" r="2"/><circle cx="452" cy="96" r="1.8"/><circle cx="486" cy="112" r="2"/>
+                <circle cx="328" cy="114" r="2"/><circle cx="344" cy="110" r="1.8"/><circle cx="472" cy="108" r="1.9"/>
+              </g>
+
+              <!-- Beaker A (right) -->
+              <rect x="366" y="190" width="88" height="62" fill="#bae6fd" opacity="0.88"/>
+              <path d="M364,160 L364,250 Q364,256 370,256 L450,256 Q456,256 456,250 L456,160" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+              <line x1="358" y1="160" x2="462" y2="160" stroke="#1e293b" stroke-width="2.2"/>
+              <ellipse cx="410" cy="190" rx="44" ry="4.5" fill="#7dd3fc" stroke="#0284c7" stroke-width="1"/>
+              <text x="410" y="232" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">A</text>
+
+              <!-- Evaporation arrows -->
+              <line x1="386" y1="184" x2="386" y2="122" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr-q11)"/>
+              <line x1="410" y1="184" x2="410" y2="122" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr-q11)"/>
+              <line x1="434" y1="184" x2="434" y2="122" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr-q11)"/>
+
+              <!-- Returning droplets / circulation arrows along dome wall -->
+              <path d="M336,240 L336,154 Q336,120 356,102" fill="none" stroke="#0369a1" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arr-q11)"/>
+              <path d="M464,102 Q484,120 484,154 L484,238" fill="none" stroke="#0369a1" stroke-width="1.8" marker-end="url(#arr-q11)"/>
+
+              <!-- Labels right -->
+              <text x="488" y="42" font-size="13.5" font-weight="700" fill="#0f172a">น้ำแข็ง</text>
+              <line x1="482" y1="38" x2="436" y2="42" stroke="#0f172a" stroke-width="1.3"/>
+
+              <text x="518" y="92" font-size="13.5" font-weight="700" fill="#0f172a">การควบแน่น</text>
+              <line x1="513" y1="88" x2="462" y2="85" stroke="#0f172a" stroke-width="1.3"/>
+
+              <text x="302" y="138" text-anchor="end" font-size="13.5" font-weight="700" fill="#0f172a">การระเหย</text>
+              <line x1="306" y1="134" x2="384" y2="134" stroke="#0f172a" stroke-width="1.3"/>
+            </g>
+          </svg>
+        </div>
+      `,
+
+      q12_table: `
+        <div class="img-frame">
+          <table class="exam-table">
+            <thead>
+              <tr>
+                <th style="width:12%;">ปรากฏการณ์</th>
+                <th style="width:24%;">ตำแหน่งที่เกิด</th>
+                <th style="width:34%;">กระบวนการเกิด</th>
+                <th style="width:30%;">ลักษณะที่สังเกตเห็น</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>A</strong></td>
+                <td>ในอากาศระดับสูงจากพื้นดินมาก</td>
+                <td>ไอน้ำควบแน่นเป็นละอองน้ำโดยมีละอองลอยเป็นแกนกลาง</td>
+                <td>กลุ่มละอองน้ำหรือผลึกน้ำแข็งสีขาวลอยในท้องฟ้า</td>
+              </tr>
+              <tr>
+                <td><strong>B</strong></td>
+                <td>บนพื้นผิววัตถุใกล้พื้นดิน</td>
+                <td>ไอน้ำในอากาศที่อุณหภูมิลดลงสัมผัสวัตถุแล้วควบแน่น</td>
+                <td>หยดน้ำเกาะอยู่บนใบไม้หรือวัตถุต่าง ๆ</td>
+              </tr>
+              <tr>
+                <td><strong>C</strong></td>
+                <td>ในอากาศระดับต่ำใกล้พื้นดิน</td>
+                <td>ไอน้ำควบแน่นเป็นละอองน้ำเล็ก ๆ ลอยอยู่ในอากาศ</td>
+                <td>ละอองน้ำหนาแน่นสีขาวคล้ายกลุ่มควัน</td>
+              </tr>
+              <tr>
+                <td><strong>D</strong></td>
+                <td>บนพื้นผิววัตถุใกล้พื้นดิน</td>
+                <td>อุณหภูมิใกล้พื้นดินต่ำกว่าจุดเยือกแข็ง ทำให้น้ำค้างเปลี่ยนสถานะ</td>
+                <td>เกล็ดน้ำแข็งหรือปื้นสีขาวเกาะบนใบไม้</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      `,
+
+      q13_eclipse: `
+        <div class="img-frame">
+          <svg viewBox="0 0 600 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="แผนภาพตำแหน่งดวงอาทิตย์ ดวงจันทร์ โลก เงามืด และเงามัว ขณะเกิดสุริยุปราคา">
+            <defs>
+              <radialGradient id="sun-q13" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fffbeb"/>
+                <stop offset="55%" stop-color="#fde047"/>
+                <stop offset="100%" stop-color="#3b82f6"/>
+              </radialGradient>
+              <radialGradient id="earth-q13" cx="35%" cy="40%" r="65%">
+                <stop offset="0%" stop-color="#60a5fa"/>
+                <stop offset="65%" stop-color="#2563eb"/>
+                <stop offset="100%" stop-color="#1e3a8a"/>
+              </radialGradient>
+            </defs>
+
+            <!-- Penumbra cone (outer lighter shadow) -->
+            <polygon points="108,73 438,108 438,172 108,187" fill="#64748b" opacity="0.34"/>
+            <!-- Umbra cone (inner darker shadow) -->
+            <polygon points="108,73 398,130 108,187" fill="#1e293b" opacity="0.58"/>
+            <!-- Guide lines for ray cones -->
+            <g stroke="#334155" stroke-width="1" stroke-dasharray="3,2">
+              <line x1="108" y1="73" x2="438" y2="108"/>
+              <line x1="108" y1="187" x2="438" y2="172"/>
+              <line x1="108" y1="73" x2="402" y2="131"/>
+              <line x1="108" y1="187" x2="402" y2="129"/>
+            </g>
+
+            <!-- Sun with simple corona spikes -->
+            <g transform="translate(108,130)">
+              <polygon points="-58,-28 -44,-36 -40,-52 -24,-46 -12,-60 0,-46 16,-58 26,-42 44,-46 42,-28 58,-18 46,-4 58,14 42,24 44,42 26,40 16,58 0,46 -14,58 -26,44 -42,50 -44,32 -58,20 -46,6 -58,-10 -46,-18"
+                       fill="#60a5fa" opacity="0.45"/>
+              <circle cx="0" cy="0" r="57" fill="url(#sun-q13)" stroke="#2563eb" stroke-width="1.2"/>
+            </g>
+
+            <!-- Moon orbit circle dashed -->
+            <circle cx="430" cy="130" r="95" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+            <!-- Moon -->
+            <circle cx="335" cy="130" r="14" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/>
+            <path d="M335,116 A14,14 0 0 1 335,144 Z" fill="#1e293b" opacity="0.65"/>
+
+            <!-- Earth -->
+            <circle cx="430" cy="130" r="32" fill="url(#earth-q13)" stroke="#1e293b" stroke-width="1.5"/>
+            <path d="M430,98 A32,32 0 0 1 430,162 Z" fill="#0f172a" opacity="0.42"/>
+            <!-- Small umbra spot on Earth -->
+            <circle cx="399" cy="130" r="3.5" fill="#0f172a"/>
+
+            <!-- Labels -->
+            <text x="108" y="216" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">ดวงอาทิตย์</text>
+            <text x="335" y="164" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">ดวงจันทร์</text>
+            <text x="430" y="182" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">โลก</text>
+
+            <text x="342" y="54" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">เงามืด</text>
+            <line x1="346" y1="52" x2="365" y2="127" stroke="#0f172a" stroke-width="1.2"/>
+
+            <text x="394" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">เงามัว</text>
+            <line x1="394" y1="39" x2="404" y2="112" stroke="#0f172a" stroke-width="1.2"/>
+          </svg>
+          <div style="font-size:0.78rem;color:#64748b;margin-top:6px;">ดัดแปลงจาก : Wikimedia Commons (Solar_eclipse_diagram.svg)</div>
+        </div>
+      `,
+
+      q15_rock_cycle: `
+        <div class="img-frame">
+          <svg viewBox="0 0 600 355" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="แผนภาพวัฏจักรหิน ตำแหน่ง A หินอัคนี, B หินแปร, C หินตะกอน, ตะกอน และแมกมา">
+            <defs>
+              <marker id="arr-q15" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                <path d="M0,1 L8,5 L0,9 z" fill="#1d4ed8"/>
+              </marker>
+            </defs>
+
+            <!-- Arrows -->
+            <!-- Sediment -> C (top arc) -->
+            <path d="M402,42 Q295,6 196,52" fill="none" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#arr-q15)"/>
+            <!-- C -> Sediment -->
+            <path d="M210,80 L388,68" fill="none" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#arr-q15)"/>
+            <!-- B -> Sediment (diagonal up-right) -->
+            <path d="M188,162 Q285,126 392,88" fill="none" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#arr-q15)"/>
+            <!-- A -> Sediment (vertical up) -->
+            <path d="M446,162 Q458,125 450,94" fill="none" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#arr-q15)"/>
+            <!-- C -> B (left vertical down) -->
+            <path d="M128,116 L128,158" fill="none" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#arr-q15)"/>
+            <!-- A -> B (horizontal left) -->
+            <path d="M396,198 L194,198" fill="none" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#arr-q15)"/>
+            <!-- B -> Magma (down-right) -->
+            <path d="M150,236 Q180,278 242,296" fill="none" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#arr-q15)"/>
+            <!-- C -> Magma (center curved down) -->
+            <path d="M196,102 Q278,195 288,268" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr-q15)"/>
+            <!-- A -> Magma (down-left) -->
+            <path d="M412,232 Q382,258 346,278" fill="none" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#arr-q15)"/>
+            <!-- Magma -> A (outer lower curve) -->
+            <path d="M346,312 Q420,308 452,240" fill="none" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#arr-q15)"/>
+
+            <!-- Node: Sediment (ตะกอน) -->
+            <g transform="translate(432,56)">
+              <ellipse cx="0" cy="14" rx="44" ry="18" fill="#cbd5e1" stroke="#475569" stroke-width="1.4"/>
+              <circle cx="-22" cy="12" r="9" fill="#60a5fa" stroke="#1e3a8a" stroke-width="1.2"/>
+              <circle cx="-6" cy="4" r="10" fill="#93c5fd" stroke="#1e3a8a" stroke-width="1.2"/>
+              <circle cx="12" cy="8" r="9" fill="#3b82f6" stroke="#1e3a8a" stroke-width="1.2"/>
+              <circle cx="24" cy="16" r="8" fill="#60a5fa" stroke="#1e3a8a" stroke-width="1.2"/>
+              <circle cx="4" cy="18" r="10" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.2"/>
+              <circle cx="-12" cy="20" r="8" fill="#93c5fd" stroke="#1e3a8a" stroke-width="1.2"/>
+              <text x="58" y="18" font-size="15" font-weight="700" fill="#0f172a">ตะกอน</text>
+            </g>
+
+            <!-- Node C (layered sedimentary rock) -->
+            <g transform="translate(106,52)">
+              <polygon points="0,12 20,0 74,0 54,12" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+              <rect x="0" y="12" width="54" height="46" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/>
+              <polygon points="54,12 74,0 74,46 54,58" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/>
+              <line x1="0" y1="24" x2="54" y2="24" stroke="#475569" stroke-width="1.4"/>
+              <line x1="0" y1="36" x2="54" y2="36" stroke="#475569" stroke-width="1.4"/>
+              <line x1="0" y1="48" x2="54" y2="48" stroke="#475569" stroke-width="1.4"/>
+              <text x="-18" y="38" text-anchor="end" font-size="22" font-weight="800" fill="#0f172a">C</text>
+            </g>
+
+            <!-- Node B (metamorphic banded rock) -->
+            <g transform="translate(96,166)">
+              <polygon points="4,10 26,0 82,2 86,52 12,56 0,34" fill="#60a5fa" stroke="#1e3a8a" stroke-width="1.6"/>
+              <path d="M6,18 Q28,10 52,18 T82,16" fill="none" stroke="#1e3a8a" stroke-width="1.8"/>
+              <path d="M4,32 Q28,24 52,32 T84,30" fill="none" stroke="#dbeafe" stroke-width="2.2"/>
+              <path d="M10,45 Q32,37 56,45 T84,42" fill="none" stroke="#1e3a8a" stroke-width="1.8"/>
+              <text x="-18" y="36" text-anchor="end" font-size="22" font-weight="800" fill="#0f172a">B</text>
+            </g>
+
+            <!-- Node A (igneous rock) -->
+            <g transform="translate(402,166)">
+              <polygon points="10,4 58,0 78,22 72,56 18,58 0,36" fill="#93c5fd" stroke="#1e3a8a" stroke-width="1.6"/>
+              <g fill="#1e3a8a" opacity="0.65">
+                <circle cx="22" cy="18" r="2"/><circle cx="38" cy="12" r="2.2"/><circle cx="56" cy="20" r="1.8"/>
+                <circle cx="16" cy="36" r="2.2"/><circle cx="36" cy="32" r="2"/><circle cx="52" cy="42" r="2.4"/>
+                <circle cx="28" cy="48" r="1.8"/><circle cx="62" cy="32" r="1.8"/><circle cx="44" cy="22" r="1.6"/>
+              </g>
+              <text x="94" y="36" font-size="22" font-weight="800" fill="#0f172a">A</text>
+            </g>
+
+            <!-- Node Magma (แมกมา) -->
+            <g transform="translate(248,274)">
+              <rect x="0" y="0" width="94" height="44" rx="8" fill="#3b82f6" stroke="#1e3a8a" stroke-width="1.8"/>
+              <path d="M6,26 Q22,12 40,24 T74,18 T88,26 L88,38 L6,38 Z" fill="#1d4ed8"/>
+              <path d="M14,34 Q28,22 48,30 T82,28" fill="none" stroke="#93c5fd" stroke-width="2"/>
+              <text x="47" y="64" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">แมกมา</text>
+            </g>
+
+            <!-- Process labels with crisp white background pills -->
+            <g font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="middle">
+              <rect x="234" y="14" width="132" height="22" rx="6" fill="#fff" opacity="0.92"/>
+              <text x="300" y="30">การสะสม ทับถม และแข็งตัว</text>
+
+              <rect x="228" y="68" width="134" height="22" rx="6" fill="#fff" opacity="0.92"/>
+              <text x="295" y="84">การผุพัง กร่อน และพัดพา</text>
+
+              <rect x="228" y="128" width="128" height="22" rx="6" fill="#fff" opacity="0.92"/>
+              <text x="292" y="144">การผุพัง กร่อน และพัดพา</text>
+
+              <rect x="394" y="114" width="114" height="34" rx="6" fill="#fff" opacity="0.92"/>
+              <text x="451" y="129">การผุพัง กร่อน</text>
+              <text x="451" y="144">และพัดพา</text>
+
+              <rect x="28" y="124" width="90" height="32" rx="6" fill="#fff" opacity="0.92"/>
+              <text x="73" y="138">ความร้อนและ</text>
+              <text x="73" y="153">ความดัน</text>
+
+              <rect x="232" y="185" width="124" height="22" rx="6" fill="#fff" opacity="0.92"/>
+              <text x="294" y="201">ความร้อนและความดัน</text>
+
+              <rect x="148" y="266" width="68" height="20" rx="5" fill="#fff" opacity="0.92"/>
+              <text x="182" y="280">หลอมละลาย</text>
+
+              <rect x="252" y="232" width="68" height="20" rx="5" fill="#fff" opacity="0.92"/>
+              <text x="286" y="246">หลอมละลาย</text>
+
+              <rect x="342" y="250" width="68" height="20" rx="5" fill="#fff" opacity="0.92"/>
+              <text x="376" y="264">หลอมละลาย</text>
+
+              <rect x="384" y="286" width="104" height="22" rx="6" fill="#fff" opacity="0.92"/>
+              <text x="436" y="302">เย็นตัวและตกผลึก</text>
+            </g>
+          </svg>
+          <div style="font-size:0.78rem;color:#64748b;margin-top:6px;">ดัดแปลงจาก : กรมทรัพยากรธรณี (dmr.go.th)</div>
+        </div>
+      `,
+
+      q16_fossils: `
+        <div class="img-frame">
+          <svg viewBox="0 0 540 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="แผนภาพชั้นหินและซากดึกดำบรรพ์ ชั้น A บนสุด ชั้น B กลาง ชั้น C ล่างสุด">
+            <text x="250" y="22" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">ชั้นหินและซากดึกดำบรรพ์</text>
+
+            <!-- Surface vegetation -->
+            <g fill="#60a5fa" stroke="#1e293b" stroke-width="1.3">
+              <path d="M120,62 L114,48 L122,56 L124,42 L128,55 L136,48 L130,62 Z"/>
+              <path d="M160,62 L156,51 L162,57 L166,46 L168,57 L174,50 L170,62 Z"/>
+              <path d="M312,62 L304,48 L314,56 L318,40 L322,55 L330,44 L326,56 L334,50 L326,62 Z"/>
+            </g>
+
+            <!-- Block frame & 6 distinct layers -->
+            <!-- Top soil cap -->
+            <path d="M84,66 Q160,54 250,62 Q340,56 416,66 L416,74 L84,74 Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.8"/>
+
+            <!-- Layer A (top sedimentary) -->
+            <rect x="84" y="74" width="332" height="38" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+            <g fill="#64748b">
+              <circle cx="98" cy="84" r="1.5"/><circle cx="114" cy="100" r="1.5"/><circle cx="132" cy="86" r="1.5"/>
+              <circle cx="206" cy="96" r="1.5"/><circle cx="228" cy="84" r="1.5"/><circle cx="308" cy="98" r="1.5"/>
+              <circle cx="348" cy="85" r="1.5"/><circle cx="378" cy="102" r="1.5"/><circle cx="400" cy="84" r="1.5"/>
+            </g>
+            <!-- Shell & ammonite in A -->
+            <g transform="translate(172,93)" fill="#93c5fd" stroke="#0f172a" stroke-width="1.4">
+              <path d="M-12,6 L-10,-8 Q0,-16 10,-8 L12,6 Z"/>
+              <line x1="0" y1="-11" x2="0" y2="6"/><line x1="-6" y1="-9" x2="-4" y2="6"/><line x1="6" y1="-9" x2="4" y2="6"/>
+            </g>
+            <g transform="translate(268,94)" fill="none" stroke="#1e3a8a" stroke-width="1.6">
+              <circle cx="0" cy="0" r="10" fill="#bfdbfe"/>
+              <path d="M0,0 m-2,0 a2,2 0 1,0 4,0 a4,4 0 1,0 -8,0 a6.5,6.5 0 1,0 13,0"/>
+            </g>
+
+            <!-- Layer 2 (unlabeled, footprint layer) -->
+            <rect x="84" y="112" width="332" height="38" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.8"/>
+            <g stroke="#64748b" stroke-width="1.1" stroke-dasharray="6,4">
+              <line x1="88" y1="124" x2="412" y2="124"/>
+              <line x1="88" y1="138" x2="412" y2="138"/>
+            </g>
+            <!-- Round urchin/radial shell -->
+            <g transform="translate(216,131)" fill="#93c5fd" stroke="#0f172a" stroke-width="1.4">
+              <circle cx="0" cy="0" r="12"/>
+              <line x1="-10" y1="0" x2="10" y2="0"/><line x1="0" y1="-10" x2="0" y2="10"/>
+              <line x1="-7" y1="-7" x2="7" y2="7"/><line x1="7" y1="-7" x2="-7" y2="7"/>
+            </g>
+            <!-- Dinosaur footprint -->
+            <g transform="translate(318,132)" fill="#1e293b">
+              <path d="M0,10 C-6,10 -12,2 -14,-8 L-8,-10 L-4,0 L0,-12 L4,0 L8,-10 L14,-8 C12,2 6,10 0,10 Z"/>
+            </g>
+
+            <!-- Layer B (middle dotted) -->
+            <rect x="84" y="150" width="332" height="38" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+            <g fill="#64748b">
+              <circle cx="102" cy="162" r="1.5"/><circle cx="128" cy="176" r="1.5"/><circle cx="172" cy="160" r="1.5"/>
+              <circle cx="242" cy="178" r="1.5"/><circle cx="290" cy="162" r="1.5"/><circle cx="352" cy="176" r="1.5"/><circle cx="394" cy="160" r="1.5"/>
+            </g>
+            <!-- Small bones/twigs -->
+            <g stroke="#334155" stroke-width="2" stroke-linecap="round">
+              <line x1="138" y1="168" x2="158" y2="172"/>
+              <line x1="208" y1="170" x2="226" y2="164"/>
+              <line x1="308" y1="172" x2="332" y2="166"/>
+              <line x1="370" y1="162" x2="386" y2="175"/>
+            </g>
+
+            <!-- Layer 4 (fish skeleton) -->
+            <rect x="84" y="188" width="332" height="38" fill="#dbeafe" stroke="#0f172a" stroke-width="1.8"/>
+            <g stroke="#94a3b8" stroke-width="1">
+              <line x1="84" y1="207" x2="416" y2="207"/>
+              <line x1="140" y1="188" x2="140" y2="207"/><line x1="260" y1="188" x2="260" y2="207"/><line x1="360" y1="188" x2="360" y2="207"/>
+            </g>
+            <!-- Fish skeleton -->
+            <g transform="translate(226,207)" stroke="#0f172a" stroke-width="1.6" fill="#fff">
+              <line x1="-28" y1="0" x2="22" y2="0"/>
+              <path d="M-28,0 L-38,-8 L-34,0 L-38,8 Z" fill="#93c5fd"/>
+              <path d="M22,-9 Q34,0 22,9 Z" fill="#93c5fd"/>
+              <line x1="-18" y1="-7" x2="-14" y2="7"/><line x1="-10" y1="-8" x2="-8" y2="8"/>
+              <line x1="-2" y1="-9" x2="0" y2="9"/><line x1="6" y1="-8" x2="8" y2="8"/><line x1="14" y1="-6" x2="15" y2="6"/>
+            </g>
+            <g transform="translate(310,207)" fill="#bfdbfe" stroke="#0f172a" stroke-width="1.4">
+              <circle cx="0" cy="0" r="10"/>
+              <line x1="-8" y1="0" x2="8" y2="0"/><line x1="0" y1="-8" x2="0" y2="8"/>
+            </g>
+            <g transform="translate(358,207)" fill="#93c5fd" stroke="#0f172a" stroke-width="1.3">
+              <ellipse cx="0" cy="0" rx="10" ry="7"/>
+            </g>
+
+            <!-- Layer 5 (dinosaur skeleton + fern) -->
+            <rect x="84" y="226" width="332" height="40" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.8"/>
+            <!-- Dino skeleton -->
+            <g transform="translate(182,246)" stroke="#0f172a" stroke-width="1.7" fill="#fff">
+              <path d="M-54,4 Q-22,-14 14,-8 Q36,-4 52,8" fill="none" stroke-width="2.2"/>
+              <ellipse cx="-58" cy="2" rx="11" ry="7" fill="#f8fafc"/>
+              <circle cx="-61" cy="0" r="2" fill="#0f172a"/>
+              <line x1="-30" y1="-6" x2="-28" y2="10"/><line x1="-22" y1="-8" x2="-20" y2="10"/>
+              <line x1="-14" y1="-9" x2="-12" y2="9"/><line x1="-4" y1="-9" x2="-2" y2="8"/>
+              <line x1="8" y1="-8" x2="10" y2="12"/><line x1="16" y1="-6" x2="18" y2="12"/>
+            </g>
+            <!-- Fern leaf -->
+            <g transform="translate(344,246)" stroke="#1e3a8a" stroke-width="1.5" fill="#93c5fd">
+              <line x1="-22" y1="8" x2="22" y2="-6"/>
+              <ellipse cx="-12" cy="-2" rx="8" ry="3" transform="rotate(-40 -12 -2)"/>
+              <ellipse cx="-2" cy="-5" rx="8" ry="3" transform="rotate(-40 -2 -5)"/>
+              <ellipse cx="8" cy="-8" rx="7" ry="2.8" transform="rotate(-40 8 -8)"/>
+              <ellipse cx="-6" cy="9" rx="7" ry="2.8" transform="rotate(20 -6 9)"/>
+              <ellipse cx="6" cy="5" rx="7" ry="2.8" transform="rotate(20 6 5)"/>
+            </g>
+
+            <!-- Layer C (bottom coarse conglomerate + trilobite) -->
+            <rect x="84" y="266" width="332" height="50" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+            <g fill="#cbd5e1" stroke="#475569" stroke-width="1">
+              <circle cx="102" cy="284" r="5"/><circle cx="118" cy="304" r="4"/><circle cx="242" cy="282" r="4"/>
+              <circle cx="268" cy="302" r="5"/><circle cx="316" cy="280" r="4"/><circle cx="394" cy="298" r="6"/>
+            </g>
+            <!-- Trilobite -->
+            <g transform="translate(178,292)" fill="#93c5fd" stroke="#0f172a" stroke-width="1.4">
+              <ellipse cx="0" cy="0" rx="14" ry="20"/>
+              <line x1="0" y1="-20" x2="0" y2="20"/>
+              <line x1="-13" y1="-6" x2="13" y2="-6"/><line x1="-14" y1="0" x2="14" y2="0"/>
+              <line x1="-13" y1="6" x2="13" y2="6"/><line x1="-10" y1="12" x2="10" y2="12"/>
+            </g>
+            <!-- Spiral / shell in C -->
+            <g transform="translate(342,292)" fill="#bfdbfe" stroke="#0f172a" stroke-width="1.4">
+              <path d="M0,-12 L10,6 Q0,14 -10,6 Z"/>
+            </g>
+
+            <!-- Circle labels A, B, C -->
+            <g>
+              <circle cx="446" cy="93" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="446" y="99" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">A</text>
+
+              <circle cx="446" cy="169" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="446" y="175" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">B</text>
+
+              <circle cx="446" cy="291" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="446" y="297" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">C</text>
+            </g>
+          </svg>
+        </div>
       `
     };
 
@@ -1695,6 +2153,142 @@
           </ul>
         `,
         tts: "คำตอบที่ถูกต้องคือข้อ 3 คอควาย ข้อ 1 2 และ 3 ถูกต้องครับ เพราะประจุไฟฟ้าวางใกล้กันจะเกิดแรงผลักหรือแรงดูด วัตถุที่เป็นกลางจะมีประจุบวกเท่ากับประจุลบ และวัตถุที่เป็นบวกจะมีประจุบวกมากกว่าประจุลบ ส่วนข้อ 4 ผิดเพราะประจุลบหรืออิเล็กตรอนไหลจากขั้วลบไปขั้วบวก ไม่ใช่จากขั้วบวกไปขั้วลบครับ"
+      },
+      {
+        orig: 11,
+        cat: "วัฏจักรน้ำและการเปลี่ยนสถานะ",
+        text: "นักเรียนสร้างแบบจำลองวัฏจักรน้ำในระบบปิด โดยใช้ชุดการทดลองประกอบด้วยบีกเกอร์ใส่น้ำอุ่น (A) วางไว้ใต้ฝาครอบพลาสติกใสที่มีก้อนน้ำแข็ง (B) วางอยู่ด้านบน ดังภาพ",
+        diagram: "q11_water_cycle",
+        subprompt: "หากนักเรียนต้องการอธิบายการเปลี่ยนแปลงที่เกิดขึ้นให้สอดคล้องกับ “การหมุนเวียนของน้ำในธรรมชาติ” ข้อสรุปใดในแบบจำลองที่ถูกต้องที่สุด",
+        choices: [
+          "น้ำอุ่นเปรียบได้กับมหาสมุทรที่ได้รับพลังงานความร้อนจากดวงอาทิตย์ เกิดการเปลี่ยนสถานะจากของเหลวเป็นแก๊สโดยการคายความร้อน",
+          "หยดน้ำที่เกาะอยู่ใต้ฝาครอบพลาสติก เกิดจากไอน้ำในอากาศสูญเสียความร้อนให้กับน้ำแข็ง เปรียบได้กับการควบแน่นของเมฆในชั้นบรรยากาศ",
+          "หากเปลี่ยนน้ำอุ่นในบีกเกอร์เป็นน้ำเย็นจัด จะทำให้เกิดหยดน้ำเกาะใต้ฝาครอบได้รวดเร็วขึ้น เนื่องจากความแตกต่างของอุณหภูมิที่ลดลง",
+          "ปริมาณน้ำทั้งหมดในระบบปิดนี้จะค่อย ๆ ลดลงเมื่อเวลาผ่านไป เนื่องจากน้ำบางส่วนถูกทำลายไปในขั้นตอนการระเหยและการควบแน่น"
+        ],
+        answer: 1,
+        explanationHtml: `
+          <div>ในแบบจำลองระบบปิดนี้ น้ำอุ่นระเหยเป็นไอน้ำ (<strong>ดูดความร้อน</strong>) เมื่อลอยไปสัมผัสฝาครอบที่เย็นจากน้ำแข็ง ไอน้ำจะ<strong>สูญเสีย (คาย) ความร้อน</strong>แล้วควบแน่นเป็นหยดน้ำ</div>
+          <ul>
+            <li>ก. ผิด — เปลี่ยนจากของเหลวเป็นแก๊สต้อง<strong>ดูดความร้อน</strong> ไม่ใช่คายความร้อน</li>
+            <li>ค. ผิด — หากเปลี่ยนเป็นน้ำเย็นจัด การระเหยจะลดลงและเกิดหยดน้ำช้าลง</li>
+            <li>ง. ผิด — ระบบปิดมีปริมาณน้ำรวมคงที่ ไม่ได้ถูกทำลายหายไป</li>
+          </ul>
+        `,
+        tts: "คำตอบที่ถูกต้องคือข้อ 2 ขอไข่ หยดน้ำที่เกาะอยู่ใต้ฝาครอบพลาสติก เกิดจากไอน้ำในอากาศสูญเสียความร้อนให้กับน้ำแข็ง เปรียบได้กับการควบแน่นของเมฆในชั้นบรรยากาศครับ ส่วนข้อ กอไก่ ผิดเพราะการระเหยต้องดูดความร้อน ข้อ คอควาย ผิดเพราะใช้น้ำเย็นจัดจะทำให้เกิดหยดน้ำช้าลง และข้อ งองู ผิดเพราะในระบบปิดปริมาณน้ำทั้งหมดจะคงที่ครับ"
+      },
+      {
+        orig: 12,
+        cat: "ลมฟ้าอากาศ • การควบแน่นของไอน้ำ",
+        text: "ตารางด้านล่างเป็นการเปรียบเทียบข้อมูลของปรากฏการณ์ A, B, C และ D ที่เกิดขึ้นจากการเปลี่ยนแปลงของน้ำในบรรยากาศและใกล้พื้นโลก ดังนี้",
+        diagram: "q12_table",
+        subprompt: "จากข้อมูลในตาราง ข้อใดระบุชื่อปรากฏการณ์ A, B, C และ D ได้ถูกต้องตามลำดับ",
+        choices: [
+          "เมฆ, น้ำค้าง, หมอก, น้ำค้างแข็ง",
+          "หมอก, น้ำค้างแข็ง, เมฆ, น้ำค้าง",
+          "เมฆ, หมอก, น้ำค้างแข็ง, น้ำค้าง",
+          "หมอก, น้ำค้าง, เมฆ, น้ำค้างแข็ง"
+        ],
+        answer: 0,
+        explanationHtml: `
+          <div>แยกตามตำแหน่งและลักษณะที่เกิด:</div>
+          <ul>
+            <li><strong>A</strong> = ลอยในอากาศระดับสูงจากพื้นดินมาก → <strong>เมฆ</strong></li>
+            <li><strong>B</strong> = หยดน้ำควบแน่นเกาะบนใบไม้/พื้นผิวใกล้พื้นดิน → <strong>น้ำค้าง</strong></li>
+            <li><strong>C</strong> = ละอองน้ำเล็ก ๆ ลอยหนาแน่นในอากาศระดับต่ำใกล้พื้นดิน → <strong>หมอก</strong></li>
+            <li><strong>D</strong> = อุณหภูมิต่ำกว่าจุดเยือกแข็ง น้ำค้างเปลี่ยนเป็นเกล็ดน้ำแข็ง/ปื้นสีขาวบนใบไม้ → <strong>น้ำค้างแข็ง</strong></li>
+          </ul>
+        `,
+        tts: "คำตอบที่ถูกต้องคือข้อ 1 กอไก่ เมฆ น้ำค้าง หมอก และน้ำค้างแข็ง ครับ โดยเอที่เกิดในอากาศระดับสูงคือเมฆ บีที่เกิดเป็นหยดน้ำเกาะบนใบไม้คือน้ำค้าง ซีที่ลอยเป็นละอองหนาแน่นใกล้พื้นดินคือหมอก และดีที่เป็นเกล็ดน้ำแข็งเกาะบนใบไม้คือน้ำค้างแข็งครับ"
+      },
+      {
+        orig: 13,
+        cat: "ดาราศาสตร์ • สุริยุปราคา",
+        text: "จากภาพแสดงตำแหน่งของดวงอาทิตย์ ดวงจันทร์ และโลก พร้อมเงามืด (umbra) และเงามัว (penumbra)",
+        diagram: "q13_eclipse",
+        subprompt: "ข้อใดถูกต้องที่สุด",
+        choices: [
+          "ผู้สังเกตในบริเวณเงามัวจะเห็นจันทรุปราคาเงามัว",
+          "ผู้สังเกตในบริเวณเงามืดจะเห็นสุริยุปราคาเต็มดวง",
+          "ผู้สังเกตในบริเวณเงามืดจะเห็นสุริยุปราคาแบบวงแหวน",
+          "ภาพนี้เป็นจันทรุปราคา เพราะดวงจันทร์อยู่ระหว่างดวงอาทิตย์กับโลก"
+        ],
+        answer: 1,
+        explanationHtml: `
+          <div>ในภาพ ดวงจันทร์โคจรมาอยู่<strong>ระหว่างดวงอาทิตย์กับโลก</strong> และปลายกรวยเงามืดตกถึงผิวโลก จึงเป็นการเกิดปรากฏการณ์<strong>สุริยุปราคา</strong></div>
+          <ul>
+            <li>ผู้สังเกตที่อยู่ในบริเวณ<strong>เงามืด (umbra)</strong> จะมองเห็น<strong>สุริยุปราคาเต็มดวง</strong></li>
+            <li>ผู้สังเกตที่อยู่ในบริเวณ<strong>เงามัว (penumbra)</strong> จะมองเห็นสุริยุปราคาบางส่วน</li>
+          </ul>
+        `,
+        tts: "คำตอบที่ถูกต้องคือข้อ 2 ขอไข่ ผู้สังเกตในบริเวณเงามืดจะเห็นสุริยุปราคาเต็มดวงครับ เพราะในภาพดวงจันทร์อยู่ระหว่างดวงอาทิตย์กับโลก และเงามืดทอดลงถึงผิวโลก จึงเป็นสุริยุปราคาเต็มดวงสำหรับผู้สังเกตในเงามืด ส่วนผู้ที่อยู่ในเงามัวจะเห็นสุริยุปราคาบางส่วนครับ"
+      },
+      {
+        orig: 14,
+        cat: "เทคโนโลยีอวกาศ • ภารกิจ Artemis II",
+        text: "ในภารกิจ Artemis II ขององค์การบริหารการบินและอวกาศแห่งชาติ (NASA) ซึ่งนำนักบินอวกาศจำนวน 4 คน เดินทางไปโคจรรอบดวงจันทร์ก่อนกลับสู่โลกอย่างปลอดภัยนั้น ข้อใดไม่ใช่เป้าหมายหลักของภารกิจนี้",
+        choices: [
+          "สร้างสถานีถาวรบนดวงจันทร์เพื่อใช้เป็นฐานวิจัย",
+          "ทดสอบระบบของจรวด Space Launch System (SLS) และยาน Orion",
+          "ตรวจสอบระบบช่วยชีวิตและเทคโนโลยีสำคัญสำหรับการสำรวจอวกาศเชิงลึก",
+          "เตรียมความพร้อมสำหรับภารกิจ Artemis III ที่จะพามนุษย์ลงจอดบนดวงจันทร์อีกครั้ง"
+        ],
+        answer: 0,
+        explanationHtml: `
+          <div>ภารกิจ <strong>Artemis II</strong> เป็นเที่ยวบินทดสอบที่มีนักบินอวกาศเดินทางไป<strong>โคจรผ่านรอบดวงจันทร์แล้วกลับโลก</strong> โดยยังไม่มีการลงจอดหรือสร้างฐานถาวรบนดวงจันทร์</div>
+          <ul>
+            <li>เป้าหมายหลักได้แก่ ทดสอบจรวด SLS และยาน Orion, ตรวจสอบระบบช่วยชีวิต และเตรียมความพร้อมสำหรับภารกิจ Artemis III</li>
+            <li>ดังนั้นข้อที่<strong>ไม่ใช่</strong>เป้าหมายหลักคือ <strong>การสร้างสถานีถาวรบนดวงจันทร์เพื่อใช้เป็นฐานวิจัย</strong></li>
+          </ul>
+        `,
+        tts: "คำตอบที่ถูกต้องคือข้อ 1 กอไก่ สร้างสถานีถาวรบนดวงจันทร์เพื่อใช้เป็นฐานวิจัยครับ เพราะภารกิจอาร์เทมิส 2 เป็นการส่งนักบินอวกาศ 4 คนไปทดสอบระบบจรวดเอสแอลเอส ยานโอไรออน และระบบช่วยชีวิตโดยโคจรรอบดวงจันทร์แล้วกลับโลก ยังไม่มีการสร้างฐานวิจัยถาวรบนดวงจันทร์ครับ"
+      },
+      {
+        orig: 15,
+        cat: "ธรณีวิทยา • วัฏจักรหิน",
+        text: "บริษัทก่อสร้างแห่งหนึ่งได้รับมอบหมายให้จัดทำโครงการอุทยานธรณีศึกษา โดยมีเงื่อนไขในการเลือกใช้วัสดุทางธรรมชาติ 2 ส่วนหลัก คือ\nส่วนที่ 1 วัสดุปูพื้นทางเดินภายนอกอาคารที่ต้องรองรับน้ำหนักจากการสัญจรตลอดเวลา ทนทานต่อการขัดสี และการเปลี่ยนแปลงสภาพอากาศได้ดี\nส่วนที่ 2 วัสดุสำหรับแกะสลักประติมากรรมสัญลักษณ์ของอุทยาน ซึ่งต้องการความละเอียดสวยงามและสามารถขัดเงาให้เกิดความมันวาวสวยงามได้",
+        diagram: "q15_rock_cycle",
+        subprompt: "จากแผนภาพวัฏจักรหิน หากตำแหน่ง A, B และ C คือตัวแทนของหินต่างประเภทกัน การเลือกใช้หินในข้อใดสอดคล้องกับคุณสมบัติที่ต้องการได้ถูกต้องที่สุด ตามสถานการณ์ที่กำหนดให้",
+        choices: [
+          "เลือกหินจากตำแหน่ง A สำหรับส่วนที่ 1 เพราะมีความแข็งแกร่งทนทานจากการตกผลึกของแมกมา",
+          "เลือกหินจากตำแหน่ง A สำหรับส่วนที่ 2 เพราะเนื้อหินมีรูพรุนช่วยให้ประติมากรรมมีน้ำหนักเบาและเคลื่อนย้ายง่าย",
+          "เลือกหินจากตำแหน่ง B สำหรับส่วนที่ 1 เพราะเกิดจากความร้อนและความดันทำให้เนื้อหินมีความแข็งแรงทนทาน",
+          "เลือกหินจากตำแหน่ง C สำหรับส่วนที่ 1 เพราะการสะสมตัวของตะกอนทำให้พื้นผิวหินมีความสากและกันลื่นได้ดีที่สุด"
+        ],
+        answer: 0,
+        explanationHtml: `
+          <div>ระบุประเภทของหินในแผนภาพวัฏจักรหิน:</div>
+          <ul>
+            <li><strong>A = หินอัคนี</strong> (เย็นตัวและตกผลึกจากแมกมา) เช่น หินแกรนิต มีเนื้อผลึกแข็งแกร่ง ทนทานต่อการขัดสีและสภาพอากาศ เหมาะกับงาน<strong>ส่วนที่ 1</strong> (ปูพื้นทางเดินภายนอก)</li>
+            <li><strong>B = หินแปร</strong> (เกิดจากความร้อนและความดัน) เช่น หินอ่อน เนื้อละเอียดขัดเงาสวยงาม เหมาะกับงาน<strong>ส่วนที่ 2</strong> (แกะสลักประติมากรรม)</li>
+            <li><strong>C = หินตะกอน</strong> (เกิดจากการสะสม ทับถม และแข็งตัวของตะกอน) มักทนทานต่อการขัดสีน้อยกว่าหินแกรนิต</li>
+          </ul>
+        `,
+        tts: "คำตอบที่ถูกต้องคือข้อ 1 กอไก่ เลือกหินจากตำแหน่งเอ สำหรับส่วนที่ 1 เพราะมีความแข็งแกร่งทนทานจากการตกผลึกของแมกมาครับ โดยตำแหน่งเอคือหินอัคนี เช่น หินแกรนิตที่แข็งแกร่งทนแดดทนฝนและทนการขัดสี เหมาะสำหรับปูพื้นทางเดิน ส่วนตำแหน่งบีคือหินแปร เช่น หินอ่อน เหมาะสำหรับแกะสลักประติมากรรมในส่วนที่ 2 และตำแหน่งซีคือหินตะกอนครับ"
+      },
+      {
+        orig: 16,
+        cat: "ธรณีวิทยา • ชั้นหินและซากดึกดำบรรพ์",
+        text: "จากภาพซากดึกดำบรรพ์ในชั้นหิน",
+        diagram: "q16_fossils",
+        subprompt: "จงพิจารณาข้อความต่อไปนี้\n1) ซากดึกดำบรรพ์พบได้เฉพาะในหินตะกอน\n2) รอยตีนไดโนเสาร์ไม่ถือเป็นซากดึกดำบรรพ์เพราะไม่มีโครงสร้างร่างกาย\n3) ซากดึกดำบรรพ์ที่พบในชั้นหิน C มีอายุใกล้เคียงกันเพราะอยู่ในชั้นหินเดียวกัน\n4) ซากดึกดำบรรพ์ที่มีอายุน้อยที่สุดคือซากดึกดำบรรพ์ที่พบในชั้นหิน C และที่มีอายุมากที่สุดคือ ซากดึกดำบรรพ์ที่พบในชั้นหิน A\nข้อใดกล่าวถูกต้อง",
+        choices: [
+          "ข้อ 1) และ 3)",
+          "ข้อ 1), 2) และ 3)",
+          "ข้อ 2), 3) และ 4)",
+          "ข้อ 1), 2), 3) และ 4)"
+        ],
+        answer: 0,
+        explanationHtml: `
+          <div>ตรวจสอบความถูกต้องทีละข้อความ:</div>
+          <ul>
+            <li>ข้อ 1) <strong>ถูกต้อง</strong> — ซากดึกดำบรรพ์เกิดจากการทับถมใน<strong>หินตะกอน</strong></li>
+            <li>ข้อ 2) <strong>ผิด</strong> — ซากดึกดำบรรพ์หมายรวมทั้ง<strong>ซาก</strong>และ<strong>ร่องรอย</strong>ของสิ่งมีชีวิตในอดีต รอยตีนไดโนเสาร์จึงถือเป็นซากดึกดำบรรพ์</li>
+            <li>ข้อ 3) <strong>ถูกต้อง</strong> — ซากดึกดำบรรพ์ที่พบในชั้นหินเดียวกันจะมีอายุใกล้เคียงกัน</li>
+            <li>ข้อ 4) <strong>ผิด</strong> — ชั้นล่างสุด (<strong>C</strong>) ทับถมก่อนจึงมี<strong>อายุมากที่สุด</strong> ส่วนชั้นบนสุด (<strong>A</strong>) ทับถมทีหลังจึงมี<strong>อายุน้อยที่สุด</strong></li>
+          </ul>
+        `,
+        tts: "คำตอบที่ถูกต้องคือข้อ 1 กอไก่ ข้อ 1 และ 3 เท่านั้นครับ เพราะซากดึกดำบรรพ์พบในหินตะกอนและซากในชั้นหินเดียวกันจะมีอายุใกล้เคียงกัน ส่วนข้อ 2 ผิดเพราะรอยตีนไดโนเสาร์ก็เป็นซากดึกดำบรรพ์แบบร่องรอย และข้อ 4 ผิดเพราะชั้นหินซีอยู่ล่างสุดจึงมีอายุมากที่สุด ส่วนชั้นเออยู่บนสุดมีอายุน้อยที่สุดครับ"
       }
     ];
 
