@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เลือกชุดข้อสอบเตรียมเข้า ม.1</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Sarabun", "Noto Sans Thai", "Tahoma", "Leelawadee UI", "Sukhumvit Set", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 50%, #ecfeff 100%);
+      background-attachment: fixed;
+      color: #1e293b;
+      min-height: 100vh;
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .app-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.25);
+    }
+    .brand-title { font-weight: 700; font-size: 19px; color: #0f172a; line-height: 1.25; }
+    .brand-sub { font-size: 13px; color: #64748b; }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: 0 12px 32px -12px rgba(79, 70, 229, 0.14);
+    }
+    @media (max-width: 600px) {
+      .card { padding: 18px 16px; border-radius: 20px; }
+    }
+
+    .hero { text-align: center; max-width: 640px; margin: 0 auto 24px; }
+    .hero-tag {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: #e0e7ff;
+      color: #4338ca;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      line-height: 1.3;
+      color: #0f172a;
+    }
+    .hero h1 span { color: #4f46e5; }
+    .hero p { margin: 0; color: #475569; font-size: 16px; }
+
+    .exam-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+    }
+    .exam-card {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 20px;
+      transition: all 0.16s ease;
+    }
+    a.exam-card:hover {
+      border-color: #4f46e5;
+      background: #eef2ff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px -12px rgba(79, 70, 229, 0.35);
+    }
+    .exam-card.coming {
+      background: #f8fafc;
+      border-style: dashed;
+      border-color: #cbd5e1;
+      opacity: 0.78;
+    }
+    .exam-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .exam-emoji { font-size: 30px; line-height: 1; }
+    .badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .badge-ready { background: #e0e7ff; color: #4338ca; }
+    .badge-soon { background: #e2e8f0; color: #475569; }
+
+    .exam-card h2 {
+      margin: 0 0 6px;
+      font-size: 19px;
+      line-height: 1.35;
+      color: #0f172a;
+    }
+    .exam-card p {
+      margin: 0 0 16px;
+      font-size: 14.5px;
+      color: #475569;
+      flex: 1;
+    }
+    .exam-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 13.5px;
+      color: #64748b;
+      font-weight: 600;
+    }
+    .go-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 14px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #4f46e5, #7c3aed);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .coming .go-btn {
+      background: #cbd5e1;
+      color: #475569;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrap">
+    <header class="topbar">
+      <div class="brand-icon">📚</div>
+      <div>
+        <div class="brand-title">คลังข้อสอบเตรียมเข้า ม.1</div>
+        <div class="brand-sub">เลือกชุดข้อสอบที่ต้องการทดลองทำ</div>
+      </div>
+    </header>
+
+    <main class="card">
+      <div class="hero">
+        <div class="hero-tag">สนามสอบเสมือนจริง • 2026</div>
+        <h1>เลือก<span>ชุดข้อสอบ</span>ที่ต้องการฝึก</h1>
+        <p>กดเลือกชุดข้อสอบด้านล่างเพื่อเข้าสู่หน้าโหมดฝึกฝนและโหมดสอบเสมือนจริง</p>
+      </div>
+
+      <div class="exam-grid">
+        <!-- ชุดที่ 1: ไฟล์ข้อสอบเดิมที่เปลี่ยนชื่อเป็น sci-pretest-2026.html -->
+        <a href="sci-pretest-2026.html" class="exam-card">
+          <div class="exam-top">
+            <span class="exam-emoji">🧪</span>
+            <span class="badge badge-ready">ชุดที่ 1 • พร้อมสอบ</span>
+          </div>
+          <h2>สายปัญญารังสิต Pre-Test 2026</h2>
+          <p>วิทยาศาสตร์และเทคโนโลยี ฉบับที่ 4 ใช้รูปภาพและตารางครบถ้วน พร้อมเฉลยละเอียดทีละข้อ</p>
+          <div class="exam-meta">
+            <span>40 ข้อ</span>
+            <span class="go-btn">เข้าทำข้อสอบ →</span>
+          </div>
+        </a>
+
+        <!-- ชุดที่ 2: อัปโหลดไฟล์ใหม่แล้วเปลี่ยนแท็ก div ด้านล่างเป็น a href="ชื่อไฟล์ใหม่.html" -->
+        <div class="exam-card coming">
+          <div class="exam-top">
+            <span class="exam-emoji">📝</span>
+            <span class="badge badge-soon">ชุดที่ 2 • กำลังเพิ่มเติม</span>
+          </div>
+          <h2>ชุดข้อสอบชุดใหม่</h2>
+          <p>เมื่ออัปโหลดไฟล์ข้อสอบชุดใหม่ขึ้น GitHub แล้ว สามารถเปิดใช้งานการ์ดนี้ได้ทันที</p>
+          <div class="exam-meta">
+            <span>รอเพิ่มไฟล์</span>
+            <span class="go-btn">เร็วๆ นี้</span>
+          </div>
+        </div>
+
+        <!--
+        ตัวอย่างเวลาเพิ่มชุดที่ 2 จริง ให้คัดลอกบล็อกนี้มาวางแทน div ด้านบน แล้วแก้ชื่อไฟล์/ข้อความ:
+        <a href="set2.html" class="exam-card">
+          <div class="exam-top">
+            <span class="exam-emoji">🔢</span>
+            <span class="badge badge-ready">ชุดที่ 2 • พร้อมสอบ</span>
+          </div>
+          <h2>ชื่อชุดข้อสอบชุดที่ 2</h2>
+          <p>คำอธิบายสั้นๆ ของชุดข้อสอบ</p>
+          <div class="exam-meta">
+            <span>40 ข้อ</span>
+            <span class="go-btn">เข้าทำข้อสอบ →</span>
+          </div>
+        </a>
+        -->
+      </div>
+    </main>
+  </div>
+</body>
+</html>
