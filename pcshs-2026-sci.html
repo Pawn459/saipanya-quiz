@@ -3490,153 +3490,171 @@
       }
     });
 
-    // Init
+  // Init
     if ("speechSynthesis" in window) window.speechSynthesis.getVoices();
     renderCountPills();
 
-/* ===== แถบเลือกข้อแบบปุ่มตัวเลข (สไตล์เดียวกับภาพขวามือ) ===== */
-(() => {
-  const STYLE_ID = 'qbar-style';
-  const BAR_ID = 'qbar-strip';
+    /* ===== แถบเลือกข้อแบบปุ่มตัวเลข (ผูกกับ quizScreen โดยตรง) ===== */
+    (() => {
+      const STYLE_ID = "qbar-style";
+      const BAR_ID = "qbar-strip";
+      let isBuilding = false;
 
-  function injectStyle() {
-    if (document.getElementById(STYLE_ID)) return;
-    const style = document.createElement('style');
-    style.id = STYLE_ID;
-    style.textContent = `
-      /* ซ่อนปุ่มลอยมุมขวาล่างเดิม */
-      #qp-fab { display: none !important; }
-
-      #${BAR_ID} {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        align-items: center;
-        padding: 10px 4px 14px;
-        margin: 8px 0 12px;
-        border-bottom: 1px solid #e2e8f0;
+      function injectStyle() {
+        if (document.getElementById(STYLE_ID)) return;
+        const style = document.createElement("style");
+        style.id = STYLE_ID;
+        style.textContent = `
+          #qp-fab { display: none !important; }
+          #${BAR_ID} {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            padding: 10px 4px 14px;
+            margin: 8px 0 12px;
+            border-bottom: 1px solid #e2e8f0;
+          }
+          .qbar-btn {
+            min-width: 42px;
+            height: 36px;
+            padding: 0 10px;
+            border-radius: 10px;
+            border: 1.5px solid #cbd5e1;
+            background: #ffffff;
+            color: #1e293b;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .15s ease;
+            line-height: 1;
+          }
+          .qbar-btn:hover { border-color: #6366f1; background: #f8fafc; }
+          .qbar-btn.is-current {
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, .14);
+            color: #3730a3;
+          }
+        `;
+        document.head.appendChild(style);
       }
-      .qbar-btn {
-        min-width: 42px;
-        height: 36px;
-        padding: 0 10px;
-        border-radius: 10px;
-        border: 1.5px solid #cbd5e1;
-        background: #ffffff;
-        color: #1e293b;
-        font-family: inherit;
-        font-size: 14px;
-        font-weight: 700;
-        cursor: pointer;
-        transition: all .15s ease;
-        line-height: 1;
+
+      function getQuestionList() {
+        if (typeof state !== "undefined" && Array.isArray(state.questions) && state.questions.length) {
+          return state.questions;
+        }
+        if (typeof QUESTIONS !== "undefined" && Array.isArray(QUESTIONS) && QUESTIONS.length) {
+          return QUESTIONS;
+        }
+        return [];
       }
-      .qbar-btn:hover {
-        border-color: #6366f1;
-        background: #f8fafc;
+
+      function jumpToIndex(targetIdx) {
+        const list = getQuestionList();
+        if (!list.length || targetIdx < 0 || targetIdx >= list.length) return;
+
+        // รองรับทั้งแบบ state.index / currentIndex และฟังก์ชัน render ของไฟล์
+        if (typeof state !== "undefined") {
+          state.index = targetIdx;
+          if (typeof renderQuiz === "function") { renderQuiz(); return; }
+          if (typeof renderQuestion === "function") { renderQuestion(); return; }
+        }
+        if (typeof currentIndex !== "undefined") {
+          currentIndex = targetIdx;
+        }
+        if (typeof renderQuestion === "function") { renderQuestion(targetIdx); return; }
+        if (typeof showQuestion === "function") { showQuestion(targetIdx); return; }
+
+        // ทางสำรอง: เดินหน้า/ถอยหลังด้วยปุ่มที่มีอยู่
+        const curMatch = (document.body.innerText || "").match(/ข้อที่\s*(\d+)\s*\/\s*\d+/);
+        const curIdx = curMatch ? Number(curMatch[1]) - 1 : 0;
+        const diff = targetIdx - curIdx;
+        const prevBtn = document.getElementById("prevBtn");
+        const nextBtn = document.getElementById("nextBtn");
+        if (diff > 0 && nextBtn) {
+          for (let i = 0; i < diff; i++) nextBtn.click();
+        } else if (diff < 0 && prevBtn) {
+          for (let i = 0; i < Math.abs(diff); i++) prevBtn.click();
+        }
       }
-      .qbar-btn.is-current {
-        border-color: #4f46e5;
-        box-shadow: 0 0 0 3px rgba(79, 70, 229, .14);
-        color: #3730a3;
+
+      function syncCurrent() {
+        const bar = document.getElementById(BAR_ID);
+        if (!bar) return;
+        let idx = 0;
+        if (typeof state !== "undefined" && typeof state.index === "number") {
+          idx = state.index;
+        } else {
+          const m = (document.body.innerText || "").match(/ข้อที่\s*(\d+)\s*\/\s*\d+/);
+          if (m) idx = Number(m[1]) - 1;
+        }
+        bar.querySelectorAll(".qbar-btn").forEach((b) => {
+          b.classList.toggle("is-current", Number(b.dataset.idx) === idx);
+        });
       }
-      .qbar-btn.is-correct {
-        border-color: #16a34a;
-        background: #f0fdf4;
-        color: #15803d;
+
+      function buildBar() {
+        if (isBuilding) return;
+        isBuilding = true;
+        try {
+          const quizScreen = document.getElementById("quizScreen");
+          if (!quizScreen || quizScreen.classList.contains("hidden")) return;
+
+          const list = getQuestionList();
+          if (!list.length) return;
+
+          injectStyle();
+
+          let bar = document.getElementById(BAR_ID);
+          if (!bar) {
+            bar = document.createElement("div");
+            bar.id = BAR_ID;
+            bar.setAttribute("role", "navigation");
+            bar.setAttribute("aria-label", "เลือกข้อสอบ");
+            const anchor = quizScreen.querySelector(".progress-wrap, .topbar, header") || quizScreen.firstElementChild;
+            if (anchor) anchor.insertAdjacentElement("afterend", bar);
+            else quizScreen.prepend(bar);
+          }
+
+          if (bar.childElementCount !== list.length) {
+            bar.innerHTML = "";
+            list.forEach((q, idx) => {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "qbar-btn";
+              btn.dataset.idx = String(idx);
+              btn.textContent = String(q.orig ?? (idx + 1));
+              btn.addEventListener("click", () => jumpToIndex(idx));
+              bar.appendChild(btn);
+            });
+          }
+          syncCurrent();
+        } finally {
+          isBuilding = false;
+        }
       }
-      .qbar-btn.is-wrong {
-        border-color: #ef4444;
-        background: #fef2f2;
-        color: #dc2626;
+
+      // ผูกกับปุ่มเริ่มสอบแบบไม่ทับของเดิม + สังเกตเฉพาะตอนสลับหน้า
+      const startBtn = document.getElementById("startBtn");
+      if (startBtn) {
+        startBtn.addEventListener("click", () => setTimeout(buildBar, 60));
       }
-      .qbar-btn.is-flagged::after {
-        content: "•";
-        color: #dc2626;
-        margin-left: 3px;
+
+      const quizScreen = document.getElementById("quizScreen");
+      if (quizScreen) {
+        const obs = new MutationObserver(() => buildBar());
+        obs.observe(quizScreen, { attributes: true, attributeFilter: ["class"] });
       }
-    `;
-    document.head.appendChild(style);
-  }
 
-  function findAnchor() {
-    // หาแถบ progress / โหมดฝึกฝน ด้านบนของหน้าทำข้อสอบ
-    const candidates = Array.from(document.querySelectorAll('div, section, header'));
-    return candidates.find(el => {
-      const txt = (el.textContent || '');
-      return txt.includes('ตอบแล้ว') && txt.includes('เปลี่ยนโหมด') && el.offsetHeight > 0 && el.offsetHeight < 180;
-    }) || document.querySelector('#quiz-view, .quiz-container, main') || null;
-  }
-
-  function jumpToQuestion(idx) {
-    if (typeof currentIndex !== 'undefined') {
-      try { currentIndex = idx; } catch (_) {}
-    }
-    if (typeof renderQuestion === 'function') {
-      renderQuestion(idx);
-    } else if (typeof showQuestion === 'function') {
-      showQuestion(idx);
-    }
-    syncActiveState(idx);
-  }
-
-  function syncActiveState(currentIdx) {
-    const bar = document.getElementById(BAR_ID);
-    if (!bar) return;
-    bar.querySelectorAll('.qbar-btn').forEach(btn => {
-      const i = Number(btn.dataset.idx);
-      btn.classList.toggle('is-current', i === currentIdx);
-    });
-  }
-
-  function buildBar() {
-    if (typeof QUESTIONS === 'undefined' || !Array.isArray(QUESTIONS) || !QUESTIONS.length) return;
-    injectStyle();
-
-    const anchor = findAnchor();
-    if (!anchor) return;
-
-    let bar = document.getElementById(BAR_ID);
-    if (!bar) {
-      bar = document.createElement('div');
-      bar.id = BAR_ID;
-      bar.setAttribute('role', 'navigation');
-      bar.setAttribute('aria-label', 'เลือกข้อสอบ');
-      anchor.insertAdjacentElement('afterend', bar);
-    }
-
-    if (bar.childElementCount !== QUESTIONS.length) {
-      bar.innerHTML = '';
-      QUESTIONS.forEach((q, idx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'qbar-btn';
-        btn.dataset.idx = String(idx);
-        btn.textContent = String(q.orig ?? (idx + 1));
-        btn.title = `ข้อ ${q.orig ?? (idx + 1)}${q.cat ? ' • ' + q.cat : ''}`;
-        btn.addEventListener('click', () => jumpToQuestion(idx));
-        bar.appendChild(btn);
+      document.addEventListener("click", (e) => {
+        if (e.target && e.target.closest("#nextBtn, #prevBtn, #qbar-strip")) {
+          setTimeout(syncCurrent, 40);
+        }
       });
-    }
 
-    // อัปเดตกรอบข้อปัจจุบันจากข้อความ "ข้อที่ X / Y" ถ้ามี
-    const m = (document.body.innerText || '').match(/ข้อที่\s*(\d+)\s*\/\s*\d+/);
-    if (m) syncActiveState(Number(m[1]) - 1);
-  }
-
-  function start() {
-    buildBar();
-    const obs = new MutationObserver(() => buildBar());
-    obs.observe(document.body, { childList: true, subtree: true });
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', start);
-  } else {
-    start();
-  }
-})();    
-    
+      buildBar();
+    })();
   </script>
 </body>
 </html>
