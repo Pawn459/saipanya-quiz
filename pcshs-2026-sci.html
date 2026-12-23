@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PCSHS Science Mathematics Test 2026 — วิทยาศาสตร์ (ทดลอง ว00–ว03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-a: #f4f6ff;
+      --bg-b: #f9f5ff;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --border-soft: #e0e7ff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #5b4cf5;
+      --primary-2: #7c3aed;
+      --primary-soft: #eef2ff;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --bad-bg: #fef2f2;
+      --bad-border: #ef4444;
+      --bad-text: #991b1b;
+      --warn-bg: #fff7ed;
+      --warn-border: #fb923c;
+      --warn-text: #9a3412;
+      --shadow: 0 10px 30px rgba(79, 70, 229, 0.08);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, var(--bg-a), var(--bg-b));
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      padding: 16px;
+    }
+
+    .app {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* Top Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #4f46e5, #8b5cf6);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      box-shadow: 0 6px 16px rgba(91, 76, 245, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-title { font-size: 1.05rem; font-weight: 700; color: #0f172a; line-height: 1.25; }
+    .brand-sub { font-size: 0.78rem; color: var(--muted); }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .pill-btn:hover { border-color: #c7d2fe; transform: translateY(-1px); }
+    .pill-btn.active-off { color: var(--muted); background: #f8fafc; }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Start Screen */
+    .start-hero { text-align: center; padding: 8px 0 20px; }
+
+    .eyebrow {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: #4338ca;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .start-hero h1 {
+      font-size: clamp(1.6rem, 4vw, 2.3rem);
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .start-hero h1 span { color: var(--primary); }
+    .start-hero p { color: var(--muted); font-size: 0.92rem; max-width: 640px; margin: 0 auto; }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 18px 0;
+    }
+
+    .mode-card {
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      cursor: pointer;
+      background: #fff;
+      transition: all 0.15s ease;
+      position: relative;
+      text-align: left;
+    }
+
+    .mode-card:hover { border-color: #a5b4fc; }
+    .mode-card.selected { border-color: var(--primary); background: #f8f9ff; }
+
+    .mode-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      display: none;
+    }
+
+    .mode-card.selected .mode-badge { display: inline-block; }
+    .mode-icon { font-size: 1.35rem; margin-bottom: 6px; }
+    .mode-title { font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
+    .mode-desc { font-size: 0.82rem; color: var(--muted); }
+
+    .options-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .count-label { font-size: 0.82rem; font-weight: 600; margin-bottom: 6px; color: #334155; }
+    .count-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .count-pill {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .count-pill.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .toggle-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-check input { width: 16px; height: 16px; accent-color: var(--primary); }
+
+    .info-note {
+      background: #fefce8;
+      border: 1px solid #fde68a;
+      color: #713f12;
+      font-size: 0.84rem;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .primary-cta {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 20px;
+      background: linear-gradient(90deg, var(--primary), var(--primary-2));
+      color: #fff;
+      font-family: inherit;
+      font-size: 1.02rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(91, 76, 245, 0.3);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .primary-cta:hover { filter: brightness(1.05); transform: translateY(-1px); }
+
+    /* Quiz Header Status */
+    .status-bar {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .status-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .status-left, .status-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mode-chip {
+      background: var(--primary-soft);
+      color: #4338ca;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .progress-label { font-weight: 700; font-size: 0.96rem; }
+
+    .stat-pill {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .stat-pill.green { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+    .stat-pill.warn { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--primary-2));
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* Question Card */
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tag-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+    }
+    .tag.cat { background: #f3e8ff; color: #6d28d9; }
+
+    .flag-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #475569;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .flag-btn.flagged {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #92400e;
+    }
+
+    .q-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: #0f172a;
+      white-space: pre-line;
+    }
+
+    .q-subprompt {
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin: 14px 0 12px;
+      color: #0f172a;
+    }
+
+    .img-frame {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 14px;
+      margin: 12px 0;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .img-frame svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .exam-table {
+      width: 100%;
+      max-width: 620px;
+      margin: 12px auto 0;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: #fff;
+    }
+
+    .exam-table th, .exam-table td {
+      border: 1px solid #64748b;
+      padding: 8px 10px;
+      text-align: center;
+    }
+
+    .exam-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* Choices */
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .choice-btn {
+      width: 100%;
+      border: 2px solid var(--border);
+      background: #fff;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.14s ease;
+      position: relative;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: #a5b4fc;
+      background: #f8f9ff;
+    }
+
+    .choice-btn:disabled { cursor: default; }
+
+    .choice-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .choice-text { flex: 1; line-height: 1.4; }
+    .choice-mark { font-size: 1.1rem; font-weight: 700; flex-shrink: 0; display: none; }
+
+    .choice-btn.selected {
+      border-color: var(--primary);
+      background: #eef2ff;
+    }
+    .choice-btn.selected .choice-num { background: var(--primary); color: #fff; }
+
+    .choice-btn.correct {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      font-weight: 600;
+    }
+    .choice-btn.correct .choice-num { background: var(--ok-border); color: #fff; }
+    .choice-btn.correct .choice-mark { display: inline-block; color: #059669; }
+
+    .choice-btn.wrong {
+      border-color: var(--bad-border);
+      background: var(--bad-bg);
+      color: var(--bad-text);
+      font-weight: 600;
+    }
+    .choice-btn.wrong .choice-num { background: var(--bad-border); color: #fff; }
+    .choice-btn.wrong .choice-mark { display: inline-block; color: #dc2626; }
+
+    .choice-btn.dimmed { opacity: 0.55; }
+
+    /* Feedback Box */
+    .feedback-box {
+      border-radius: 16px;
+      padding: 16px;
+      margin: 14px 0 18px;
+      border: 1px solid var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .feedback-box.is-wrong {
+      border-color: #fdba74;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .feedback-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .feedback-title { font-weight: 700; font-size: 0.98rem; }
+    .tts-controls { display: flex; gap: 6px; }
+
+    .tts-btn {
+      border: 1px solid rgba(15, 23, 42, 0.16);
+      background: #fff;
+      color: #0f172a;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .tts-btn:hover { background: #f8fafc; }
+    .feedback-body { font-size: 0.9rem; line-height: 1.6; color: #1e293b; }
+    .feedback-body ul { margin: 6px 0 0 18px; }
+    .feedback-body li { margin-bottom: 3px; }
+
+    /* Footer Nav */
+    .q-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .nav-right { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .btn-ghost {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #334155;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .btn-ghost:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-finish {
+      border: 1px solid #fecdd3;
+      background: #fff1f2;
+      color: #e11d48;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .btn-next {
+      border: none;
+      background: linear-gradient(90deg, var(--primary), var(--primary-2));
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .kb-tip {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    /* Result Screen */
+    .score-banner {
+      text-align: center;
+      padding: 20px 16px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #eef2ff, #f5f3ff);
+      border: 1px solid #ddd6fe;
+      margin-bottom: 18px;
+    }
+
+    .score-big {
+      font-size: clamp(2.2rem, 6vw, 3.2rem);
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.15;
+    }
+
+    .score-stats {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 12px 0 16px;
+    }
+
+    .result-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .review-list { display: grid; gap: 14px; margin-top: 18px; }
+    .review-item {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      background: #fff;
+    }
+    .review-item.ok { border-left: 5px solid var(--ok-border); }
+    .review-item.bad { border-left: 5px solid var(--bad-border); }
+    .review-item.skip { border-left: 5px solid #94a3b8; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 22px;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .map-cell {
+      height: 44px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+    }
+    .map-cell.current { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(91, 76, 245, 0.2); }
+    .map-cell.ans { background: #eef2ff; border-color: #818cf8; color: #3730a3; }
+    .map-cell.ok { background: #ecfdf5; border-color: var(--ok-border); color: #065f46; }
+    .map-cell.bad { background: #fef2f2; border-color: var(--bad-border); color: #991b1b; }
+    .map-cell.flagged::after {
+      content: "🚩";
+      font-size: 10px;
+      position: absolute;
+      top: 1px;
+      right: 2px;
+    }
+
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* TV Mode */
+    body.tv-mode { font-size: 18px; }
+    body.tv-mode .app { max-width: 1220px; }
+    body.tv-mode .tv-active-btn {
+      background: #e0f2fe;
+      border-color: #0284c7;
+      color: #0369a1;
+      font-weight: 700;
+    }
+    body.tv-mode .q-text, body.tv-mode .q-subprompt { font-size: 1.3rem; }
+    body.tv-mode .choice-btn { font-size: 1.12rem; padding: 16px 18px; }
+    body.tv-mode .feedback-body { font-size: 1.05rem; }
+
+    @media (max-width: 680px) {
+      .mode-grid, .choices-grid { grid-template-columns: 1fr; }
+      .card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">🔬</div>
+        <div>
+          <div class="brand-title">PCSHS Pre-Test 2026</div>
+          <div class="brand-sub" id="headerSub">แบบทดสอบวิชาวิทยาศาสตร์ (ชุดทดลอง ว00–ว03 • 4 ข้อ)</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="index.html" class="pill-btn">📚 เลือกชุดสอบ</a>
+        <button type="button" class="pill-btn" id="tvModeBtn">🖥️ โหมดจอทีวี: ปิด</button>
+        <button type="button" class="pill-btn" id="ttsToggleBtn">🗣️ อ่านเฉลย: เปิด</button>
+        <button type="button" class="pill-btn" id="sfxToggleBtn">🔊 เปิดเสียง</button>
+      </div>
+    </header>
+
+    <!-- Start Screen -->
+    <section class="card" id="startScreen">
+      <div class="start-hero">
+        <div class="eyebrow" id="startEyebrow">สนามสอบเสมือนจริง • 2026 • ชุดทดลองหน้า ว00–ว03</div>
+        <h1>เกมตะลุยโจทย์<span>วิทยาศาสตร์</span><br>PCSHS ระดับประถมศึกษา</h1>
+        <p>การทดสอบวัดความรู้วิทยาศาสตร์ – คณิตศาสตร์ (PCSHS Science Mathematics Test 2026) เครือข่ายสถานศึกษากลุ่มโรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย • สอบ 12 ก.ค. 2569</p>
+      </div>
+
+      <div class="mode-grid">
+        <button type="button" class="mode-card selected" data-mode="practice" id="modePractice">
+          <span class="mode-badge">เลือกอยู่</span>
+          <div class="mode-icon">🎮</div>
+          <div class="mode-title">โหมดฝึกฝน (เฉลยทันที)</div>
+          <div class="mode-desc">ตอบปุ๊บรู้ผลปั๊บ! แสดงสีเขียว/แดง พร้อมคำอธิบายเหตุผลและเสียงบรรยายทันทีหลังตอบทุกข้อ</div>
+        </button>
+        <button type="button" class="mode-card" data-mode="exam" id="modeExam">
+          <span class="mode-badge">เลือกอยู่</span>
+          <div class="mode-icon">📝</div>
+          <div class="mode-title">โหมดสอบเสมือนจริง</div>
+          <div class="mode-desc" id="examModeDesc">จับเวลาถอยหลัง ไม่เฉลยระหว่างทำ กดส่งคำตอบเมื่อครบแล้วดูสรุปคะแนนทั้งหมด</div>
+        </button>
+      </div>
+
+      <div class="options-bar">
+        <div>
+          <div class="count-label">จำนวนข้อที่ต้องการเล่น</div>
+          <div class="count-pills" id="countPills"></div>
+        </div>
+        <label class="toggle-check">
+          <input type="checkbox" id="shuffleCheck">
+          <span>สลับลำดับข้อสอบ</span>
+        </label>
+      </div>
+
+      <div class="info-note">
+        <span>✅</span>
+        <div id="infoText">ชุดทดลองนี้บรรจุข้อสอบหน้า ว01–ว03 ครบ 4 ข้อแรก (จากต้นฉบับทั้งหมด 60 ข้อ เวลา 120 นาที) แผนภาพและตารางทั้งหมดวาดใหม่สะอาดไม่มีรอยขีดเขียน และรวมอยู่ในไฟล์เดียวไม่ต้องพึ่งไฟล์รูปแยก</div>
+      </div>
+
+      <button type="button" class="primary-cta" id="startBtn">🚀 เริ่มทำแบบทดสอบ</button>
+    </section>
+
+    <!-- Quiz Screen -->
+    <section class="hidden" id="quizScreen">
+      <div class="status-bar">
+        <div class="status-top">
+          <div class="status-left">
+            <span class="mode-chip" id="modeChip">ฝึกฝน</span>
+            <span class="progress-label" id="progressLabel">ข้อ 1 / 4</span>
+          </div>
+          <div class="status-right">
+            <span class="stat-pill green" id="scorePill">ถูก 0</span>
+            <span class="stat-pill" id="timerPill">⏱️ 00:00</span>
+            <button type="button" class="pill-btn" id="mapBtn">🗺️ แผนที่ข้อ</button>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="q-meta">
+          <div class="tag-group">
+            <span class="tag" id="qOrigTag">ข้อต้นฉบับ #1</span>
+            <span class="tag cat" id="qCatTag">หมวดวิชา</span>
+          </div>
+          <button type="button" class="flag-btn" id="flagBtn">🚩 ปักหมุด</button>
+        </div>
+
+        <div class="q-text" id="qText"></div>
+        <div id="qDiagram"></div>
+        <div class="q-subprompt hidden" id="qSubprompt"></div>
+
+        <div class="choices-grid" id="choicesGrid"></div>
+
+        <div class="feedback-box hidden" id="feedbackBox">
+          <div class="feedback-head">
+            <div class="feedback-title" id="feedbackTitle"></div>
+            <div class="tts-controls">
+              <button type="button" class="tts-btn" id="playTtsBtn">🔊 ฟังคำอธิบาย</button>
+              <button type="button" class="tts-btn" id="stopTtsBtn">⏹️ หยุด</button>
+            </div>
+          </div>
+          <div class="feedback-body" id="feedbackBody"></div>
+        </div>
+
+        <div class="q-footer">
+          <button type="button" class="btn-ghost" id="prevBtn">← ก่อนหน้า</button>
+          <div class="nav-right">
+            <button type="button" class="btn-finish" id="finishBtn">ส่งคำตอบ</button>
+            <button type="button" class="btn-next" id="nextBtn">ข้อถัดไป →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="kb-tip">เคล็ดลับ: กดปุ่มตัวเลข 1–4 เพื่อเลือกคำตอบ และกด Enter เพื่อไปข้อถัดไป</div>
+    </section>
+
+    <!-- Result Screen -->
+    <section class="card hidden" id="resultScreen">
+      <div class="score-banner">
+        <div style="font-size:0.9rem;color:#4338ca;font-weight:600;margin-bottom:6px;">สรุปผลคะแนน</div>
+        <div class="score-big" id="resultScore">0 / 4</div>
+        <div id="resultMsg" style="font-weight:600;margin-top:4px;color:#334155;"></div>
+        <div class="score-stats">
+          <span class="stat-pill green" id="resCorrect">ถูก 0 ข้อ</span>
+          <span class="stat-pill warn" id="resWrong">ผิด 0 ข้อ</span>
+          <span class="stat-pill" id="resSkip">ไม่ได้ตอบ 0 ข้อ</span>
+          <span class="stat-pill" id="resTime">เวลาที่ใช้ 00:00</span>
+        </div>
+        <div class="result-actions">
+          <button type="button" class="btn-next" id="retryBtn">🔄 ทำใหม่อีกครั้ง</button>
+          <button type="button" class="btn-ghost" id="backStartBtn">🏠 กลับหน้าตั้งค่า</button>
+          <a href="index.html" class="btn-ghost" style="text-decoration:none;">📚 เลือกชุดสอบ</a>
+        </div>
+      </div>
+      <div style="font-weight:700;font-size:1.05rem;">เฉลยละเอียดทุกข้อ</div>
+      <div class="review-list" id="reviewList"></div>
+    </section>
+  </div>
+
+  <!-- Question Map Modal -->
+  <div class="modal-backdrop hidden" id="mapModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong>🗺️ แผนที่ข้อสอบ</strong>
+        <button type="button" class="btn-ghost" id="closeMapBtn" style="padding:6px 12px;">ปิด</button>
+      </div>
+      <div class="map-grid" id="mapGrid"></div>
+      <div class="map-legend">
+        <span>⬜ ยังไม่ตอบ</span>
+        <span>🟦 ตอบแล้ว (โหมดสอบ)</span>
+        <span>🟩 ถูก</span>
+        <span>🟥 ผิด</span>
+        <span>🚩 ปักหมุด</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Submit Modal -->
+  <div class="modal-backdrop hidden" id="confirmModal">
+    <div class="modal-card" style="text-align:center;">
+      <div style="font-size:2rem;margin-bottom:8px;">📋</div>
+      <strong style="font-size:1.1rem;display:block;margin-bottom:6px;">ยืนยันการส่งคำตอบ?</strong>
+      <p id="confirmDesc" style="color:var(--muted);font-size:0.9rem;margin-bottom:16px;"></p>
+      <div style="display:flex;gap:10px;justify-content:center;">
+        <button type="button" class="btn-ghost" id="cancelSubmitBtn">กลับไปทำต่อ</button>
+        <button type="button" class="btn-next" id="confirmSubmitBtn">ส่งคำตอบเลย</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. แผนภาพ SVG และตารางสะอาด (รวมในไฟล์เดียว ไม่ต้องใช้ไฟล์รูปแยก)
+    // =========================================================================
+    const DIAGRAMS = {
+      q1_scales: `
+        <div class="img-frame">
+          <svg viewBox="0 0 620 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="เครื่องชั่งสปริง 3 อัน แผ่นวัสดุ A 3 นิวตัน B 6 นิวตัน C 9 นิวตัน">
+            <defs>
+              <linearGradient id="scaleBody" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#f8fafc"/>
+                <stop offset="100%" stop-color="#e2e8f0"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Scale A: 3 N -->
+            <g transform="translate(30, 8)">
+              <circle cx="80" cy="14" r="10" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+              <rect x="44" y="24" width="72" height="148" rx="6" fill="url(#scaleBody)" stroke="#1e293b" stroke-width="2.2"/>
+              <text x="80" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">เครื่องชั่ง</text>
+              <text x="80" y="55" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">(N)</text>
+              <rect x="64" y="64" width="32" height="98" rx="3" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+              <!-- Spring compressed to 3 N (y=64 to 94) -->
+              <path d="M80 64 L74 69 L86 73 L74 77 L86 81 L74 85 L86 89 L80 94" fill="none" stroke="#334155" stroke-width="1.5"/>
+              <line x1="80" y1="94" x2="80" y2="178" stroke="#334155" stroke-width="1.5"/>
+              <!-- Indicator bar at 3 N (y = 66 + 3*9 = 93) -->
+              <line x1="58" y1="93" x2="96" y2="93" stroke="#1e293b" stroke-width="2.8"/>
+              <!-- Ticks 0..10 -->
+              <g font-size="8.5" fill="#0f172a" font-weight="600">
+                <line x1="88" y1="66" x2="96" y2="66" stroke="#0f172a" stroke-width="1.1"/><text x="100" y="69">0</text>
+                <line x1="88" y1="75" x2="96" y2="75" stroke="#0f172a" stroke-width="1.1"/><text x="100" y="78">1</text>
+                <line x1="88" y1="84" x2="96" y2="84" stroke="#0f172a" stroke-width="1.1"/><text x="100" y="87">2</text>
+                <line x1="88" y1="93" x2="96" y2="93" stroke="#0f172a" stroke-width="1.4"/><text x="100" y="96">3</text>
+                <line x1="88" y1="102" x2="96" y2="102" stroke="#0f172a" stroke-width="1.1"/><text x="100" y="105">4</text>
+                <line x1="88" y1="111" x2="96" y2="111" stroke="#0f172a" stroke-width="1.1"/><text x="100" y="114">5</text>
+                <line x1="88" y1="120" x2="96" y2="120" stroke="#0f172a" stroke-width="1.1"/><text x="100" y="123">6</text>
+                <line x1="88" y1="129" x2="96" y2="129" stroke="#0f172a" stroke-width="1.1"/><text x="100" y="132">7</text>
+                <line x1="88" y1="138" x2="96" y2="138" stroke="#0f172a" stroke-width="1.1"/><text x="100" y="141">8</text>
+                <line x1="88" y1="147" x2="96" y2="147" stroke="#0f172a" stroke-width="1.1"/><text x="100" y="150">9</text>
+                <line x1="88" y1="156" x2="96" y2="156" stroke="#0f172a" stroke-width="1.1"/><text x="99" y="159">10</text>
+              </g>
+              <path d="M80 172 L80 183 C88 183 88 196 80 196 C75 196 74 192 74 190" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+              <polygon points="36,214 114,214 128,197 50,197" fill="#f8fafc" stroke="#1e293b" stroke-width="1.8"/>
+              <text x="80" y="240" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">แผ่นวัสดุ A</text>
+            </g>
+
+            <!-- Scale B: 6 N -->
+            <g transform="translate(230, 8)">
+              <circle cx="80" cy="14" r="10" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+              <rect x="44" y="24" width="72" height="148" rx="6" fill="url(#scaleBody)" stroke="#1e293b" stroke-width="2.2"/>
+              <text x="80" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">เครื่องชั่ง</text>
+              <text x="80" y="55" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">(N)</text>
+              <rect x="64" y="64" width="32" height="98" rx="3" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+              <!-- Spring stretched to 6 N (y=64 to 120) -->
+              <path d="M80 64 L74 70 L86 76 L74 82 L86 88 L74 94 L86 100 L74 106 L86 112 L80 120" fill="none" stroke="#334155" stroke-width="1.5"/>
+              <line x1="80" y1="120" x2="80" y2="178" stroke="#334155" stroke-width="1.5"/>
+              <!-- Indicator bar at 6 N (y = 66 + 6*9 = 120) -->
+              <line x1="58" y1="120" x2="96" y2="120" stroke="#1e293b" stroke-width="2.8"/>
+              <g font-size="8.5" fill="#0f172a" font-weight="600">
+                <line x1="88" y1="66" x2="96" y2="66" stroke="#0f172a" stroke-width="1.1"/><text x="100" y="69">0</text>
+                <line x1="88" y1="75" x2="96" y2="75" stroke="#0f172a" stroke-width="1.1"/><text x="100" y="78">1</text>
+                <line x1="88" y1="84" x2="96" y2="84" stroke="#0f172a" stroke-width="1.1"/><text x="100" y="87">2</text>
+                <line x1="88" y1="93" x2="96" y2="93" stroke="#0f172a" stroke-width="1.1"/><text x="100" y="96">3</text>
+                <line x1="88" y1="102" x2="96" y2="102" stroke="#0f172a" stroke-width="1.1"/><text x="100" y="105">4</text>
+                <line x1="88" y1="111" x2="96" y2="111" stroke="#0f172a" stroke-width="1.1"/><text x="100" y="114">5</text>
+                <line x1="88" y1="120" x2="96" y2="120" stroke="#0f172a" stroke-width="1.4"/><text x="100" y="123">6</text>
+                <line x1="88" y1="129" x2="96" y2="129" stroke="#0f172a" stroke-width="1.1"/><text x="100" y="132">7</text>
+                <line x1="88" y1="138" x2="96" y2="138" stroke="#0f172a" stroke-width="1.1"/><text x="100" y="141">8</text>
+                <line x1="88" y1="147" x2="96" y2="147" stroke="#0f172a" stroke-width="1.1"/><text x="100" y="150">9</text>
+                <line x1="88" y1="156" x2="96" y2="156" stroke="#0f172a" stroke-width="1.1"/><text x="99" y="159">10</text>
+              </g>
+              <path d="M80 172 L80 183 C88 183 88 196 80 196 C75 196 74 192 74 190" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+              <polygon points="36,214 114,214 128,197 50,197" fill="#f8fafc" stroke="#1e293b" stroke-width="1.8"/>
+              <text x="80" y="240" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">แผ่นวัสดุ B</text>
+            </g>
+
+            <!-- Scale C: 9 N -->
+            <g transform="translate(430, 8)">
+              <circle cx="80" cy="14" r="10" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+              <rect x="44" y="24" width="72" height="148" rx="6" fill="url(#scaleBody)" stroke="#1e293b" stroke-width="2.2"/>
+              <text x="80" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">เครื่องชั่ง</text>
+              <text x="80" y="55" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">(N)</text>
+              <rect x="64" y="64" width="32" height="98" rx="3" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+              <!-- Spring stretched to 9 N (y=64 to 147) -->
+              <path d="M80 64 L74 71 L86 78 L74 85 L86 92 L74 99 L86 106 L74 113 L86 120 L74 127 L86 134 L74 141 L80 147" fill="none" stroke="#334155" stroke-width="1.5"/>
+              <line x1="80" y1="147" x2="80" y2="178" stroke="#334155" stroke-width="1.5"/>
+              <!-- Indicator bar at 9 N (y = 66 + 9*9 = 147) -->
+              <line x1="58" y1="147" x2="96" y2="147" stroke="#1e293b" stroke-width="2.8"/>
+              <g font-size="8.5" fill="#0f172a" font-weight="600">
+                <line x1="88" y1="66" x2="96" y2="66" stroke="#0f172a" stroke-width="1.1"/><text x="100" y="69">0</text>
+                <line x1="88" y1="75" x2="96" y2="75" stroke="#0f172a" stroke-width="1.1"/><text x="100" y="78">1</text>
+                <line x1="88" y1="84" x2="96" y2="84" stroke="#0f172a" stroke-width="1.1"/><text x="100" y="87">2</text>
+                <line x1="88" y1="93" x2="96" y2="93" stroke="#0f172a" stroke-width="1.1"/><text x="100" y="96">3</text>
+                <line x1="88" y1="102" x2="96" y2="102" stroke="#0f172a" stroke-width="1.1"/><text x="100" y="105">4</text>
+                <line x1="88" y1="111" x2="96" y2="111" stroke="#0f172a" stroke-width="1.1"/><text x="100" y="114">5</text>
+                <line x1="88" y1="120" x2="96" y2="120" stroke="#0f172a" stroke-width="1.1"/><text x="100" y="123">6</text>
+                <line x1="88" y1="129" x2="96" y2="129" stroke="#0f172a" stroke-width="1.1"/><text x="100" y="132">7</text>
+                <line x1="88" y1="138" x2="96" y2="138" stroke="#0f172a" stroke-width="1.1"/><text x="100" y="141">8</text>
+                <line x1="88" y1="147" x2="96" y2="147" stroke="#0f172a" stroke-width="1.4"/><text x="100" y="150">9</text>
+                <line x1="88" y1="156" x2="96" y2="156" stroke="#0f172a" stroke-width="1.1"/><text x="99" y="159">10</text>
+              </g>
+              <path d="M80 172 L80 183 C88 183 88 196 80 196 C75 196 74 192 74 190" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+              <polygon points="36,214 114,214 128,197 50,197" fill="#f8fafc" stroke="#1e293b" stroke-width="1.8"/>
+              <text x="80" y="240" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">แผ่นวัสดุ C</text>
+            </g>
+          </svg>
+          <p style="font-size:0.9rem;color:#334155;margin:12px auto 6px;max-width:620px;text-align:left;font-weight:500;">
+            จากนั้นนำแผ่นวัสดุแต่ละแผ่นมากั้นแสงจากหน้าต่างห้องเรียน แล้วสังเกตการมองเห็นต้นไม้ด้านนอก ได้ผลดังตาราง
+          </p>
+          <table class="exam-table">
+            <thead>
+              <tr>
+                <th style="width:35%;">แผ่นวัสดุ</th>
+                <th>ผลการสังเกตต้นไม้ด้านนอก</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>A</strong></td><td>มองเห็นชัดเจน</td></tr>
+              <tr><td><strong>B</strong></td><td>มองเห็นเลือนลาง</td></tr>
+              <tr><td><strong>C</strong></td><td>มองไม่เห็น</td></tr>
+            </tbody>
+          </table>
+        </div>
+      `,
+
+      q2_moon: `
+        <div class="img-frame">
+          <svg viewBox="0 0 460 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="เด็กชายส่องกล้องดูดวงจันทร์ตรงยอดต้นไม้ทางทิศตะวันออก">
+            <rect x="20" y="10" width="420" height="200" rx="14" fill="#eef2ff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <!-- Stars -->
+            <g fill="#6366f1" opacity="0.65">
+              <circle cx="115" cy="40" r="2.2"/>
+              <circle cx="160" cy="60" r="1.8"/>
+              <circle cx="305" cy="36" r="2.2"/>
+              <circle cx="348" cy="58" r="2"/>
+              <circle cx="290" cy="78" r="1.6"/>
+              <circle cx="385" cy="82" r="2.1"/>
+              <circle cx="78" cy="68" r="1.8"/>
+            </g>
+            <!-- Full Moon above treetop -->
+            <circle cx="235" cy="58" r="29" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+            <circle cx="224" cy="50" r="5" fill="#fde047" opacity="0.7"/>
+            <circle cx="246" cy="66" r="6.5" fill="#fde047" opacity="0.7"/>
+            <circle cx="242" cy="46" r="3.5" fill="#fde047" opacity="0.7"/>
+            <!-- Tree -->
+            <rect x="228" y="138" width="14" height="52" fill="#92400e"/>
+            <path d="M188 148 Q175 112 206 105 Q214 84 235 88 Q258 84 266 106 Q296 112 280 148 Z" fill="#86efac" stroke="#166534" stroke-width="2"/>
+            <!-- Distant House -->
+            <g transform="translate(308, 128)">
+              <rect x="0" y="22" width="76" height="40" fill="#fff" stroke="#334155" stroke-width="1.8"/>
+              <polygon points="-6,22 38,-4 82,22" fill="#e2e8f0" stroke="#334155" stroke-width="1.8"/>
+              <rect x="12" y="34" width="14" height="14" fill="#dbeafe" stroke="#334155" stroke-width="1.4"/>
+              <rect x="33" y="42" width="14" height="20" fill="#cbd5e1" stroke="#334155" stroke-width="1.4"/>
+              <rect x="54" y="34" width="14" height="14" fill="#dbeafe" stroke="#334155" stroke-width="1.4"/>
+            </g>
+            <!-- Ground -->
+            <path d="M20 185 Q120 175 230 185 T440 185 L440 210 L20 210 Z" fill="#bbf7d0"/>
+            <!-- Boy looking through telescope -->
+            <g transform="translate(115, 118)">
+              <!-- Tripod -->
+              <line x1="36" y1="22" x2="22" y2="70" stroke="#1e293b" stroke-width="2.5"/>
+              <line x1="36" y1="22" x2="50" y2="70" stroke="#1e293b" stroke-width="2.5"/>
+              <line x1="36" y1="22" x2="36" y2="72" stroke="#475569" stroke-width="2"/>
+              <!-- Telescope tube angled up toward moon -->
+              <g transform="translate(36, 20) rotate(-32)">
+                <rect x="-22" y="-5" width="46" height="10" rx="3" fill="#4f46e5" stroke="#1e293b" stroke-width="1.6"/>
+                <rect x="24" y="-6" width="8" height="12" rx="1" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+              </g>
+              <!-- Boy -->
+              <circle cx="0" cy="14" r="11" fill="#fde68a" stroke="#1e293b" stroke-width="1.8"/>
+              <path d="M-10 12 Q-2 0 11 10" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+              <rect x="-9" y="25" width="18" height="26" rx="6" fill="#60a5fa" stroke="#1e293b" stroke-width="1.8"/>
+              <line x1="6" y1="31" x2="22" y2="26" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+              <line x1="-4" y1="51" x2="-6" y2="71" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+              <line x1="5" y1="51" x2="8" y2="71" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <!-- Direction label -->
+            <text x="355" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4338ca">ทิศตะวันออก (20.00 น.)</text>
+            <!-- Dashed sight line -->
+            <line x1="172" y1="120" x2="220" y2="72" stroke="#6366f1" stroke-width="1.6" stroke-dasharray="5,4"/>
+          </svg>
+        </div>
+      `,
+
+      q4_forces: `
+        <div class="img-frame">
+          <svg viewBox="0 0 560 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="แผนภาพแรง A ไปทางทิศตะวันตก แรง B และ C ไปทางทิศตะวันออก กระทำต่อวัตถุมวล m">
+            <defs>
+              <marker id="arrowLeft" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                <path d="M10 0 L0 5 L10 10 z" fill="#1e293b"/>
+              </marker>
+              <marker id="arrowRight" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                <path d="M0 0 L10 5 L0 10 z" fill="#1e293b"/>
+              </marker>
+            </defs>
+            <!-- Floor -->
+            <line x1="150" y1="100" x2="410" y2="100" stroke="#0f172a" stroke-width="2.2"/>
+            <!-- Block m -->
+            <rect x="240" y="36" width="76" height="64" fill="#f8fafc" stroke="#0f172a" stroke-width="2.2"/>
+            <text x="278" y="75" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">m</text>
+            <!-- Force A (West) -->
+            <line x1="240" y1="68" x2="150" y2="68" stroke="#1e293b" stroke-width="2.4" marker-end="url(#arrowLeft)"/>
+            <text x="195" y="56" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">A</text>
+            <text x="78" y="73" text-anchor="middle" font-size="14" font-weight="600" fill="#334155">ทิศตะวันตก</text>
+            <!-- Force B (East) -->
+            <line x1="316" y1="52" x2="404" y2="52" stroke="#1e293b" stroke-width="2.4" marker-end="url(#arrowRight)"/>
+            <text x="360" y="42" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">B</text>
+            <!-- Force C (East) -->
+            <line x1="316" y1="84" x2="404" y2="84" stroke="#1e293b" stroke-width="2.4" marker-end="url(#arrowRight)"/>
+            <text x="360" y="76" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">C</text>
+            <text x="480" y="73" text-anchor="middle" font-size="14" font-weight="600" fill="#334155">ทิศตะวันออก</text>
+          </svg>
+          <p style="font-size:0.9rem;color:#334155;margin:10px auto 6px;max-width:620px;text-align:left;font-weight:500;">
+            ขนาดของแรงที่กระทำในแต่ละครั้งมีค่าดังตาราง
+          </p>
+          <table class="exam-table">
+            <thead>
+              <tr>
+                <th>ครั้งที่</th>
+                <th>แรง A (นิวตัน)</th>
+                <th>แรง B (นิวตัน)</th>
+                <th>แรง C (นิวตัน)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>50</td><td>25</td><td>15</td></tr>
+              <tr><td>2</td><td>70</td><td>30</td><td>60</td></tr>
+              <tr><td>3</td><td>90</td><td>45</td><td>45</td></tr>
+              <tr><td>4</td><td>110</td><td>50</td><td>50</td></tr>
+              <tr><td>5</td><td>130</td><td>55</td><td>85</td></tr>
+            </tbody>
+          </table>
+        </div>
+      `
+    };
+
+    // =========================================================================
+    // 2. คลังข้อสอบ (เพิ่มข้อถัดไป ว04 เป็นต้นไปต่อท้ายอาเรย์นี้ได้ทันที)
+    // =========================================================================
+    const QUESTIONS = [
+      {
+        orig: 1,
+        cat: "แรงและตัวกลางของแสง",
+        text: "เด็กหญิงแพรวานำแผ่นวัสดุ 3 ชนิด ที่มีขนาดเท่ากันมาชั่งด้วยเครื่องชั่งสปริง ได้ผลดังภาพ",
+        diagram: "q1_scales",
+        subprompt: "ข้อใดสรุปถูกต้องที่สุด",
+        choices: [
+          "แผ่นวัสดุ A มีน้ำหนักน้อยที่สุดและเป็นวัตถุโปร่งแสง",
+          "แผ่นวัสดุ B มีมวล 6 นิวตัน และเป็นวัตถุโปร่งแสง",
+          "แผ่นวัสดุ C มีมวลมากที่สุดและเป็นวัตถุทึบแสง",
+          "แผ่นวัสดุทั้งสามมีมวลเท่ากัน เนื่องจากมีขนาดเท่ากัน"
+        ],
+        answer: 2,
+        explanationHtml: `
+          <div>เครื่องชั่งสปริงอ่านค่าน้ำหนักได้ดังนี้ แผ่นวัสดุ <strong>A ประมาณ 3 นิวตัน</strong>, <strong>B ประมาณ 6 นิวตัน</strong> และ <strong>C ประมาณ 9 นิวตัน</strong> โดยเมื่อชั่งบนโลก วัตถุที่มีน้ำหนักมากที่สุดจะมีมวลมากที่สุดด้วย</div>
+          <ul>
+            <li>ข้อ 1 (ก.) ผิด เพราะมองเห็นต้นไม้ผ่านแผ่น A ได้ชัดเจน แสดงว่า A เป็น <strong>ตัวกลางโปร่งใส</strong> ไม่ใช่โปร่งแสง</li>
+            <li>ข้อ 2 (ข.) ผิด เพราะ <strong>นิวตัน</strong> เป็นหน่วยของ <strong>น้ำหนัก (แรง)</strong> ไม่ใช่หน่วยของมวล</li>
+            <li>ข้อ 3 (ค.) ถูกต้อง เพราะแผ่น C มีมวลมากที่สุด และมองไม่เห็นต้นไม้ด้านนอกจึงเป็น <strong>วัตถุทึบแสง</strong></li>
+            <li>ข้อ 4 (ง.) ผิด เพราะวัสดุต่างชนิดกันแม้มีขนาดเท่ากัน แต่ความหนาแน่นต่างกัน มวลจึงไม่เท่ากัน</li>
+          </ul>
+        `,
+        tts: "คำตอบที่ถูกต้องคือข้อ 3 คอควาย แผ่นวัสดุ ซี มีมวลมากที่สุดและเป็นวัตถุทึบแสง เพราะเครื่องชั่งสปริงวัดได้ เอ 3 นิวตัน บี 6 นิวตัน และ ซี 9 นิวตัน ส่วนการกั้นแสง แผ่น เอ มองเห็นชัดเจนจึงเป็นตัวกลางโปร่งใส แผ่น บี มองเห็นเลือนลางเป็นตัวกลางโปร่งแสง และแผ่น ซี มองไม่เห็นจึงเป็นวัตถุทึบแสง ส่วนข้อ 2 ผิดเพราะนิวตันเป็นหน่วยของน้ำหนักไม่ใช่มวลครับ"
+      },
+      {
+        orig: 2,
+        cat: "ดาราศาสตร์ • ดวงจันทร์",
+        text: "เด็กชายอุเทนสังเกตดวงจันทร์ในคืนหนึ่ง พบว่า ดวงจันทร์ปรากฏในทิศตะวันออก อยู่ตรงกับยอดต้นไม้พอดีในเวลา 20.00 น. ดังภาพ หากเด็กชายอุเทนกลับมาสังเกตที่จุดเดิม ในเวลาเดียวกันของคืนถัดไป ตำแหน่งของดวงจันทร์จะเปลี่ยนไปอย่างไร เพราะเหตุใด",
+        diagram: "q2_moon",
+        choices: [
+          "ดวงจันทร์จะอยู่ต่ำกว่ายอดต้นไม้ (ยังไม่ถึงจุดเดิม) เนื่องจากดวงจันทร์โคจรรอบโลกในทิศทางเดียวกับการหมุนรอบตัวเองของโลก",
+          "ดวงจันทร์จะอยู่ต่ำกว่ายอดต้นไม้ (ยังไม่ถึงจุดเดิม) เนื่องจากดวงจันทร์โคจรรอบโลกในทิศทางตรงข้ามกับการหมุนรอบตัวเองของโลก",
+          "ดวงจันทร์จะอยู่สูงกว่ายอดต้นไม้ (เลยจุดเดิมไปแล้ว) เนื่องจากดวงจันทร์โคจรรอบโลกในทิศทางเดียวกับการหมุนรอบตัวเองของโลก",
+          "ดวงจันทร์จะอยู่สูงกว่ายอดต้นไม้ (เลยจุดเดิมไปแล้ว) เนื่องจากดวงจันทร์โคจรรอบโลกในทิศทางตรงข้ามกับการหมุนรอบตัวเองของโลก"
+        ],
+        answer: 0,
+        explanationHtml: `
+          <div>โลกหมุนรอบตัวเองจากทิศตะวันตกไปทิศตะวันออก และ <strong>ดวงจันทร์โคจรรอบโลกในทิศทางเดียวกัน</strong> ทำให้แต่ละวันดวงจันทร์จะขึ้นช้าลงวันละประมาณ 50 นาที</div>
+          <ul>
+            <li>เมื่อกลับมาสังเกตที่เวลาเดิม (20.00 น.) ของคืนถัดไป ดวงจันทร์จึงยังไม่ขึ้นมาถึงยอดต้นไม้ นั่นคือ <strong>อยู่ต่ำกว่ายอดต้นไม้ (ยังไม่ถึงจุดเดิม)</strong></li>
+          </ul>
+        `,
+        tts: "คำตอบที่ถูกต้องคือข้อ 1 กอไก่ ดวงจันทร์จะอยู่ต่ำกว่ายอดต้นไม้หรือยังไม่ถึงจุดเดิม เนื่องจากดวงจันทร์โคจรรอบโลกในทิศทางเดียวกับการหมุนรอบตัวเองของโลก ทำให้ในแต่ละคืนดวงจันทร์ขึ้นช้าลงประมาณวันละ 50 นาที ดังนั้นเวลา 20 นาฬิกาของคืนถัดไปจึงยังไม่ถึงตำแหน่งยอดต้นไม้เดิมครับ"
+      },
+      {
+        orig: 3,
+        cat: "ดาราศาสตร์ • ระบบสุริยะ",
+        text: "พิจารณาข้อความเกี่ยวกับระบบสุริยะต่อไปนี้\n1) ดาวศุกร์เป็นดาวเคราะห์ที่มีอุณหภูมิพื้นผิวสูงที่สุดในระบบสุริยะ\n2) ดาวอังคารมีองค์ประกอบหลักเป็นแก๊สไฮโดรเจนและแก๊สฮีเลียมเช่นเดียวกับดาวพฤหัสบดี\n3) ดาวพฤหัสบดี ดาวเสาร์ ดาวยูเรนัส และดาวเนปจูน จัดเป็นดาวเคราะห์แก๊ส\n4) ดาวอังคารเป็นดาวที่มีฉายาว่าฝาแฝดของโลกเนื่องจากมีขนาดและมวลใกล้เคียงกัน\nข้อใดกล่าวถูกต้อง",
+        choices: [
+          "ข้อ 1) และ 2)",
+          "ข้อ 1) และ 3)",
+          "ข้อ 2) และ 4)",
+          "ข้อ 1), 3) และ 4)"
+        ],
+        answer: 1,
+        explanationHtml: `
+          <div>ข้อความที่ถูกต้องคือ <strong>ข้อ 1) และ ข้อ 3)</strong></div>
+          <ul>
+            <li>ข้อ 1) ถูกต้อง — ดาวศุกร์มีชั้นบรรยากาศหนาแน่นจากแก๊สคาร์บอนไดออกไซด์ เกิดภาวะเรือนกระจกรุนแรง จึงร้อนที่สุดในระบบสุริยะ</li>
+            <li>ข้อ 2) ผิด — ดาวอังคารเป็น <strong>ดาวเคราะห์หิน</strong> ไม่ใช่ดาวเคราะห์แก๊ส</li>
+            <li>ข้อ 3) ถูกต้อง — ดาวเคราะห์วงนอกทั้ง 4 ดวงในหลักสูตรประถมศึกษาจัดเป็นกลุ่มดาวเคราะห์แก๊ส</li>
+            <li>ข้อ 4) ผิด — ดาวที่มีฉายาว่า <strong>ฝาแฝดของโลก</strong> คือ <strong>ดาวศุกร์</strong> ไม่ใช่ดาวอังคาร</li>
+          </ul>
+        `,
+        tts: "คำตอบที่ถูกต้องคือข้อ 2 ขอไข่ ข้อ 1 และข้อ 3 ครับ เพราะดาวศุกร์มีภาวะเรือนกระจกรุนแรงจึงมีอุณหภูมิพื้นผิวสูงที่สุดในระบบสุริยะ และดาวพฤหัสบดี ดาวเสาร์ ดาวยูเรนัส และดาวเนปจูน จัดเป็นกลุ่มดาวเคราะห์แก๊ส ส่วนข้อ 2 ผิดเพราะดาวอังคารเป็นดาวเคราะห์หิน และข้อ 4 ผิดเพราะฝาแฝดของโลกคือดาวศุกร์ไม่ใช่ดาวอังคารครับ"
+      },
+      {
+        orig: 4,
+        cat: "แรงลัพธ์และการเคลื่อนที่",
+        text: "วางวัตถุมวล m ไว้บนพื้นลื่น เมื่อทดลองออกแรง A B และ C กระทำต่อวัตถุพร้อมกัน จำนวน 5 ครั้ง โดยมีทิศทางของแรง ดังภาพ",
+        diagram: "q4_forces",
+        subprompt: "ผลการทดลองในข้อใดถูกต้อง",
+        choices: [
+          "ครั้งที่ 1 และ 2 วัตถุเคลื่อนที่ไปทางทิศตะวันตก ครั้งที่ 3 และ 4 วัตถุเคลื่อนที่ไปทางทิศตะวันออก และครั้งที่ 5 วัตถุไม่เคลื่อนที่",
+          "ครั้งที่ 1 และ 4 วัตถุเคลื่อนที่ไปทางทิศตะวันตก ครั้งที่ 2 และ 3 วัตถุเคลื่อนที่ไปทางทิศตะวันออก และครั้งที่ 5 วัตถุไม่เคลื่อนที่",
+          "ครั้งที่ 1 และ 4 วัตถุเคลื่อนที่ไปทางทิศตะวันตก ครั้งที่ 2 และ 5 วัตถุเคลื่อนที่ไปทางทิศตะวันออก และครั้งที่ 3 วัตถุไม่เคลื่อนที่",
+          "ครั้งที่ 1 และ 2 วัตถุเคลื่อนที่ไปทางทิศตะวันตก ครั้งที่ 4 และ 5 วัตถุเคลื่อนที่ไปทางทิศตะวันออก และครั้งที่ 3 วัตถุไม่เคลื่อนที่"
+        ],
+        answer: 2,
+        explanationHtml: `
+          <div>รวมแรงฝั่งทิศตะวันออก <strong>(B + C)</strong> แล้วเทียบกับแรงฝั่งทิศตะวันตก <strong>(A)</strong></div>
+          <ul>
+            <li>ครั้งที่ 1: ตะวันตก 50 N vs ตะวันออก 25 + 15 = 40 N → เคลื่อนที่ไป <strong>ทิศตะวันตก</strong> (ลัพธ์ 10 N)</li>
+            <li>ครั้งที่ 2: ตะวันตก 70 N vs ตะวันออก 30 + 60 = 90 N → เคลื่อนที่ไป <strong>ทิศตะวันออก</strong> (ลัพธ์ 20 N)</li>
+            <li>ครั้งที่ 3: ตะวันตก 90 N vs ตะวันออก 45 + 45 = 90 N → <strong>ไม่เคลื่อนที่</strong> (ลัพธ์ 0 N)</li>
+            <li>ครั้งที่ 4: ตะวันตก 110 N vs ตะวันออก 50 + 50 = 100 N → เคลื่อนที่ไป <strong>ทิศตะวันตก</strong> (ลัพธ์ 10 N)</li>
+            <li>ครั้งที่ 5: ตะวันตก 130 N vs ตะวันออก 55 + 85 = 140 N → เคลื่อนที่ไป <strong>ทิศตะวันออก</strong> (ลัพธ์ 10 N)</li>
+          </ul>
+        `,
+        tts: "คำตอบที่ถูกต้องคือข้อ 3 คอควาย เมื่อนำแรง บี บวกแรง ซี ทางทิศตะวันออกมาเทียบกับแรง เอ ทางทิศตะวันตก จะได้ครั้งที่ 1 ตะวันตก 50 ตะวันออก 40 ไปทางตะวันตก ครั้งที่ 2 ตะวันตก 70 ตะวันออก 90 ไปทางตะวันออก ครั้งที่ 3 เท่ากันที่ 90 นิวตัน วัตถุไม่เคลื่อนที่ ครั้งที่ 4 ตะวันตก 110 ตะวันออก 100 ไปทางตะวันตก และครั้งที่ 5 ตะวันตก 130 ตะวันออก 140 ไปทางตะวันออกครับ"
+      }
+    ];
+
+    // =========================================================================
+    // 3. ระบบควบคุมเกม จับเวลา เสียงเอฟเฟกต์ และเสียงอ่านเฉลย (TTS)
+    // =========================================================================
+    const state = {
+      mode: "practice",
+      selectedCount: QUESTIONS.length,
+      shuffle: false,
+      tvMode: false,
+      ttsEnabled: true,
+      sfxEnabled: true,
+      sessionQuestions: [],
+      answers: [],
+      flags: [],
+      currentIndex: 0,
+      timerSeconds: 0,
+      timerId: null,
+      examTotalSeconds: 0,
+      startTimeMs: 0,
+      finished: false
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    // Build dynamic count pills based on total questions
+    function renderCountPills() {
+      const n = QUESTIONS.length;
+      $("headerSub").textContent = `แบบทดสอบวิชาวิทยาศาสตร์ (ชุดทดลอง ว00–ว03 • ${n} ข้อ)`;
+      $("examModeDesc").textContent = `จับเวลาถอยหลัง ${n * 2} นาที ไม่เฉลยระหว่างทำ กดส่งคำตอบเมื่อครบแล้วดูสรุปคะแนนทั้งหมด`;
+      const options = [n];
+      if (n >= 40) options.push(20, 10);
+      else if (n >= 20) options.push(10);
+      else if (n >= 4) options.push(Math.max(2, Math.floor(n / 2)));
+
+      const container = $("countPills");
+      container.innerHTML = "";
+      options.forEach((cnt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "count-pill" + (cnt === state.selectedCount ? " selected" : "");
+        btn.textContent = idx === 0 ? `ทั้งหมด ${cnt} ข้อ` : `สุ่ม ${cnt} ข้อ`;
+        btn.addEventListener("click", () => {
+          state.selectedCount = cnt;
+          container.querySelectorAll(".count-pill").forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    // Web Audio Sound Effects
+    let audioCtx = null;
+    function playSfx(isCorrect) {
+      if (!state.sfxEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (isCorrect) {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.09);
+          osc.frequency.setValueAtTime(783.99, now + 0.18);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+          osc.start(now);
+          osc.stop(now + 0.43);
+        } else {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.setValueAtTime(185, now + 0.13);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        }
+      } catch (e) {}
+    }
+
+    // Speech Synthesis (Thai TTS)
+    function stopSpeech() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) return;
+      stopSpeech();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "th-TH";
+      utter.rate = 0.98;
+      const voices = window.speechSynthesis.getVoices();
+      const thVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes("th"));
+      if (thVoice) utter.voice = thVoice;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = String(Math.floor(s / 60)).padStart(2, "0");
+      const r = String(s % 60).padStart(2, "0");
+      return `${m}:${r}`;
+    }
+
+    function startTimer() {
+      stopTimer();
+      state.startTimeMs = Date.now();
+      if (state.mode === "exam") {
+        state.examTotalSeconds = state.sessionQuestions.length * 120; // 2 นาทีต่อข้อ
+        state.timerSeconds = state.examTotalSeconds;
+        $("timerPill").textContent = `⏱️ ${formatTime(state.timerSeconds)}`;
+        state.timerId = setInterval(() => {
+          state.timerSeconds--;
+          $("timerPill").textContent = `⏱️ ${formatTime(state.timerSeconds)}`;
+          $("timerPill").classList.toggle("warn", state.timerSeconds <= 60);
+          if (state.timerSeconds <= 0) finishQuiz();
+        }, 1000);
+      } else {
+        state.timerSeconds = 0;
+        $("timerPill").classList.remove("warn");
+        $("timerPill").textContent = `⏱️ 00:00`;
+        state.timerId = setInterval(() => {
+          state.timerSeconds++;
+          $("timerPill").textContent = `⏱️ ${formatTime(state.timerSeconds)}`;
+        }, 1000);
+      }
+    }
+
+    function stopTimer() {
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startQuiz() {
+      stopSpeech();
+      let pool = [...QUESTIONS];
+      if (state.shuffle || state.selectedCount < QUESTIONS.length) {
+        pool = shuffleArray(pool);
+      }
+      state.sessionQuestions = pool.slice(0, state.selectedCount);
+      state.answers = new Array(state.sessionQuestions.length).fill(null);
+      state.flags = new Array(state.sessionQuestions.length).fill(false);
+      state.currentIndex = 0;
+      state.finished = false;
+
+      $("startScreen").classList.add("hidden");
+      $("resultScreen").classList.add("hidden");
+      $("quizScreen").classList.remove("hidden");
+
+      $("modeChip").textContent = state.mode === "practice" ? "ฝึกฝน" : "สอบเสมือนจริง";
+      $("scorePill").classList.toggle("hidden", state.mode === "exam");
+
+      startTimer();
+      renderQuestion();
+    }
+
+    function countCorrect() {
+      return state.sessionQuestions.reduce((acc, q, i) => acc + (state.answers[i] === q.answer ? 1 : 0), 0);
+    }
+
+    function renderQuestion() {
+      const q = state.sessionQuestions[state.currentIndex];
+      const total = state.sessionQuestions.length;
+      const userAns = state.answers[state.currentIndex];
+      const isPracticeAnswered = state.mode === "practice" && userAns !== null;
+
+      $("progressLabel").textContent = `ข้อ ${state.currentIndex + 1} / ${total}`;
+      $("progressFill").style.width = `${((state.currentIndex + 1) / total) * 100}%`;
+      $("scorePill").textContent = `ถูก ${countCorrect()}`;
+
+      $("qOrigTag").textContent = `ข้อต้นฉบับ #${q.orig}`;
+      $("qCatTag").textContent = q.cat;
+
+      $("flagBtn").classList.toggle("flagged", state.flags[state.currentIndex]);
+      $("flagBtn").textContent = state.flags[state.currentIndex] ? "🚩 ปักหมุดแล้ว" : "🚩 ปักหมุด";
+
+      $("qText").textContent = q.text;
+      $("qDiagram").innerHTML = q.diagram ? (DIAGRAMS[q.diagram] || "") : "";
+
+      if (q.subprompt) {
+        $("qSubprompt").textContent = q.subprompt;
+        $("qSubprompt").classList.remove("hidden");
+      } else {
+        $("qSubprompt").classList.add("hidden");
+      }
+
+      const grid = $("choicesGrid");
+      grid.innerHTML = "";
+      q.choices.forEach((choiceText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-btn";
+
+        let mark = "";
+        if (state.mode === "practice" && isPracticeAnswered) {
+          btn.disabled = true;
+          if (idx === q.answer) {
+            btn.classList.add("correct");
+            mark = "✅";
+          } else if (idx === userAns && userAns !== q.answer) {
+            btn.classList.add("wrong");
+            mark = "✖";
+          } else {
+            btn.classList.add("dimmed");
+          }
+        } else if (state.mode === "exam" && userAns === idx) {
+          btn.classList.add("selected");
+        }
+
+        btn.innerHTML = `
+          <span class="choice-num">${idx + 1}</span>
+          <span class="choice-text">${choiceText}</span>
+          <span class="choice-mark">${mark}</span>
+        `;
+
+        btn.addEventListener("click", () => selectChoice(idx));
+        grid.appendChild(btn);
+      });
+
+      const fb = $("feedbackBox");
+      if (isPracticeAnswered) {
+        const isCorrect = userAns === q.answer;
+        fb.classList.remove("hidden");
+        fb.classList.toggle("is-wrong", !isCorrect);
+        $("feedbackTitle").textContent = isCorrect
+          ? "🎉 เก่งมาก คุณตอบถูก!"
+          : `💡 รอบหน้าค่อยตอบใหม่ รอบนี้ผิด คำตอบที่ถูกคือข้อ ${q.answer + 1} (${q.choices[q.answer]})`;
+        $("feedbackBody").innerHTML = q.explanationHtml;
+      } else {
+        fb.classList.add("hidden");
+      }
+
+      $("prevBtn").disabled = state.currentIndex === 0;
+      $("nextBtn").textContent = state.currentIndex === total - 1 ? "ดูผลสรุป →" : "ข้อถัดไป →";
+    }
+
+    function selectChoice(idx) {
+      const q = state.sessionQuestions[state.currentIndex];
+      if (state.mode === "practice") {
+        if (state.answers[state.currentIndex] !== null) return;
+        state.answers[state.currentIndex] = idx;
+        const isCorrect = idx === q.answer;
+        playSfx(isCorrect);
+        renderQuestion();
+        if (state.ttsEnabled) {
+          const prefix = isCorrect ? "เก่งมาก คุณตอบถูก! " : "รอบนี้ยังผิดครับ ";
+          speakText(prefix + q.tts);
+        }
+      } else {
+        state.answers[state.currentIndex] = idx;
+        renderQuestion();
+      }
+    }
+
+    function requestFinish() {
+      const unanswered = state.answers.filter(a => a === null).length;
+      if (unanswered > 0) {
+        $("confirmDesc").textContent = `ยังมีข้อสอบที่ไม่ได้ตอบอีก ${unanswered} ข้อ ต้องการส่งคำตอบและดูสรุปคะแนนเลยไหมครับ?`;
+        $("confirmModal").classList.remove("hidden");
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      $("confirmModal").classList.add("hidden");
+      stopTimer();
+      stopSpeech();
+      state.finished = true;
+
+      const total = state.sessionQuestions.length;
+      const elapsedSec = Math.round((Date.now() - state.startTimeMs) / 1000);
+      let correct = 0, wrong = 0, skip = 0;
+
+      const reviewList = $("reviewList");
+      reviewList.innerHTML = "";
+
+      state.sessionQuestions.forEach((q, i) => {
+        const ua = state.answers[i];
+        let cls = "skip", statusLabel = "ไม่ได้ตอบ";
+        if (ua === null) skip++;
+        else if (ua === q.answer) { correct++; cls = "ok"; statusLabel = "ตอบถูก ✅"; }
+        else { wrong++; cls = "bad"; statusLabel = `ตอบผิด (เลือกข้อ ${ua + 1})`; }
+
+        const item = document.createElement("div");
+        item.className = `review-item ${cls}`;
+        item.innerHTML = `
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+            <strong>ข้อ ${i + 1} (ต้นฉบับ #${q.orig}) • ${q.cat}</strong>
+            <span style="font-size:0.84rem;font-weight:700;">${statusLabel}</span>
+          </div>
+          <div style="margin-bottom:8px;font-weight:500;">${q.text.replace(/\n/g, "<br>")}</div>
+          <div style="font-size:0.9rem;color:#065f46;font-weight:600;margin-bottom:6px;">
+            คำตอบที่ถูก: ข้อ ${q.answer + 1} — ${q.choices[q.answer]}
+          </div>
+          <div class="feedback-body" style="background:#f8fafc;border-radius:12px;padding:10px 12px;">
+            ${q.explanationHtml}
+          </div>
+          <div style="margin-top:8px;">
+            <button type="button" class="tts-btn review-tts">🔊 ฟังคำอธิบาย</button>
+          </div>
+        `;
+        item.querySelector(".review-tts").addEventListener("click", () => speakText(q.tts));
+        reviewList.appendChild(item);
+      });
+
+      const pct = Math.round((correct / total) * 100);
+      $("resultScore").textContent = `${correct} / ${total} (${pct}%)`;
+      $("resultMsg").textContent = pct >= 80 ? "ยอดเยี่ยมมาก! พร้อมลุยสนามสอบจริงแล้ว" : pct >= 50 ? "ทำได้ดีเลย ทบทวนข้อที่พลาดอีกนิดจะเป๊ะขึ้นครับ" : "ไม่ต้องท้อ ลองฟังคำอธิบายและฝึกใหม่อีกรอบนะครับ";
+      $("resCorrect").textContent = `ถูก ${correct} ข้อ`;
+      $("resWrong").textContent = `ผิด ${wrong} ข้อ`;
+      $("resSkip").textContent = `ไม่ได้ตอบ ${skip} ข้อ`;
+      $("resTime").textContent = `เวลาที่ใช้ ${formatTime(elapsedSec)}`;
+
+      $("quizScreen").classList.add("hidden");
+      $("resultScreen").classList.remove("hidden");
+    }
+
+    function openMap() {
+      const grid = $("mapGrid");
+      grid.innerHTML = "";
+      state.sessionQuestions.forEach((q, i) => {
+        const cell = document.createElement("button");
+        cell.type = "button";
+        cell.className = "map-cell";
+        cell.textContent = i + 1;
+        if (i === state.currentIndex) cell.classList.add("current");
+        if (state.flags[i]) cell.classList.add("flagged");
+        const ua = state.answers[i];
+        if (ua !== null) {
+          if (state.mode === "practice") cell.classList.add(ua === q.answer ? "ok" : "bad");
+          else cell.classList.add("ans");
+        }
+        cell.addEventListener("click", () => {
+          stopSpeech();
+          state.currentIndex = i;
+          $("mapModal").classList.add("hidden");
+          renderQuestion();
+        });
+        grid.appendChild(cell);
+      });
+      $("mapModal").classList.remove("hidden");
+    }
+
+    // Event Bindings
+    document.querySelectorAll(".mode-card").forEach(card => {
+      card.addEventListener("click", () => {
+        state.mode = card.dataset.mode;
+        document.querySelectorAll(".mode-card").forEach(c => c.classList.remove("selected"));
+        card.classList.add("selected");
+      });
+    });
+
+    $("shuffleCheck").addEventListener("change", (e) => { state.shuffle = e.target.checked; });
+
+    $("tvModeBtn").addEventListener("click", () => {
+      state.tvMode = !state.tvMode;
+      document.body.classList.toggle("tv-mode", state.tvMode);
+      $("tvModeBtn").classList.toggle("tv-active-btn", state.tvMode);
+      $("tvModeBtn").textContent = `🖥️ โหมดจอทีวี: ${state.tvMode ? "เปิด" : "ปิด"}`;
+    });
+
+    $("ttsToggleBtn").addEventListener("click", () => {
+      state.ttsEnabled = !state.ttsEnabled;
+      $("ttsToggleBtn").classList.toggle("active-off", !state.ttsEnabled);
+      $("ttsToggleBtn").textContent = `🗣️ อ่านเฉลย: ${state.ttsEnabled ? "เปิด" : "ปิด"}`;
+      if (!state.ttsEnabled) stopSpeech();
+    });
+
+    $("sfxToggleBtn").addEventListener("click", () => {
+      state.sfxEnabled = !state.sfxEnabled;
+      $("sfxToggleBtn").classList.toggle("active-off", !state.sfxEnabled);
+      $("sfxToggleBtn").textContent = state.sfxEnabled ? "🔊 เปิดเสียง" : "🔇 ปิดเสียง";
+    });
+
+    $("startBtn").addEventListener("click", startQuiz);
+    $("flagBtn").addEventListener("click", () => {
+      state.flags[state.currentIndex] = !state.flags[state.currentIndex];
+      renderQuestion();
+    });
+    $("prevBtn").addEventListener("click", () => {
+      if (state.currentIndex > 0) {
+        stopSpeech();
+        state.currentIndex--;
+        renderQuestion();
+      }
+    });
+    $("nextBtn").addEventListener("click", () => {
+      stopSpeech();
+      if (state.currentIndex < state.sessionQuestions.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+      } else {
+        requestFinish();
+      }
+    });
+    $("finishBtn").addEventListener("click", requestFinish);
+    $("cancelSubmitBtn").addEventListener("click", () => $("confirmModal").classList.add("hidden"));
+    $("confirmSubmitBtn").addEventListener("click", finishQuiz);
+
+    $("playTtsBtn").addEventListener("click", () => {
+      speakText(state.sessionQuestions[state.currentIndex].tts);
+    });
+    $("stopTtsBtn").addEventListener("click", stopSpeech);
+
+    $("mapBtn").addEventListener("click", openMap);
+    $("closeMapBtn").addEventListener("click", () => $("mapModal").classList.add("hidden"));
+    $("mapModal").addEventListener("click", (e) => { if (e.target === $("mapModal")) $("mapModal").classList.add("hidden"); });
+
+    $("retryBtn").addEventListener("click", startQuiz);
+    $("backStartBtn").addEventListener("click", () => {
+      stopTimer();
+      stopSpeech();
+      $("resultScreen").classList.add("hidden");
+      $("quizScreen").classList.add("hidden");
+      $("startScreen").classList.remove("hidden");
+    });
+
+    // Keyboard shortcuts: 1-4 select, Enter next, ArrowLeft/Right navigate
+    document.addEventListener("keydown", (e) => {
+      if ($("quizScreen").classList.contains("hidden")) return;
+      if (!$("mapModal").classList.contains("hidden") || !$("confirmModal").classList.contains("hidden")) return;
+      if (e.key >= "1" && e.key <= "4") {
+        selectChoice(parseInt(e.key, 10) - 1);
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        $("nextBtn").click();
+      } else if (e.key === "ArrowLeft") {
+        $("prevBtn").click();
+      } else if (e.key === "ArrowRight") {
+        $("nextBtn").click();
+      }
+    });
+
+    // Init
+    if ("speechSynthesis" in window) window.speechSynthesis.getVoices();
+    renderCountPills();
+  </script>
+</body>
+</html>
