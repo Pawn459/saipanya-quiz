@@ -2521,6 +2521,24 @@
       var BAR_ID = 'qbar-strip';
       var building = false;
 
+      function stopNarration() {
+        if (typeof stopSpeech === 'function') {
+          try { stopSpeech(); } catch (_) {}
+        }
+        if (typeof speechSynthesis !== 'undefined' && speechSynthesis) {
+          try { speechSynthesis.cancel(); } catch (_) {}
+        }
+        if (window.speechSynthesis) {
+          try { window.speechSynthesis.cancel(); } catch (_) {}
+        }
+        document.querySelectorAll('audio').forEach(function(el) {
+          try {
+            el.pause();
+            el.currentTime = 0;
+          } catch (_) {}
+        });
+      }
+
       function injectStyle() {
         if (document.getElementById(STYLE_ID)) return;
         var style = document.createElement('style');
@@ -2566,7 +2584,7 @@
       function getCurrentIndex(pool) {
         if (typeof currentIndex === 'number') return currentIndex;
         if (typeof qIndex === 'number') return qIndex;
-        var m = (document.body.innerText || '').match(/ข้อที่\s*(\d+)\s*\/\s*\d+/);
+        var m = (document.body.innerText || '').match(/ข้อ(?:\s*ที่)?\s*(\d+)\s*\/\s*\d+/);
         if (m) return Math.max(0, Math.min(pool.length - 1, parseInt(m[1], 10) - 1));
         return 0;
       }
@@ -2574,6 +2592,8 @@
       function jumpTo(targetIdx) {
         var pool = getPool();
         if (!pool.length || targetIdx < 0 || targetIdx >= pool.length) return;
+
+        stopNarration();
 
         if (typeof playClickSound === 'function') {
           try { playClickSound(); } catch (_) {}
@@ -2586,7 +2606,6 @@
         if (typeof renderQuiz === 'function') { renderQuiz(); syncBar(); return; }
         if (typeof showQuestion === 'function') { showQuestion(targetIdx); syncBar(); return; }
 
-        // สำรอง: กดปุ่ม Prev / Next ไล่ไปจนถึงข้อที่ต้องการ
         var cur = getCurrentIndex(pool);
         var diff = targetIdx - cur;
         var prevBtn = document.getElementById('prevBtn');
@@ -2665,10 +2684,11 @@
       }
 
       document.addEventListener('click', function(e) {
-        if (e.target && e.target.closest('#startBtn, #nextBtn, #prevBtn, .mode-card, .count-pill')) {
+        if (e.target && e.target.closest('#startBtn, #nextBtn, #prevBtn, #qbar-strip, #mapBtn, .map-item, .mode-card, .count-pill, [data-q], .q-nav-btn')) {
+          stopNarration();
           setTimeout(buildBar, 60);
         }
-      });
+      }, true);
 
       var qbarObserver = new MutationObserver(function() {
         buildBar();
@@ -2680,4 +2700,5 @@
     })();
   </script>
 </body>
+</html>
 </html>
