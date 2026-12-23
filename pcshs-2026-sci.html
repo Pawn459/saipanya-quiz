@@ -3494,7 +3494,7 @@
     if ("speechSynthesis" in window) window.speechSynthesis.getVoices();
     renderCountPills();
 
-    /* ===== แถบเลือกข้อแบบปุ่มตัวเลข (ผูกกับ quizScreen โดยตรง / TV-safe) ===== */
+  /* ===== แถบเลือกข้อแบบปุ่มตัวเลข (TV-safe) ===== */
     (() => {
       const STYLE_ID = "qbar-style";
       const BAR_ID = "qbar-strip";
@@ -3706,5 +3706,62 @@
       setTimeout(buildBar, 120);
     })();
   </script>
+  <script>
+  (function() {
+    function startNow() {
+      if (typeof window.stopNarration === "function") {
+        try { window.stopNarration(); } catch (_) {}
+      }
+      var fns = ["startQuiz", "beginQuiz", "startExam", "startTest"];
+      for (var i = 0; i < fns.length; i++) {
+        if (typeof window[fns[i]] === "function") {
+          try { window[fns[i]](); return; } catch (_) {}
+        }
+      }
+      var home = document.getElementById("homeScreen") || document.getElementById("home-screen");
+      var quiz = document.getElementById("quizScreen") || document.getElementById("quiz-screen");
+      if (typeof showScreen === "function") {
+        try { showScreen("quiz"); return; } catch (_) {}
+      }
+      if (home && quiz) {
+        home.classList.add("hidden");
+        quiz.classList.remove("hidden");
+      }
+    }
+
+    function bindStart() {
+      var btn = document.getElementById("startQuizBtn") ||
+        document.getElementById("startBtn") ||
+        Array.from(document.querySelectorAll("button, [role='button']")).find(function(el) {
+          return (el.textContent || "").indexOf("เริ่มทำแบบทดสอบ") !== -1;
+        });
+      if (!btn || btn.dataset.tvBound === "1") return;
+      btn.dataset.tvBound = "1";
+      btn.setAttribute("tabindex", "0");
+
+      btn.addEventListener("keydown", function(e) {
+        var k = e.keyCode || e.which;
+        if (e.key === "Enter" || e.key === " " || k === 13 || k === 32) {
+          e.preventDefault();
+          startNow();
+        }
+      });
+
+      btn.addEventListener("click", function() {
+        setTimeout(function() {
+          var quiz = document.getElementById("quizScreen") || document.getElementById("quiz-screen");
+          if (!quiz || quiz.classList.contains("hidden")) startNow();
+        }, 150);
+      });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", bindStart);
+    } else {
+      bindStart();
+    }
+  })();
+  </script>
 </body>
+</html>
 </html>
