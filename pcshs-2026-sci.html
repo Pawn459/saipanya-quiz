@@ -3550,33 +3550,54 @@
         return [];
       }
 
-      function jumpToIndex(targetIdx) {
-        const list = getQuestionList();
-        if (!list.length || targetIdx < 0 || targetIdx >= list.length) return;
+      function jumpToQuestion(idx) {
+  const list = (typeof QUESTIONS !== 'undefined' && Array.isArray(QUESTIONS)) ? QUESTIONS : [];
+  if (!list.length || idx < 0 || idx >= list.length) return;
 
-        // รองรับทั้งแบบ state.index / currentIndex และฟังก์ชัน render ของไฟล์
-        if (typeof state !== "undefined") {
-          state.index = targetIdx;
-          if (typeof renderQuiz === "function") { renderQuiz(); return; }
-          if (typeof renderQuestion === "function") { renderQuestion(); return; }
-        }
-        if (typeof currentIndex !== "undefined") {
-          currentIndex = targetIdx;
-        }
-        if (typeof renderQuestion === "function") { renderQuestion(targetIdx); return; }
-        if (typeof showQuestion === "function") { showQuestion(targetIdx); return; }
+  const fnNames = ['goToQuestion', 'jumpTo', 'selectQuestion', 'openQuestion', 'renderQuiz', 'renderQuestion', 'render'];
+  for (const name of fnNames) {
+    if (typeof window[name] === 'function') {
+      try {
+        window[name](idx);
+        break;
+      } catch (_) {}
+    }
+  }
 
-        // ทางสำรอง: เดินหน้า/ถอยหลังด้วยปุ่มที่มีอยู่
-        const curMatch = (document.body.innerText || "").match(/ข้อที่\s*(\d+)\s*\/\s*\d+/);
-        const curIdx = curMatch ? Number(curMatch[1]) - 1 : 0;
-        const diff = targetIdx - curIdx;
-        const prevBtn = document.getElementById("prevBtn");
-        const nextBtn = document.getElementById("nextBtn");
-        if (diff > 0 && nextBtn) {
-          for (let i = 0; i < diff; i++) nextBtn.click();
-        } else if (diff < 0 && prevBtn) {
-          for (let i = 0; i < Math.abs(diff); i++) prevBtn.click();
-        }
+  const mapBtn = document.getElementById('mapBtn') ||
+    Array.from(document.querySelectorAll('button')).find(b => (b.textContent || '').includes('แผนที่ข้อ'));
+
+  const targetLabel = String(list[idx]?.orig ?? (idx + 1));
+  const clickInMap = () => {
+    const modal = document.getElementById('mapModal') || document.querySelector('.modal:not(.hidden), [role="dialog"]');
+    const scope = modal || document;
+    const btns = Array.from(scope.querySelectorAll('button'));
+    const hit = btns.find(b => {
+      if ((b.id && /qbar/i.test(b.id)) || b.classList.contains('qbar-btn')) return false;
+      const t = (b.textContent || '').trim();
+      return t === targetLabel || t.startsWith(targetLabel + ' ') || t.startsWith(targetLabel + '.');
+    });
+    if (hit) {
+      hit.click();
+      return true;
+    }
+    return false;
+  };
+
+  const beforeText = (document.body.innerText || '').match(/ข้อ\s*\d+\s*\/\s*\d+/)?.[0] || '';
+  setTimeout(() => {
+    const afterText = (document.body.innerText || '').match(/ข้อ\s*\d+\s*\/\s*\d+/)?.[0] || '';
+    if (beforeText === afterText && mapBtn) {
+      mapBtn.click();
+      setTimeout(() => {
+        clickInMap();
+        const closeBtn = document.querySelector('#mapModal .close, #mapModal [data-close], #closeMapBtn');
+        if (closeBtn) closeBtn.click();
+      }, 80);
+    }
+    if (typeof syncActiveState === 'function') syncActiveState(idx);
+  }, 50);
+}
       }
 
       function syncCurrent() {
