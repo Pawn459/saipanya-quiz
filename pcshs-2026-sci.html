@@ -2410,6 +2410,249 @@
         tts: "คำตอบที่ถูกต้องคือข้อ 4 งองูครับ ข้อนี้ถามว่าข้อใดกล่าวไม่ถูกต้อง จากสูตรพลังงานจลน์ เศษหนึ่งส่วนสอง เอ็ม วี กำลังสอง ยานที่มีมวลมากกว่าจะมีพลังงานจลน์มากกว่า จึงต้องอาศัยแรงต้านอากาศมากขึ้นในการลดความเร็ว ไม่ใช่ใช้แรงต้านอากาศน้อยกว่าครับ"
       }
     ];
+    /* ===== โหมดเลือกทำข้อไหนก็ได้ (Quick Picker สำหรับทดสอบเร็ว) ===== */
+      (() => {
+        function initQuickPicker() {
+          if (document.getElementById('qp-fab')) return;
+          if (typeof QUESTIONS === 'undefined' || !Array.isArray(QUESTIONS) || !QUESTIONS.length) {
+            console.warn('Quick Picker: ไม่พบตัวแปร QUESTIONS');
+            return;
+          }
+
+          const LABELS = ['ก', 'ข', 'ค', 'ง', 'จ'];
+          const esc = s => String(s ?? '')
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+          const style = document.createElement('style');
+          style.textContent = `
+            #qp-fab{position:fixed;right:16px;bottom:16px;z-index:9990;background:#2563eb;color:#fff;border:none;border-radius:999px;padding:12px 18px;font-family:inherit;font-weight:700;font-size:14px;line-height:1.2;box-shadow:0 6px 20px rgba(37,99,235,.35);cursor:pointer;display:flex;align-items:center;gap:6px}
+            #qp-fab:hover{background:#1d4ed8}
+            #qp-overlay{position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,.58);display:none;align-items:center;justify-content:center;padding:12px}
+            #qp-overlay.open{display:flex}
+            #qp-modal{background:#fff;color:#0f172a;width:100%;max-width:760px;max-height:92vh;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(15,23,42,.28)}
+            #qp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 18px;border-bottom:1px solid #e2e8f0;background:#f8fafc}
+            #qp-title{font-weight:800;font-size:1rem}
+            #qp-close{border:none;background:#e2e8f0;color:#0f172a;width:32px;height:32px;border-radius:8px;font-size:18px;cursor:pointer;line-height:1}
+            #qp-body{padding:16px 18px;overflow-y:auto;flex:1}
+            #qp-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+            #qp-search{flex:1;min-width:160px;padding:8px 12px;border:1px solid #cbd5e1;border-radius:8px;font-family:inherit;font-size:14px}
+            .qp-chip{padding:7px 12px;border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:8px;cursor:pointer;font-family:inherit;font-weight:600;font-size:13px;line-height:1.2}
+            .qp-chip.active{background:#0f172a;color:#fff;border-color:#0f172a}
+            #qp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px}
+            .qp-num{position:relative;padding:10px 4px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;color:#0f172a;font-family:inherit;font-weight:700;font-size:14px;line-height:1;cursor:pointer}
+            .qp-num:hover{border-color:#2563eb;background:#eff6ff}
+            .qp-num.ok{background:#dcfce7;border-color:#16a34a;color:#166534}
+            .qp-num.ng{background:#fee2e2;border-color:#dc2626;color:#991b1b}
+            .qp-dot{position:absolute;top:4px;right:5px;width:6px;height:6px;border-radius:50%;background:#2563eb}
+            #qp-meta{font-size:13px;color:#2563eb;font-weight:700;margin-bottom:6px}
+            #qp-qtext{font-size:15.5px;line-height:1.65;margin-bottom:10px}
+            #qp-diag{margin:10px 0}
+            #qp-diag img,#qp-diag svg{max-width:100%;height:auto;display:block;margin:0 auto}
+            .qp-img-ok{font-size:12px;color:#15803d;background:#f0fdf4;border:1px solid #bbf7d0;padding:4px 8px;border-radius:6px;margin-top:6px;word-break:break-all}
+            .qp-img-err{font-size:12px;color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;padding:4px 8px;border-radius:6px;margin-top:6px;word-break:break-all}
+            #qp-sub{font-weight:700;margin:10px 0 8px;line-height:1.55}
+            .qp-choice{width:100%;text-align:left;padding:10px 12px;margin-bottom:8px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#0f172a;font-family:inherit;font-size:14.5px;line-height:1.5;cursor:pointer;display:flex;gap:8px;align-items:flex-start}
+            .qp-choice:hover{background:#f8fafc;border-color:#94a3b8}
+            .qp-choice.correct{background:#dcfce7;border-color:#16a34a;color:#14532d;font-weight:600}
+            .qp-choice.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+            #qp-exp{background:#f8fafc;border-left:4px solid #2563eb;border-radius:8px;padding:12px 14px;margin-top:10px;font-size:14px;line-height:1.65}
+            #qp-exp ul{margin:6px 0 0;padding-left:20px}
+            #qp-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:12px 18px;border-top:1px solid #e2e8f0;background:#f8fafc}
+            .qp-btn{padding:8px 14px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#0f172a;font-family:inherit;font-weight:600;font-size:13.5px;line-height:1.2;cursor:pointer}
+            .qp-btn.primary{background:#2563eb;color:#fff;border-color:#2563eb}
+            .qp-btn:disabled{opacity:.45;cursor:not-allowed}
+          `;
+          document.head.appendChild(style);
+
+          const fab = document.createElement('button');
+          fab.id = 'qp-fab';
+          fab.type = 'button';
+          fab.textContent = `เลือกทำข้อไหนก็ได้ (${QUESTIONS.length} ข้อ)`;
+
+          const overlay = document.createElement('div');
+          overlay.id = 'qp-overlay';
+          overlay.innerHTML = `
+            <div id="qp-modal" role="dialog" aria-modal="true" aria-label="เลือกทำข้อสอบอิสระ">
+              <div id="qp-head">
+                <div id="qp-title">เลือกข้อที่ต้องการทำ</div>
+                <button id="qp-close" type="button" aria-label="ปิด">&times;</button>
+              </div>
+              <div id="qp-body"></div>
+              <div id="qp-foot"></div>
+            </div>
+          `;
+          document.body.appendChild(fab);
+          document.body.appendChild(overlay);
+
+          const body = overlay.querySelector('#qp-body');
+          const foot = overlay.querySelector('#qp-foot');
+          const title = overlay.querySelector('#qp-title');
+          const tested = {};
+          let onlyDiag = false;
+          let query = '';
+          let activeIdx = -1;
+
+          const stopSpeech = () => {
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+          };
+
+          function renderGrid() {
+            const grid = body.querySelector('#qp-grid');
+            const countEl = foot.querySelector('#qp-count');
+            const items = QUESTIONS.map((q, i) => ({ q, i })).filter(({ q, i }) => {
+              if (onlyDiag && !q.diagram) return false;
+              if (!query) return true;
+              const hay = `${q.orig ?? i + 1} ${q.cat ?? ''} ${q.text ?? ''}`.toLowerCase();
+              return hay.includes(query.toLowerCase());
+            });
+            grid.innerHTML = items.length ? items.map(({ q, i }) => `
+              <button type="button" class="qp-num ${tested[i] || ''}" data-i="${i}" title="${esc(q.cat || '')}">
+                ${esc(q.orig ?? i + 1)}${q.diagram ? '<span class="qp-dot"></span>' : ''}
+              </button>`).join('') : '<div style="grid-column:1/-1;color:#64748b;padding:12px 0">ไม่พบข้อที่ค้นหา</div>';
+            grid.querySelectorAll('.qp-num').forEach(btn => {
+              btn.addEventListener('click', () => showQuestion(Number(btn.dataset.i)));
+            });
+            if (countEl) countEl.textContent = `พบ ${items.length} ข้อ`;
+          }
+
+          function showList() {
+            stopSpeech();
+            activeIdx = -1;
+            title.textContent = `เลือกข้อที่ต้องการทำ (${QUESTIONS.length} ข้อ)`;
+            body.innerHTML = `
+              <div id="qp-toolbar">
+                <input id="qp-search" type="search" placeholder="ค้นหาเลขข้อ หรือหมวด เช่น 17, ลมบก" value="${esc(query)}">
+                <button type="button" class="qp-chip ${onlyDiag ? '' : 'active'}" data-f="all">ทั้งหมด</button>
+                <button type="button" class="qp-chip ${onlyDiag ? 'active' : ''}" data-f="diag">มีรูป/กราฟ</button>
+              </div>
+              <div style="font-size:12px;color:#64748b;margin-bottom:10px">จุดสีน้ำเงิน = ข้อที่มีรูป/กราฟ • เขียว = ตอบถูก • แดง = ตอบผิด</div>
+              <div id="qp-grid"></div>
+            `;
+            foot.innerHTML = `
+              <span id="qp-count" style="font-size:12.5px;color:#64748b;align-self:center"></span>
+              <button type="button" class="qp-btn primary" id="qp-last">ไปข้อล่าสุด (ข้อ ${esc(QUESTIONS[QUESTIONS.length - 1].orig ?? QUESTIONS.length)})</button>
+            `;
+
+            body.querySelector('#qp-search').addEventListener('input', e => {
+              query = e.target.value.trim();
+              renderGrid();
+            });
+            body.querySelectorAll('.qp-chip').forEach(btn => {
+              btn.addEventListener('click', () => {
+                onlyDiag = btn.dataset.f === 'diag';
+                body.querySelectorAll('.qp-chip').forEach(c => c.classList.toggle('active', c === btn));
+                renderGrid();
+              });
+            });
+            foot.querySelector('#qp-last').addEventListener('click', () => showQuestion(QUESTIONS.length - 1));
+            renderGrid();
+          }
+
+          function showQuestion(i) {
+            stopSpeech();
+            activeIdx = i;
+            const q = QUESTIONS[i];
+            const num = q.orig ?? (i + 1);
+            title.textContent = `ทดสอบข้อที่ ${num} (${i + 1}/${QUESTIONS.length})`;
+            const diagHtml = (q.diagram && typeof DIAGRAMS !== 'undefined' && DIAGRAMS[q.diagram])
+              ? DIAGRAMS[q.diagram]
+              : (q.diagram ? `<div class="qp-img-err">ไม่พบแผนภาพชื่อ "${esc(q.diagram)}" ใน DIAGRAMS</div>` : '');
+
+            body.innerHTML = `
+              ${q.cat ? `<div id="qp-meta">${esc(q.cat)}</div>` : ''}
+              <div id="qp-qtext">${esc(q.text)}</div>
+              <div id="qp-diag">${diagHtml}</div>
+              ${q.subprompt ? `<div id="qp-sub">${esc(q.subprompt)}</div>` : ''}
+              <div id="qp-choices">
+                ${(q.choices || []).map((c, ci) => `
+                  <button type="button" class="qp-choice" data-ci="${ci}">
+                    <strong>${LABELS[ci] || (ci + 1)}.</strong><span>${esc(c)}</span>
+                  </button>`).join('')}
+              </div>
+              <div id="qp-exp-wrap"></div>
+            `;
+
+            body.querySelectorAll('#qp-diag img').forEach(img => {
+              const note = document.createElement('div');
+              const srcAttr = img.getAttribute('src') || '';
+              const setOk = () => {
+                note.className = 'qp-img-ok';
+                note.textContent = `โหลดรูปสำเร็จ: ${srcAttr}`;
+              };
+              const setErr = () => {
+                note.className = 'qp-img-err';
+                note.textContent = `โหลดรูปไม่สำเร็จ: ${srcAttr} (ตรวจสอบชื่อไฟล์/โฟลเดอร์บน GitHub)`;
+              };
+              img.insertAdjacentElement('afterend', note);
+              if (img.complete) {
+                img.naturalWidth > 0 ? setOk() : setErr();
+              } else {
+                img.addEventListener('load', setOk);
+                img.addEventListener('error', setErr);
+              }
+            });
+
+            const expWrap = body.querySelector('#qp-exp-wrap');
+            const reveal = (picked = -1) => {
+              body.querySelectorAll('.qp-choice').forEach((btn, ci) => {
+                btn.classList.remove('correct', 'wrong');
+                if (ci === q.answer) btn.classList.add('correct');
+                else if (ci === picked) btn.classList.add('wrong');
+              });
+              if (picked >= 0) tested[i] = (picked === q.answer) ? 'ok' : 'ng';
+              expWrap.innerHTML = `<div id="qp-exp"><strong>เฉลย: ข้อ ${LABELS[q.answer] || (q.answer + 1)}</strong>${q.explanationHtml ? `<div style="margin-top:6px">${q.explanationHtml}</div>` : ''}</div>`;
+            };
+
+            body.querySelectorAll('.qp-choice').forEach(btn => {
+              btn.addEventListener('click', () => reveal(Number(btn.dataset.ci)));
+            });
+
+            foot.innerHTML = `
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <button type="button" class="qp-btn" id="qp-list">รายการข้อ</button>
+                <button type="button" class="qp-btn" id="qp-show-ans">ดูเฉลย</button>
+                ${q.tts && 'speechSynthesis' in window ? '<button type="button" class="qp-btn" id="qp-tts">ฟังเสียงเฉลย</button>' : ''}
+              </div>
+              <div style="display:flex;gap:6px">
+                <button type="button" class="qp-btn" id="qp-prev" ${i <= 0 ? 'disabled' : ''}>ข้อก่อน</button>
+                <button type="button" class="qp-btn primary" id="qp-next" ${i >= QUESTIONS.length - 1 ? 'disabled' : ''}>ข้อถัดไป</button>
+              </div>
+            `;
+
+            foot.querySelector('#qp-list').addEventListener('click', showList);
+            foot.querySelector('#qp-show-ans').addEventListener('click', () => reveal(-1));
+            foot.querySelector('#qp-prev').addEventListener('click', () => showQuestion(i - 1));
+            foot.querySelector('#qp-next').addEventListener('click', () => showQuestion(i + 1));
+            const ttsBtn = foot.querySelector('#qp-tts');
+            if (ttsBtn) {
+              ttsBtn.addEventListener('click', () => {
+                stopSpeech();
+                const u = new SpeechSynthesisUtterance(q.tts);
+                u.lang = 'th-TH';
+                window.speechSynthesis.speak(u);
+              });
+            }
+            body.scrollTop = 0;
+          }
+
+          const close = () => { stopSpeech(); overlay.classList.remove('open'); };
+          fab.addEventListener('click', () => {
+            overlay.classList.add('open');
+            if (activeIdx >= 0) showQuestion(activeIdx);
+            else showList();
+          });
+          overlay.querySelector('#qp-close').addEventListener('click', close);
+          overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
+          document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', initQuickPicker);
+        } else {
+          initQuickPicker();
+        }
+      })();
 
     // =========================================================================
     // 3. ระบบควบคุมเกม จับเวลา เสียงเอฟเฟกต์ และเสียงอ่านเฉลย (TTS)
