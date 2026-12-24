@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PCSHS Science Mathematics Test 2026 — วิทยาศาสตร์ (ทดลอง ว00–ว03)</title>
+  <title>PCSHS Science Mathematics Test 2026 — วิทยาศาสตร์</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -3289,7 +3289,7 @@
       }
 
       $("prevBtn").disabled = state.currentIndex === 0;
-      $("nextBtn").textContent = state.currentIndex === total - 1 ? "ดูผลสรุป →" : "ข้อถัดไป →";
+     $("nextBtn").textContent = state.currentIndex === total - 1 ? "สรุปผลคะแนน 🏁" : "ข้อถัดไป →";
     }
 
     function selectChoice(idx) {
@@ -3311,15 +3311,14 @@
     }
 
     function requestFinish() {
+      const total = state.sessionQuestions.length;
       const unanswered = state.answers.filter(a => a === null).length;
-      if (unanswered > 0) {
-        $("confirmDesc").textContent = `ยังมีข้อสอบที่ไม่ได้ตอบอีก ${unanswered} ข้อ ต้องการส่งคำตอบและดูสรุปคะแนนเลยไหมครับ?`;
-        $("confirmModal").classList.remove("hidden");
-      } else {
-        finishQuiz();
-      }
+      const answered = total - unanswered;
+      $("confirmDesc").textContent = unanswered > 0
+        ? `คุณตอบแล้ว ${answered} จาก ${total} ข้อ (เหลือยังไม่ได้ตอบ ${unanswered} ข้อ) ต้องการส่งคำตอบเลยหรือไม่?`
+        : `ตอบครบทั้ง ${total} ข้อแล้ว! พร้อมดูคะแนนและเฉลยละเอียดไหม?`;
+      $("confirmModal").classList.remove("hidden");
     }
-
     function finishQuiz() {
       $("confirmModal").classList.add("hidden");
       stopTimer();
