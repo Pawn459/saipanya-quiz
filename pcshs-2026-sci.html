@@ -3567,7 +3567,7 @@
             bar.setAttribute('aria-label', 'เลือกข้อสอบ');
             var anchor = quizScreen.querySelector('.status-bar') || quizScreen.firstElementChild;
             if (anchor && anchor.parentNode) {
-              anchor.parentNode.insertBefore(bar, anchor.nextSibling);
+              anchor.parentNode.insertBefore(bar, anchor);
             } else {
               quizScreen.insertBefore(bar, quizScreen.firstChild);
             }
