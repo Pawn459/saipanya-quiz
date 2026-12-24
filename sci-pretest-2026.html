@@ -2651,7 +2651,7 @@
             bar.setAttribute('role', 'navigation');
             bar.setAttribute('aria-label', 'เลือกข้อสอบ');
             var anchor = container.querySelector('.progress-wrap, .q-header, .topbar, header') || container.firstElementChild;
-            if (anchor) anchor.insertAdjacentElement('afterend', bar);
+            if (anchor) anchor.insertAdjacentElement('beforebegin', bar);
             else container.prepend(bar);
           }
 
