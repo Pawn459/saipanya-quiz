@@ -4521,23 +4521,65 @@
       return copy;
     }
 
+    function resolveDynamicText(q, origToNew, newAnswer) {
+      const L = { ก: 0, ข: 1, ค: 2, ง: 3 };
+      const T = { กอไก่: 0, ขอไข่: 1, คอควาย: 2, งองู: 3 };
+      const num = (i) => (origToNew[i] !== undefined ? origToNew[i] + 1 : i + 1);
+      const ph = (s) => (s || "")
+        .replace(/\{\{ANS\}\}/g, String(newAnswer + 1))
+        .replace(/\{\{C([0-3])\}\}/g, (_, idx) => String(num(Number(idx))));
+
+      let exp = ph(q.explanationHtml);
+      let tts = ph(q.tts);
+
+      // แปลงคำอธิบายบนหน้าจอ (ข้อ ก.–ง., <li>ก., ข้อ 1 (ก.)) -> เลขข้อใหม่หลังสลับ
+      exp = exp
+        .replace(/ข้อ\s*[1-4]\s*\(([ก-ง])\.\)/g, (_, ch) => `ข้อ ${num(L[ch])}`)
+        .replace(/(<li>\s*)([ก-ง])\./g, (_, p, ch) => `${p}ข้อ ${num(L[ch])}`)
+        .replace(/ข้อ\s*([ก-ง])\./g, (_, ch) => `ข้อ ${num(L[ch])}`)
+        .replace(/คือ\s*([ก-ง])\.\s*และ\s*([ก-ง])\./g, (_, a, b) => `คือ ข้อ ${num(L[a])} และ ข้อ ${num(L[b])}`)
+        .replace(/\(([ก-ง])\.\s*(ถูก|ไม่ถูก[^)]*)\)/g, (_, ch, st) => `(ข้อ ${num(L[ch])} ${st})`)
+        .replace(/(ตัดข้อ\s+\d+)\s+และ\s+([ก-ง])\.\s*ทิ้ง/g, (_, h, ch) => `${h} และ ${num(L[ch])} ทิ้ง`);
+
+      // แปลงเสียงอ่าน TTS -> เลขข้อใหม่หลังสลับ
+      tts = tts.replace(
+        /คำตอบที่ถูกต้องคือข้อ\s*[1-4]\s*(กอไก่|ขอไข่|คอควาย|งองู)(\s*)(ข้อ\s)?/g,
+        (_, __, sp, nextQ) => `คำตอบที่ถูกต้องคือข้อ ${newAnswer + 1}${nextQ ? ", " + nextQ : (sp || " ")}`
+      );
+      if (q.orig === 1) tts = tts.replace(/ส่วนข้อ\s*2\s*ผิด/g, `ส่วนข้อ ${num(1)} ผิด`);
+      tts = tts
+        .replace(/ข้อ\s*(กอไก่|ขอไข่|คอควาย|งองู)/g, (_, w) => `ข้อ ${num(T[w])}`)
+        .replace(/คือ\s*(กอไก่|ขอไข่|คอควาย|งองู)\s*และ(กอไก่|ขอไข่|คอควาย|งองู)(\s*)/g, (_, a, b, sp) => `คือ ข้อ ${num(T[a])} และข้อ ${num(T[b])}${sp || " "}`)
+        .replace(/ข้อ\s*[1-4]\s*(กอไก่|ขอไข่|คอควาย|งองู)/g, (_, w) => `ข้อ ${num(T[w])}`);
+
+      return { explanationHtml: exp, tts };
+    }
+
     function startQuiz() {
       stopSpeech();
       let pool = [...QUESTIONS];
       if (state.shuffle || state.selectedCount < QUESTIONS.length) {
         pool = shuffleArray(pool);
       }
-      // สลับลำดับตัวเลือก (Choice) ทุกครั้งที่เริ่มใหม่ พร้อมอัปเดตเฉลยตาม
       state.sessionQuestions = pool.slice(0, state.selectedCount).map(q => {
         const mapped = q.choices.map((text, idx) => ({
           text,
+          origIdx: idx,
           isCorrect: idx === q.answer
         }));
         const shuffled = shuffleArray(mapped);
+        const origToNew = [];
+        shuffled.forEach((item, newIdx) => {
+          origToNew[item.origIdx] = newIdx;
+        });
+        const newAnswer = shuffled.findIndex(item => item.isCorrect);
+        const dynamic = resolveDynamicText(q, origToNew, newAnswer);
         return {
           ...q,
           choices: shuffled.map(item => item.text),
-          answer: shuffled.findIndex(item => item.isCorrect)
+          answer: newAnswer,
+          explanationHtml: dynamic.explanationHtml,
+          tts: dynamic.tts
         };
       });
       state.answers = new Array(state.sessionQuestions.length).fill(null);
