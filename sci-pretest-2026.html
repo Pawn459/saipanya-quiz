@@ -2650,9 +2650,7 @@
             bar.id = BAR_ID;
             bar.setAttribute('role', 'navigation');
             bar.setAttribute('aria-label', 'เลือกข้อสอบ');
-            var anchor = container.querySelector('.progress-wrap, .q-header, .topbar, header') || container.firstElementChild;
-            if (anchor) anchor.insertAdjacentElement('beforebegin', bar);
-            else container.prepend(bar);
+            container.prepend(bar);
           }
 
           if (bar.childElementCount !== pool.length) {
