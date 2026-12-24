@@ -1245,7 +1245,18 @@
       if (state.shuffle || state.selectedCount < QUESTIONS.length) {
         pool = shuffleArray(pool);
       }
-      state.sessionQuestions = pool.slice(0, state.selectedCount);
+     state.sessionQuestions = pool.slice(0, state.selectedCount).map(q => {
+        const mapped = q.choices.map((text, idx) => ({
+          text,
+          isCorrect: idx === q.answer
+        }));
+        const shuffled = shuffleArray(mapped);
+        return {
+          ...q,
+          choices: shuffled.map(item => item.text),
+          answer: shuffled.findIndex(item => item.isCorrect)
+        };
+      });
       state.answers = new Array(state.sessionQuestions.length).fill(null);
       state.flags = new Array(state.sessionQuestions.length).fill(false);
       state.currentIndex = 0;
