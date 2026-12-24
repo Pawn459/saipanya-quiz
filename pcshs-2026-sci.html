@@ -719,6 +719,93 @@
       .mode-grid, .choices-grid { grid-template-columns: 1fr; }
       .card { padding: 16px; }
     }
+/* === สไตล์หน้าสรุปผลและเฉลยแบบ sci-pretest === */
+    .res-hero {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 22px;
+      padding: 28px 20px; text-align: center; margin-bottom: 16px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+    }
+    .res-emoji { font-size: 52px; line-height: 1.1; margin-bottom: 8px; }
+    .res-title { font-size: 26px; font-weight: 800; color: #0f172a; margin: 0 0 6px; }
+    .res-sub { font-size: 14.5px; color: #64748b; margin: 0 0 18px; }
+    .res-score-box {
+      display: inline-flex; align-items: baseline; gap: 8px;
+      background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 16px;
+      padding: 10px 24px; margin-bottom: 20px;
+    }
+    .res-score-big { font-size: 38px; font-weight: 800; color: #4f46e5; line-height: 1; }
+    .res-score-total { font-size: 18px; font-weight: 700; color: #64748b; }
+    .res-pct-badge {
+      background: #4f46e5; color: #fff; border-radius: 999px;
+      padding: 3px 10px; font-size: 14px; font-weight: 700; margin-left: 4px;
+    }
+    .res-stats-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px; max-width: 620px; margin: 0 auto 22px;
+    }
+    @media (max-width: 600px) {
+      .res-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .res-stat-card { border-radius: 14px; padding: 12px 10px; border: 1px solid #e2e8f0; }
+    .res-stat-card.ok { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+    .res-stat-card.bad { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+    .res-stat-card.skip { background: #f8fafc; border-color: #e2e8f0; color: #334155; }
+    .res-stat-card.time { background: #eef2ff; border-color: #c7d2fe; color: #3730a3; }
+    .res-stat-label { font-size: 12.5px; font-weight: 600; margin-bottom: 4px; }
+    .res-stat-val { font-size: 22px; font-weight: 800; line-height: 1.1; }
+    .res-btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .res-btn {
+      padding: 11px 20px; border-radius: 12px; font-family: inherit;
+      font-size: 14.5px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; border: none;
+    }
+    .res-btn-warn { background: #f59e0b; color: #fff; }
+    .res-btn-primary { background: #4f46e5; color: #fff; }
+    .res-btn-ghost { background: #fff; color: #1e293b; border: 1px solid #cbd5e1; }
+    .filter-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 10px; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px;
+      padding: 12px 16px; margin: 18px 0 14px;
+    }
+    .filter-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+    .rev-filter-btn {
+      padding: 6px 14px; border-radius: 10px; border: 1px solid #cbd5e1;
+      background: #fff; color: #334155; font-family: inherit; font-size: 13px;
+      font-weight: 600; cursor: pointer;
+    }
+    .rev-filter-btn.active { background: #4f46e5; color: #fff; border-color: #4f46e5; }
+    .rev-card {
+      background: #fff; border: 1px solid #e2e8f0; border-left: 5px solid #cbd5e1;
+      border-radius: 16px; padding: 16px; margin-bottom: 14px;
+    }
+    .rev-card.ok { border-left-color: #10b981; }
+    .rev-card.bad { border-left-color: #ef4444; }
+    .rev-opt {
+      display: flex; align-items: center; gap: 8px; padding: 9px 12px;
+      border-radius: 10px; border: 1px solid #e2e8f0; margin-bottom: 6px; font-size: 14.5px;
+    }
+    .rev-opt.ans { background: #ecfdf5; border-color: #10b981; color: #065f46; font-weight: 600; }
+    .rev-opt.picked-bad { background: #fef2f2; border-color: #ef4444; color: #991b1b; }
+    .rev-tag { margin-left: auto; font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .rev-exp {
+      background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 12px;
+      padding: 12px 14px; margin-top: 10px; font-size: 14px; color: #1e293b;
+    }
+    .rev-exp-head {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 6px; font-weight: 700; color: #3730a3;
+    }
+    .rev-badge {
+      display: inline-block; padding: 3px 9px; border-radius: 999px;
+      font-size: 12px; font-weight: 700;
+    }
+    .rev-badge.ok { background: #dcfce7; color: #166534; }
+    .rev-badge.bad { background: #fee2e2; color: #991b1b; }
+    .rev-badge.skip { background: #f1f5f9; color: #475569; }
+    .rev-badge.cat { background: #ede9fe; color: #6d28d9; }
+
+
+    
   </style>
 </head>
 <body>
@@ -838,27 +925,51 @@
       <div class="kb-tip">เคล็ดลับ: กดปุ่มตัวเลข 1–4 เพื่อเลือกคำตอบ และกด Enter เพื่อไปข้อถัดไป</div>
     </section>
 
-    <!-- Result Screen -->
+   <!-- Result Screen -->
     <section class="card hidden" id="resultScreen">
-      <div class="score-banner">
-        <div style="font-size:0.9rem;color:#4338ca;font-weight:600;margin-bottom:6px;">สรุปผลคะแนน</div>
-        <div class="score-big" id="resultScore">0 / 4</div>
-        <div id="resultMsg" style="font-weight:600;margin-top:4px;color:#334155;"></div>
-        <div class="score-stats">
-          <span class="stat-pill green" id="resCorrect">ถูก 0 ข้อ</span>
-          <span class="stat-pill warn" id="resWrong">ผิด 0 ข้อ</span>
-          <span class="stat-pill" id="resSkip">ไม่ได้ตอบ 0 ข้อ</span>
-          <span class="stat-pill" id="resTime">เวลาที่ใช้ 00:00</span>
+      <div class="res-hero">
+        <div id="resultEmoji" class="res-emoji">🌱</div>
+        <h2 id="resultTitle" class="res-title">เริ่มต้นได้ดี สู้ ๆ นะ!</h2>
+        <p id="resultMsg" class="res-sub">ลองดูเฉลยทีละข้อแล้วกลับมาเล่นรอบใหม่ได้เลย</p>
+        <div class="res-score-box">
+          <span id="resScoreNum" class="res-score-big">0</span>
+          <span id="resScoreDen" class="res-score-total">/ 0</span>
+          <span id="resScorePct" class="res-pct-badge">0%</span>
         </div>
-        <div class="result-actions">
-          <button type="button" id="retryWrongBtn" class="hidden" style="background:#d97706;color:#fff;border:none;border-radius:12px;padding:10px 18px;font-family:inherit;font-weight:700;cursor:pointer;">🔁 ฝึกเฉพาะข้อที่ผิด/ข้าม</button>
-          <button type="button" class="btn-next" id="retryBtn">🔄 ทำใหม่อีกครั้ง</button>
-          <button type="button" class="btn-ghost" id="backStartBtn">🏠 กลับหน้าตั้งค่า</button>
-          <a href="index.html" class="btn-ghost" style="text-decoration:none;">📚 เลือกชุดสอบ</a>
+        <div class="res-stats-grid">
+          <div class="res-stat-card ok">
+            <div class="res-stat-label">ตอบถูก</div>
+            <div id="resCorrect" class="res-stat-val">0</div>
+          </div>
+          <div class="res-stat-card bad">
+            <div class="res-stat-label">ตอบผิด</div>
+            <div id="resWrong" class="res-stat-val">0</div>
+          </div>
+          <div class="res-stat-card skip">
+            <div class="res-stat-label">ไม่ได้ตอบ</div>
+            <div id="resSkip" class="res-stat-val">0</div>
+          </div>
+          <div class="res-stat-card time">
+            <div class="res-stat-label">เวลาที่ใช้</div>
+            <div id="resTime" class="res-stat-val">00:00</div>
+          </div>
+        </div>
+        <div class="res-btn-row">
+          <button type="button" id="retryWrongBtn" class="res-btn res-btn-warn hidden">🔁 ฝึกเฉพาะข้อที่ผิด/ข้าม</button>
+          <button type="button" id="retryBtn" class="res-btn res-btn-primary">🔄 ทำใหม่อีกครั้ง</button>
+          <button type="button" id="backStartBtn" class="res-btn res-btn-ghost">🏠 กลับหน้าแรก</button>
         </div>
       </div>
-      <div style="font-weight:700;font-size:1.05rem;">เฉลยละเอียดทุกข้อ</div>
-      <div class="review-list" id="reviewList"></div>
+      <div class="filter-bar">
+        <strong style="font-size:15px;color:#0f172a;">เฉลยและคำอธิบายทีละข้อ</strong>
+        <div class="filter-btns">
+          <button type="button" class="rev-filter-btn active" data-filter="all">ทั้งหมด</button>
+          <button type="button" class="rev-filter-btn" data-filter="wrong">เฉพาะข้อที่ผิด</button>
+          <button type="button" class="rev-filter-btn" data-filter="correct">เฉพาะข้อที่ถูก</button>
+          <button type="button" class="rev-filter-btn" data-filter="flagged">ที่ปักหมุด</button>
+        </div>
+      </div>
+      <div id="reviewList"></div>
     </section>
   </div>
 
@@ -3393,6 +3504,108 @@
       $("retryWrongBtn").classList.toggle("hidden", wrong + skip === 0);
       $("resultScreen").classList.remove("hidden");
       
+    }let currentRevFilter = "all";
+
+    function renderReviewCards() {
+      const reviewList = $("reviewList");
+      reviewList.innerHTML = "";
+      const items = state.sessionQuestions.map((q, i) => ({ q, i })).filter(({ q, i }) => {
+        const ua = state.answers[i];
+        if (currentRevFilter === "correct") return ua === q.answer;
+        if (currentRevFilter === "wrong") return ua !== q.answer;
+        if (currentRevFilter === "flagged") return Boolean(state.flags[i]);
+        return true;
+      });
+      if (!items.length) {
+        reviewList.innerHTML = '<div class="rev-card" style="text-align:center;color:#64748b;font-weight:600;">ไม่มีข้อสอบในหมวดตัวกรองนี้</div>';
+        return;
+      }
+      items.forEach(({ q, i }) => {
+        const ua = state.answers[i];
+        const isCorrect = ua === q.answer;
+        const isSkip = ua === null;
+        const card = document.createElement("div");
+        card.className = "rev-card " + (isCorrect ? "ok" : isSkip ? "" : "bad");
+        const statusBadge = isCorrect
+          ? '<span class="rev-badge ok">✅ ตอบถูก</span>'
+          : isSkip
+          ? '<span class="rev-badge skip">⚪ ไม่ได้ตอบ</span>'
+          : '<span class="rev-badge bad">❌ ตอบผิด</span>';
+        const optsHtml = q.choices.map((txt, oi) => {
+          let cls = "rev-opt", tag = "";
+          if (oi === q.answer) { cls += " ans"; tag = '<span class="rev-tag">เฉลยที่ถูก ✓</span>'; }
+          else if (oi === ua) { cls += " picked-bad"; tag = '<span class="rev-tag">ที่เลือก</span>'; }
+          return `<div class="${cls}"><strong>${oi + 1}.</strong><span style="flex:1;">${txt}</span>${tag}</div>`;
+        }).join("");
+        card.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <strong style="color:#4338ca;">ข้อ ${i + 1}</strong>
+              <span class="rev-badge cat">${q.cat}</span>
+              ${state.flags[i] ? '<span>🚩</span>' : ''}
+            </div>
+            ${statusBadge}
+          </div>
+          <div style="font-weight:700;font-size:15.5px;margin-bottom:10px;color:#0f172a;">${q.text.replace(/\n/g, "<br>")}</div>
+          ${q.diagram && DIAGRAMS[q.diagram] ? `<div class="q-media" style="margin-bottom:10px;">${DIAGRAMS[q.diagram]}</div>` : ''}
+          <div style="margin-bottom:8px;">${optsHtml}</div>
+          <div class="rev-exp">
+            <div class="rev-exp-head">
+              <span>💡 เหตุผลและคำอธิบาย</span>
+              <button type="button" class="tts-btn review-tts" style="background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:4px 10px;font-size:12.5px;cursor:pointer;">🔊 ฟังเฉลย</button>
+            </div>
+            <div>${q.explanationHtml}</div>
+          </div>
+        `;
+        card.querySelector(".review-tts").addEventListener("click", () => speakText(q.tts));
+        reviewList.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll(".rev-filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentRevFilter = btn.dataset.filter;
+        document.querySelectorAll(".rev-filter-btn").forEach(b => b.classList.toggle("active", b === btn));
+        renderReviewCards();
+      });
+    });
+
+    function finishQuiz() {
+      $("confirmModal").classList.add("hidden");
+      stopTimer();
+      stopSpeech();
+      state.finished = true;
+      const total = state.sessionQuestions.length;
+      const elapsedSec = Math.round((Date.now() - state.startTimeMs) / 1000);
+      let correct = 0, wrong = 0, skip = 0;
+      state.sessionQuestions.forEach((q, i) => {
+        const ua = state.answers[i];
+        if (ua === null) skip++;
+        else if (ua === q.answer) correct++;
+        else wrong++;
+      });
+      const pct = Math.round((correct / total) * 100);
+      let emoji = "🌟", title = "ยอดเยี่ยมมาก!", sub = "ความเข้าใจแน่นมาก พร้อมลุยสนามสอบจริงแล้ว!";
+      if (pct >= 85) { emoji = "🏆"; title = "สุดยอดเกียรตินิยม!"; sub = "ทำคะแนนได้สูงมาก เก่งจริง ๆ เลย!"; }
+      else if (pct >= 70) { emoji = "🎉"; title = "เก่งมาก! ผ่านเกณฑ์สบาย ๆ"; sub = "ทบทวนข้อที่พลาดอีกนิดเดียว เต็มแน่นอน!"; }
+      else if (pct >= 50) { emoji = "💪"; title = "ดีแล้ว! มาฝึกเพิ่มกันอีกนิด"; sub = "ลองอ่านเฉลยข้อที่ผิดด้านล่าง จะเข้าใจเร็วขึ้นมากเลย"; }
+      else { emoji = "🌱"; title = "เริ่มต้นได้ดี สู้ ๆ นะ!"; sub = "ลองดูเฉลยทีละข้อแล้วกลับมาเล่นรอบใหม่ได้เลย"; }
+      $("resultEmoji").textContent = emoji;
+      $("resultTitle").textContent = title;
+      $("resultMsg").textContent = sub;
+      $("resScoreNum").textContent = correct;
+      $("resScoreDen").textContent = `/ ${total}`;
+      $("resScorePct").textContent = `${pct}%`;
+      $("resCorrect").textContent = correct;
+      $("resWrong").textContent = wrong;
+      $("resSkip").textContent = skip;
+      $("resTime").textContent = formatTime(elapsedSec);
+      if ($("retryWrongBtn")) $("retryWrongBtn").classList.toggle("hidden", wrong + skip === 0);
+      currentRevFilter = "all";
+      document.querySelectorAll(".rev-filter-btn").forEach(b => b.classList.toggle("active", b.dataset.filter === "all"));
+      renderReviewCards();
+      $("quizScreen").classList.add("hidden");
+      $("resultScreen").classList.remove("hidden");
     }
 
     function openMap() {
@@ -3487,6 +3700,24 @@
     $("mapModal").addEventListener("click", (e) => { if (e.target === $("mapModal")) $("mapModal").classList.add("hidden"); });
 
     $("retryBtn").addEventListener("click", startQuiz);
+    $("retryWrongBtn").addEventListener("click", () => {
+      const wrongPool = state.sessionQuestions.filter((q, i) => state.answers[i] !== q.answer);
+      if (!wrongPool.length) return;
+      stopSpeech();
+      state.mode = "practice";
+      state.sessionQuestions = wrongPool;
+      state.answers = new Array(wrongPool.length).fill(null);
+      state.flags = new Array(wrongPool.length).fill(false);
+      state.currentIndex = 0;
+      state.finished = false;
+      $("startScreen").classList.add("hidden");
+      $("resultScreen").classList.add("hidden");
+      $("quizScreen").classList.remove("hidden");
+      $("modeChip").textContent = "ฝึกฝน (แก้ข้อผิด)";
+      $("scorePill").classList.remove("hidden");
+      startTimer();
+      renderQuestion();
+    });
     $("retryWrongBtn").addEventListener("click", () => {
       const wrongPool = state.sessionQuestions.filter((q, i) => state.answers[i] !== q.answer);
       if (!wrongPool.length) return;
