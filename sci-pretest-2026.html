@@ -2566,19 +2566,9 @@
       }
 
      function getQuizContainer() {
-        var ids = ['quizScreen', 'quiz-screen', 'quizView', 'quiz-view'];
-        for (var i = 0; i < ids.length; i++) {
-          var el = document.getElementById(ids[i]);
-          if (el && !el.classList.contains('hidden') && el.offsetParent !== null) return el;
-        }
-        var candidates = document.querySelectorAll('section, div');
-        for (var j = 0; j < candidates.length; j++) {
-          var c = candidates[j];
-          if (c.offsetParent !== null && (c.textContent || '').indexOf('ตอบแล้ว') !== -1 && c.querySelector('button')) {
-            return c;
-          }
-        }
-        return null;
+        var el = document.getElementById('quizScreen');
+        if (!el || el.classList.contains('hidden')) return null;
+        return el;
       }
 
       function getCurrentIndex(pool) {
