@@ -851,6 +851,7 @@
           <span class="stat-pill" id="resTime">เวลาที่ใช้ 00:00</span>
         </div>
         <div class="result-actions">
+          <button type="button" id="retryWrongBtn" class="hidden" style="background:#d97706;color:#fff;border:none;border-radius:12px;padding:10px 18px;font-family:inherit;font-weight:700;cursor:pointer;">🔁 ฝึกเฉพาะข้อที่ผิด/ข้าม</button>
           <button type="button" class="btn-next" id="retryBtn">🔄 ทำใหม่อีกครั้ง</button>
           <button type="button" class="btn-ghost" id="backStartBtn">🏠 กลับหน้าตั้งค่า</button>
           <a href="index.html" class="btn-ghost" style="text-decoration:none;">📚 เลือกชุดสอบ</a>
@@ -3130,10 +3131,30 @@
       }
     }
 
+   function cleanForSpeech(str) {
+      if (!str) return '';
+      return str
+        .replace(/<br\s*\/?>/gi, ', ')
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/•/g, ', ')
+        .replace(/\|/g, ', ')
+        .replace(/→/g, ' ไป ')
+        .replace(/\(\+\s*,\s*\+\)/g, ' ต่างฝ่ายต่างได้ประโยชน์ ')
+        .replace(/\(\+\s*,\s*0\)/g, ' ฝ่ายหนึ่งได้ประโยชน์ อีกฝ่ายไม่ได้และไม่เสียประโยชน์ ')
+        .replace(/\(\+\s*,\s*-\)/g, ' ฝ่ายหนึ่งได้ประโยชน์ อีกฝ่ายเสียประโยชน์ ')
+        .replace(/g\/cm³/g, ' กรัมต่อลูกบาศก์เซนติเมตร ')
+        .replace(/°C/g, ' องศาเซลเซียส ')
+        .replace(/ΣF/g, ' แรงลัพธ์ ')
+        .replace(/</g, ' น้อยกว่า ')
+        .replace(/\*/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
     function speakText(text) {
       if (!("speechSynthesis" in window)) return;
       stopSpeech();
-      const utter = new SpeechSynthesisUtterance(text);
+      const utter = new SpeechSynthesisUtterance(cleanForSpeech(text));
       utter.lang = "th-TH";
       utter.rate = 0.98;
       const voices = window.speechSynthesis.getVoices();
@@ -3141,7 +3162,6 @@
       if (thVoice) utter.voice = thVoice;
       window.speechSynthesis.speak(utter);
     }
-
     function formatTime(sec) {
       const s = Math.max(0, Math.floor(sec));
       const m = String(Math.floor(s / 60)).padStart(2, "0");
@@ -3370,7 +3390,9 @@
       $("resTime").textContent = `เวลาที่ใช้ ${formatTime(elapsedSec)}`;
 
       $("quizScreen").classList.add("hidden");
+      $("retryWrongBtn").classList.toggle("hidden", wrong + skip === 0);
       $("resultScreen").classList.remove("hidden");
+      
     }
 
     function openMap() {
@@ -3465,6 +3487,24 @@
     $("mapModal").addEventListener("click", (e) => { if (e.target === $("mapModal")) $("mapModal").classList.add("hidden"); });
 
     $("retryBtn").addEventListener("click", startQuiz);
+    $("retryWrongBtn").addEventListener("click", () => {
+      const wrongPool = state.sessionQuestions.filter((q, i) => state.answers[i] !== q.answer);
+      if (!wrongPool.length) return;
+      stopSpeech();
+      state.mode = "practice";
+      state.sessionQuestions = wrongPool;
+      state.answers = new Array(wrongPool.length).fill(null);
+      state.flags = new Array(wrongPool.length).fill(false);
+      state.currentIndex = 0;
+      state.finished = false;
+      $("startScreen").classList.add("hidden");
+      $("resultScreen").classList.add("hidden");
+      $("quizScreen").classList.remove("hidden");
+      $("modeChip").textContent = "ฝึกฝน (แก้ข้อผิด)";
+      $("scorePill").classList.remove("hidden");
+      startTimer();
+      renderQuestion();
+    });
     $("backStartBtn").addEventListener("click", () => {
       stopTimer();
       stopSpeech();
