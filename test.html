@@ -1,0 +1,2484 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PCSHS Science Mathematics Test 2026 — วิทยาศาสตร์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-a: #f4f6ff;
+      --bg-b: #f9f5ff;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --border-soft: #e0e7ff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #5b4cf5;
+      --primary-2: #7c3aed;
+      --primary-soft: #eef2ff;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --bad-bg: #fef2f2;
+      --bad-border: #ef4444;
+      --bad-text: #991b1b;
+      --warn-bg: #fff7ed;
+      --warn-border: #fb923c;
+      --warn-text: #9a3412;
+      --shadow: 0 10px 30px rgba(79, 70, 229, 0.08);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, var(--bg-a), var(--bg-b));
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      padding: 16px;
+    }
+
+    .app {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* Top Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #4f46e5, #8b5cf6);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      box-shadow: 0 6px 16px rgba(91, 76, 245, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-title { font-size: 1.05rem; font-weight: 700; color: #0f172a; line-height: 1.25; }
+    .brand-sub { font-size: 0.78rem; color: var(--muted); }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .pill-btn:hover { border-color: #c7d2fe; transform: translateY(-1px); }
+    .pill-btn.active-off { color: var(--muted); background: #f8fafc; }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Start Screen */
+    .start-hero { text-align: center; padding: 8px 0 20px; }
+
+    .eyebrow {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: #4338ca;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .start-hero h1 {
+      font-size: clamp(1.6rem, 4vw, 2.3rem);
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .start-hero h1 span { color: var(--primary); }
+    .start-hero p { color: var(--muted); font-size: 0.92rem; max-width: 640px; margin: 0 auto; }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 18px 0;
+    }
+
+    .mode-card {
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      cursor: pointer;
+      background: #fff;
+      transition: all 0.15s ease;
+      position: relative;
+      text-align: left;
+    }
+
+    .mode-card:hover { border-color: #a5b4fc; }
+    .mode-card.selected { border-color: var(--primary); background: #f8f9ff; }
+
+    .mode-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      display: none;
+    }
+
+    .mode-card.selected .mode-badge { display: inline-block; }
+    .mode-icon { font-size: 1.35rem; margin-bottom: 6px; }
+    .mode-title { font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
+    .mode-desc { font-size: 0.82rem; color: var(--muted); }
+
+    .options-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .count-label { font-size: 0.82rem; font-weight: 600; margin-bottom: 6px; color: #334155; }
+    .count-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .count-pill {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .count-pill.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .toggle-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-check input { width: 16px; height: 16px; accent-color: var(--primary); }
+
+    .info-note {
+      background: #fefce8;
+      border: 1px solid #fde68a;
+      color: #713f12;
+      font-size: 0.84rem;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .primary-cta {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 20px;
+      background: linear-gradient(90deg, var(--primary), var(--primary-2));
+      color: #fff;
+      font-family: inherit;
+      font-size: 1.02rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(91, 76, 245, 0.3);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .primary-cta:hover { filter: brightness(1.05); transform: translateY(-1px); }
+
+    /* Quiz Header Status */
+    .status-bar {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .status-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .status-left, .status-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mode-chip {
+      background: var(--primary-soft);
+      color: #4338ca;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .progress-label { font-weight: 700; font-size: 0.96rem; }
+
+    .stat-pill {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .stat-pill.green { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+    .stat-pill.warn { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--primary-2));
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* Question Card */
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tag-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+    }
+    .tag.cat { background: #f3e8ff; color: #6d28d9; }
+
+    .flag-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #475569;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .flag-btn.flagged {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #92400e;
+    }
+
+    .q-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: #0f172a;
+      white-space: pre-line;
+    }
+
+    .q-subprompt {
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin: 14px 0 12px;
+      color: #0f172a;
+    }
+
+    .img-frame {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 14px;
+      margin: 12px 0;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .img-frame svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .exam-table {
+      width: 100%;
+      max-width: 620px;
+      margin: 12px auto 0;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: #fff;
+    }
+
+    .exam-table th, .exam-table td {
+      border: 1px solid #64748b;
+      padding: 8px 10px;
+      text-align: center;
+    }
+
+    .exam-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* Choices */
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .choice-btn {
+      width: 100%;
+      border: 2px solid var(--border);
+      background: #fff;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.14s ease;
+      position: relative;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: #a5b4fc;
+      background: #f8f9ff;
+    }
+
+    .choice-btn:disabled { cursor: default; }
+
+    .choice-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .choice-text { flex: 1; line-height: 1.4; }
+    .choice-mark { font-size: 1.1rem; font-weight: 700; flex-shrink: 0; display: none; }
+
+    .choice-btn.selected {
+      border-color: var(--primary);
+      background: #eef2ff;
+    }
+    .choice-btn.selected .choice-num { background: var(--primary); color: #fff; }
+
+    .choice-btn.correct {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      font-weight: 600;
+    }
+    .choice-btn.correct .choice-num { background: var(--ok-border); color: #fff; }
+    .choice-btn.correct .choice-mark { display: inline-block; color: #059669; }
+
+    .choice-btn.wrong {
+      border-color: var(--bad-border);
+      background: var(--bad-bg);
+      color: var(--bad-text);
+      font-weight: 600;
+    }
+    .choice-btn.wrong .choice-num { background: var(--bad-border); color: #fff; }
+    .choice-btn.wrong .choice-mark { display: inline-block; color: #dc2626; }
+
+    .choice-btn.dimmed { opacity: 0.55; }
+
+    /* Feedback Box */
+    .feedback-box {
+      border-radius: 16px;
+      padding: 16px;
+      margin: 14px 0 18px;
+      border: 1px solid var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .feedback-box.is-wrong {
+      border-color: #fdba74;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .feedback-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .feedback-title { font-weight: 700; font-size: 0.98rem; }
+    .tts-controls { display: flex; gap: 6px; }
+
+    .tts-btn {
+      border: 1px solid rgba(15, 23, 42, 0.16);
+      background: #fff;
+      color: #0f172a;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .tts-btn:hover { background: #f8fafc; }
+    .feedback-body { font-size: 0.9rem; line-height: 1.6; color: #1e293b; }
+    .feedback-body ul { margin: 6px 0 0 18px; }
+    .feedback-body li { margin-bottom: 3px; }
+
+    /* Footer Nav */
+    .q-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .nav-right { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .btn-ghost {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #334155;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .btn-ghost:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-finish {
+      border: 1px solid #fecdd3;
+      background: #fff1f2;
+      color: #e11d48;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .btn-next {
+      border: none;
+      background: linear-gradient(90deg, var(--primary), var(--primary-2));
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .kb-tip {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    /* Result Screen */
+    .score-banner {
+      text-align: center;
+      padding: 20px 16px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #eef2ff, #f5f3ff);
+      border: 1px solid #ddd6fe;
+      margin-bottom: 18px;
+    }
+
+    .score-big {
+      font-size: clamp(2.2rem, 6vw, 3.2rem);
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.15;
+    }
+
+    .score-stats {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 12px 0 16px;
+    }
+
+    .result-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .review-list { display: grid; gap: 14px; margin-top: 18px; }
+    .review-item {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      background: #fff;
+    }
+    .review-item.ok { border-left: 5px solid var(--ok-border); }
+    .review-item.bad { border-left: 5px solid var(--bad-border); }
+    .review-item.skip { border-left: 5px solid #94a3b8; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 22px;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .map-cell {
+      height: 44px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+    }
+    .map-cell.current { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(91, 76, 245, 0.2); }
+    .map-cell.ans { background: #eef2ff; border-color: #818cf8; color: #3730a3; }
+    .map-cell.ok { background: #ecfdf5; border-color: var(--ok-border); color: #065f46; }
+    .map-cell.bad { background: #fef2f2; border-color: var(--bad-border); color: #991b1b; }
+    .map-cell.flagged::after {
+      content: "🚩";
+      font-size: 10px;
+      position: absolute;
+      top: 1px;
+      right: 2px;
+    }
+
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* TV Mode */
+    body.tv-mode { font-size: 18px; }
+    body.tv-mode .app { max-width: 1220px; }
+    body.tv-mode .tv-active-btn {
+      background: #e0f2fe;
+      border-color: #0284c7;
+      color: #0369a1;
+      font-weight: 700;
+    }
+    body.tv-mode .q-text, body.tv-mode .q-subprompt { font-size: 1.3rem; }
+    body.tv-mode .choice-btn { font-size: 1.12rem; padding: 16px 18px; }
+    body.tv-mode .feedback-body { font-size: 1.05rem; }
+
+    @media (max-width: 680px) {
+      .mode-grid, .choices-grid { grid-template-columns: 1fr; }
+      .card { padding: 16px; }
+    }
+/* === สไตล์หน้าสรุปผลและเฉลยแบบ sci-pretest === */
+    .res-hero {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 22px;
+      padding: 28px 20px; text-align: center; margin-bottom: 16px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+    }
+    .res-emoji { font-size: 52px; line-height: 1.1; margin-bottom: 8px; }
+    .res-title { font-size: 26px; font-weight: 800; color: #0f172a; margin: 0 0 6px; }
+    .res-sub { font-size: 14.5px; color: #64748b; margin: 0 0 18px; }
+    .res-score-box {
+      display: inline-flex; align-items: baseline; gap: 8px;
+      background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 16px;
+      padding: 10px 24px; margin-bottom: 20px;
+    }
+    .res-score-big { font-size: 38px; font-weight: 800; color: #4f46e5; line-height: 1; }
+    .res-score-total { font-size: 18px; font-weight: 700; color: #64748b; }
+    .res-pct-badge {
+      background: #4f46e5; color: #fff; border-radius: 999px;
+      padding: 3px 10px; font-size: 14px; font-weight: 700; margin-left: 4px;
+    }
+    .res-stats-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px; max-width: 620px; margin: 0 auto 22px;
+    }
+    @media (max-width: 600px) {
+      .res-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .res-stat-card { border-radius: 14px; padding: 12px 10px; border: 1px solid #e2e8f0; }
+    .res-stat-card.ok { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+    .res-stat-card.bad { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+    .res-stat-card.skip { background: #f8fafc; border-color: #e2e8f0; color: #334155; }
+    .res-stat-card.time { background: #eef2ff; border-color: #c7d2fe; color: #3730a3; }
+    .res-stat-label { font-size: 12.5px; font-weight: 600; margin-bottom: 4px; }
+    .res-stat-val { font-size: 22px; font-weight: 800; line-height: 1.1; }
+    .res-btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .res-btn {
+      padding: 11px 20px; border-radius: 12px; font-family: inherit;
+      font-size: 14.5px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; border: none;
+    }
+    .res-btn-warn { background: #f59e0b; color: #fff; }
+    .res-btn-primary { background: #4f46e5; color: #fff; }
+    .res-btn-ghost { background: #fff; color: #1e293b; border: 1px solid #cbd5e1; }
+    .filter-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 10px; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px;
+      padding: 12px 16px; margin: 18px 0 14px;
+    }
+    .filter-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+    .rev-filter-btn {
+      padding: 6px 14px; border-radius: 10px; border: 1px solid #cbd5e1;
+      background: #fff; color: #334155; font-family: inherit; font-size: 13px;
+      font-weight: 600; cursor: pointer;
+    }
+    .rev-filter-btn.active { background: #4f46e5; color: #fff; border-color: #4f46e5; }
+    .rev-card {
+      background: #fff; border: 1px solid #e2e8f0; border-left: 5px solid #cbd5e1;
+      border-radius: 16px; padding: 16px; margin-bottom: 14px;
+    }
+    .rev-card.ok { border-left-color: #10b981; }
+    .rev-card.bad { border-left-color: #ef4444; }
+    .rev-opt {
+      display: flex; align-items: center; gap: 8px; padding: 9px 12px;
+      border-radius: 10px; border: 1px solid #e2e8f0; margin-bottom: 6px; font-size: 14.5px;
+    }
+    .rev-opt.ans { background: #ecfdf5; border-color: #10b981; color: #065f46; font-weight: 600; }
+    .rev-opt.picked-bad { background: #fef2f2; border-color: #ef4444; color: #991b1b; }
+    .rev-tag { margin-left: auto; font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .rev-exp {
+      background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 12px;
+      padding: 12px 14px; margin-top: 10px; font-size: 14px; color: #1e293b;
+    }
+    .rev-exp-head {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 6px; font-weight: 700; color: #3730a3;
+    }
+    .rev-badge {
+      display: inline-block; padding: 3px 9px; border-radius: 999px;
+      font-size: 12px; font-weight: 700;
+    }
+    .rev-badge.ok { background: #dcfce7; color: #166534; }
+    .rev-badge.bad { background: #fee2e2; color: #991b1b; }
+    .rev-badge.skip { background: #f1f5f9; color: #475569; }
+    .rev-badge.cat { background: #ede9fe; color: #6d28d9; }
+
+
+    
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">🔬</div>
+        <div>
+          <div class="brand-title">PCSHS Pre-Test 2026</div>
+          <div class="brand-sub" id="headerSub">แบบทดสอบวิชาวิทยาศาสตร์ (ชุดทดลอง ว00–ว03 • 4 ข้อ)</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="index.html" class="pill-btn">📚 เลือกชุดสอบ</a>
+        <button type="button" class="pill-btn" id="tvModeBtn">🖥️ โหมดจอทีวี: ปิด</button>
+        <button type="button" class="pill-btn" id="ttsToggleBtn">🗣️ อ่านเฉลย: เปิด</button>
+        <button type="button" class="pill-btn" id="sfxToggleBtn">🔊 เปิดเสียง</button>
+      </div>
+    </header>
+
+    <!-- Start Screen -->
+    <section class="card" id="startScreen">
+      <div class="start-hero">
+        <div class="eyebrow" id="startEyebrow">สนามสอบเสมือนจริง • 2026 • ชุดทดลองหน้า ว00–ว03</div>
+        <h1>เกมตะลุยโจทย์<span>วิทยาศาสตร์</span><br>PCSHS ระดับประถมศึกษา</h1>
+        <p>การทดสอบวัดความรู้วิทยาศาสตร์ – คณิตศาสตร์ (PCSHS Science Mathematics Test 2026) เครือข่ายสถานศึกษากลุ่มโรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย • สอบ 12 ก.ค. 2569</p>
+      </div>
+
+      <div class="mode-grid">
+        <button type="button" class="mode-card selected" data-mode="practice" id="modePractice">
+          <span class="mode-badge">เลือกอยู่</span>
+          <div class="mode-icon">🎮</div>
+          <div class="mode-title">โหมดฝึกฝน (เฉลยทันที)</div>
+          <div class="mode-desc">ตอบปุ๊บรู้ผลปั๊บ! แสดงสีเขียว/แดง พร้อมคำอธิบายเหตุผลและเสียงบรรยายทันทีหลังตอบทุกข้อ</div>
+        </button>
+        <button type="button" class="mode-card" data-mode="exam" id="modeExam">
+          <span class="mode-badge">เลือกอยู่</span>
+          <div class="mode-icon">📝</div>
+          <div class="mode-title">โหมดสอบเสมือนจริง</div>
+          <div class="mode-desc" id="examModeDesc">จับเวลาถอยหลัง ไม่เฉลยระหว่างทำ กดส่งคำตอบเมื่อครบแล้วดูสรุปคะแนนทั้งหมด</div>
+        </button>
+      </div>
+
+      <div class="options-bar">
+        <div>
+          <div class="count-label">จำนวนข้อที่ต้องการเล่น</div>
+          <div class="count-pills" id="countPills"></div>
+        </div>
+        <label class="toggle-check">
+          <input type="checkbox" id="shuffleCheck">
+          <span>สลับลำดับข้อสอบ</span>
+        </label>
+      </div>
+
+      <div class="info-note">
+        <span>✅</span>
+        <div id="infoText">ชุดทดลองนี้บรรจุข้อสอบหน้า ว01–ว03 ครบ 4 ข้อแรก (จากต้นฉบับทั้งหมด 60 ข้อ เวลา 120 นาที) แผนภาพและตารางทั้งหมดวาดใหม่สะอาดไม่มีรอยขีดเขียน และรวมอยู่ในไฟล์เดียวไม่ต้องพึ่งไฟล์รูปแยก</div>
+      </div>
+
+      <button type="button" class="primary-cta" id="startBtn">🚀 เริ่มทำแบบทดสอบ</button>
+    </section>
+
+    <!-- Quiz Screen -->
+    <section class="hidden" id="quizScreen">
+      <div class="status-bar">
+        <div class="status-top">
+          <div class="status-left">
+            <span class="mode-chip" id="modeChip">ฝึกฝน</span>
+            <span class="progress-label" id="progressLabel">ข้อ 1 / 4</span>
+          </div>
+          <div class="status-right">
+            <span class="stat-pill green" id="scorePill">ถูก 0</span>
+            <span class="stat-pill" id="timerPill">⏱️ 00:00</span>
+            <button type="button" class="pill-btn" id="mapBtn">🗺️ แผนที่ข้อ</button>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="q-meta">
+          <div class="tag-group">
+            <span class="tag" id="qOrigTag">ข้อต้นฉบับ #1</span>
+            <span class="tag cat" id="qCatTag">หมวดวิชา</span>
+          </div>
+          <button type="button" class="flag-btn" id="flagBtn">🚩 ปักหมุด</button>
+        </div>
+
+        <div class="q-text" id="qText"></div>
+        <div id="qDiagram"></div>
+        <div class="q-subprompt hidden" id="qSubprompt"></div>
+
+        <div class="choices-grid" id="choicesGrid"></div>
+
+        <div class="feedback-box hidden" id="feedbackBox">
+          <div class="feedback-head">
+            <div class="feedback-title" id="feedbackTitle"></div>
+            <div class="tts-controls">
+              <button type="button" class="tts-btn" id="playTtsBtn">🔊 ฟังคำอธิบาย</button>
+              <button type="button" class="tts-btn" id="stopTtsBtn">⏹️ หยุด</button>
+            </div>
+          </div>
+          <div class="feedback-body" id="feedbackBody"></div>
+        </div>
+
+        <div class="q-footer">
+          <button type="button" class="btn-ghost" id="prevBtn">← ก่อนหน้า</button>
+          <div class="nav-right">
+            <button type="button" class="btn-finish" id="finishBtn">ส่งคำตอบ</button>
+            <button type="button" class="btn-next" id="nextBtn">ข้อถัดไป →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="kb-tip">เคล็ดลับ: กดปุ่มตัวเลข 1–4 เพื่อเลือกคำตอบ และกด Enter เพื่อไปข้อถัดไป</div>
+    </section>
+
+   <!-- Result Screen -->
+    <section class="card hidden" id="resultScreen">
+      <div class="res-hero">
+        <div id="resultEmoji" class="res-emoji">🌱</div>
+        <h2 id="resultTitle" class="res-title">เริ่มต้นได้ดี สู้ ๆ นะ!</h2>
+        <p id="resultMsg" class="res-sub">ลองดูเฉลยทีละข้อแล้วกลับมาเล่นรอบใหม่ได้เลย</p>
+        <div class="res-score-box">
+          <span id="resScoreNum" class="res-score-big">0</span>
+          <span id="resScoreDen" class="res-score-total">/ 0</span>
+          <span id="resScorePct" class="res-pct-badge">0%</span>
+        </div>
+        <div class="res-stats-grid">
+          <div class="res-stat-card ok">
+            <div class="res-stat-label">ตอบถูก</div>
+            <div id="resCorrect" class="res-stat-val">0</div>
+          </div>
+          <div class="res-stat-card bad">
+            <div class="res-stat-label">ตอบผิด</div>
+            <div id="resWrong" class="res-stat-val">0</div>
+          </div>
+          <div class="res-stat-card skip">
+            <div class="res-stat-label">ไม่ได้ตอบ</div>
+            <div id="resSkip" class="res-stat-val">0</div>
+          </div>
+          <div class="res-stat-card time">
+            <div class="res-stat-label">เวลาที่ใช้</div>
+            <div id="resTime" class="res-stat-val">00:00</div>
+          </div>
+        </div>
+        <div class="res-btn-row">
+          <button type="button" id="retryWrongBtn" class="res-btn res-btn-warn hidden">🔁 ฝึกเฉพาะข้อที่ผิด/ข้าม</button>
+          <button type="button" id="retryBtn" class="res-btn res-btn-primary">🔄 ทำใหม่อีกครั้ง</button>
+          <button type="button" id="backStartBtn" class="res-btn res-btn-ghost">🏠 กลับหน้าแรก</button>
+        </div>
+      </div>
+      <div class="filter-bar">
+        <strong style="font-size:15px;color:#0f172a;">เฉลยและคำอธิบายทีละข้อ</strong>
+        <div class="filter-btns">
+          <button type="button" class="rev-filter-btn active" data-filter="all">ทั้งหมด</button>
+          <button type="button" class="rev-filter-btn" data-filter="wrong">เฉพาะข้อที่ผิด</button>
+          <button type="button" class="rev-filter-btn" data-filter="correct">เฉพาะข้อที่ถูก</button>
+          <button type="button" class="rev-filter-btn" data-filter="flagged">ที่ปักหมุด</button>
+        </div>
+      </div>
+      <div id="reviewList"></div>
+    </section>
+  </div>
+
+  <!-- Question Map Modal -->
+  <div class="modal-backdrop hidden" id="mapModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong>🗺️ แผนที่ข้อสอบ</strong>
+        <button type="button" class="btn-ghost" id="closeMapBtn" style="padding:6px 12px;">ปิด</button>
+      </div>
+      <div class="map-grid" id="mapGrid"></div>
+      <div class="map-legend">
+        <span>⬜ ยังไม่ตอบ</span>
+        <span>🟦 ตอบแล้ว (โหมดสอบ)</span>
+        <span>🟩 ถูก</span>
+        <span>🟥 ผิด</span>
+        <span>🚩 ปักหมุด</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Submit Modal -->
+  <div class="modal-backdrop hidden" id="confirmModal">
+    <div class="modal-card" style="text-align:center;">
+      <div style="font-size:2rem;margin-bottom:8px;">📋</div>
+      <strong style="font-size:1.1rem;display:block;margin-bottom:6px;">ยืนยันการส่งคำตอบ?</strong>
+      <p id="confirmDesc" style="color:var(--muted);font-size:0.9rem;margin-bottom:16px;"></p>
+      <div style="display:flex;gap:10px;justify-content:center;">
+        <button type="button" class="btn-ghost" id="cancelSubmitBtn">กลับไปทำต่อ</button>
+        <button type="button" class="btn-next" id="confirmSubmitBtn">ส่งคำตอบเลย</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// =========================================================================
+    // =========================================================================
+    // Diagrams & Tables (External images from images/sci-pretest-2026/)
+    // =========================================================================
+    const DIAGRAMS = {
+      q2_foodweb: `<div class="img-frame"><img src="images/sci-pretest-2026/q2_foodweb.jpg" alt="แผนภาพสายใยอาหารในมหาสมุทร" /></div>`,
+
+      q3_table: `
+        <table class="exam-table">
+          <thead>
+            <tr>
+              <th>ชนิดของสัตว์</th>
+              <th>ลักษณะลำตัว</th>
+              <th>จำนวนขา</th>
+              <th>บริเวณที่อาศัย</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>A</strong></td><td>มีครีบ มีเกล็ด</td><td>ไม่มีขา</td><td>ในน้ำ</td></tr>
+            <tr><td><strong>B</strong></td><td>มีปีก ขนเป็นแผง</td><td>2 ขา</td><td>บนบก</td></tr>
+            <tr><td><strong>C</strong></td><td>ผิวหนังแห้ง มีเกล็ดปกคลุม</td><td>4 ขา</td><td>บนบก</td></tr>
+            <tr><td><strong>D</strong></td><td>ผิวหนังเปียกชื้น ไม่มีเกล็ด</td><td>4 ขา</td><td>บนบก</td></tr>
+          </tbody>
+        </table>
+      `,
+
+      q5_flower: `<div class="img-frame"><img src="images/sci-pretest-2026/q5_flower.jpg" alt="รูปส่วนประกอบของดอกไม้" /></div>`,
+
+      q6_digestive: `<div class="flow-box"><span class="flow-chip">ปาก</span><span>→</span><span class="flow-chip">กระเพาะอาหาร</span><span>→</span><span class="flow-chip flow-chip-a">อวัยวะ A</span><span>→</span><span class="flow-chip flow-chip-b">อวัยวะ B</span><span>→</span><span class="flow-chip">ทวารหนัก</span></div>`,
+
+      q7_table: `
+        <table class="exam-table">
+          <thead>
+            <tr>
+              <th>น้ำผลไม้</th>
+              <th>การเปลี่ยนแปลงเมื่อทดสอบด้วย<br/>สารละลายเบเนดิกส์</th>
+              <th>จำนวนหยดของน้ำผลไม้ที่ทำให้สีของ<br/>สารละลายไอโอดีนในน้ำแป้งจางหายไป</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>ก</strong></td><td>ฟ้า</td><td>20</td></tr>
+            <tr><td><strong>ข</strong></td><td>แดงอิฐ</td><td>10</td></tr>
+            <tr><td><strong>ค</strong></td><td>เขียวอ่อน</td><td>8</td></tr>
+            <tr><td><strong>ง</strong></td><td>เขียวปนเหลือง</td><td>5</td></tr>
+          </tbody>
+        </table>
+      `,
+
+      q8_passage: `<div class="passage-box">ฤดูกาลที่ “กบจำศีล” ระหว่างการจำศีลกบจะหายใจด้วยปอดน้อยที่สุด แต่จะใช้ผิวหนังทำหน้าที่หายใจเป็นส่วนใหญ่ การจำศีลของกบเป็นการอยู่นิ่ง ๆ พอให้ประทังชีวิตรอด เนื่องจากไม่มีอาหารมาบำรุงเลี้ยงร่างกาย และยังคงเป็นการหลีกเลี่ยงบรรยากาศที่หนาวเย็นในฤดูหนาวและอากาศร้อนในช่วงฤดูแล้ง เพราะกบเป็นสัตว์เลือดเย็นเช่นเดียวกับปลา</div>`,
+
+      q10_groups: `<div class="group-grid"><div class="group-box-1"><div style="font-weight:700;color:#065f46;margin-bottom:4px;">กลุ่มที่ 1</div><div>เฟิน, มอส, สน</div></div><div class="group-box-2"><div style="font-weight:700;color:#92400e;margin-bottom:4px;">กลุ่มที่ 2</div><div>ผักตบชวา, ต้นทานตะวัน, ต้นกะเพรา</div></div></div>`,
+
+      q11_plants: `<div class="img-frame"><img src="images/sci-pretest-2026/q11_plants.jpg" alt="ต้นมันฝรั่งและต้นมะเขือเทศ" style="max-width:min(100%, 448px);" /></div>`,
+
+      q14_table: `
+        <table class="exam-table">
+          <thead><tr><th>สาร</th><th>รูปร่าง</th><th>ปริมาตร</th></tr></thead>
+          <tbody>
+            <tr><td><strong>A</strong></td><td>ไม่คงที่</td><td>คงที่</td></tr>
+            <tr><td><strong>B</strong></td><td>ไม่คงที่</td><td>ไม่คงที่</td></tr>
+            <tr><td><strong>C</strong></td><td>คงที่</td><td>คงที่</td></tr>
+          </tbody>
+        </table>
+      `,
+
+      q15_table: `
+        <table class="exam-table">
+          <thead>
+            <tr>
+              <th>ชนิดของโลหะ</th>
+              <th>อุณหภูมิก่อนจุ่ม (°C)</th>
+              <th>อุณหภูมิหลังจุ่ม (°C)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>A</strong></td><td>25</td><td>30</td></tr>
+            <tr><td><strong>B</strong></td><td>25</td><td>90</td></tr>
+            <tr><td><strong>C</strong></td><td>25</td><td>26</td></tr>
+            <tr><td><strong>D</strong></td><td>25</td><td>50</td></tr>
+          </tbody>
+        </table>
+      `,
+
+      q16_forces: `<div class="img-frame"><img src="images/sci-pretest-2026/q16_forces.jpg" alt="แผนภาพแรงลัพธ์ A B C" /></div>`,
+
+      q17_density: `<div class="img-frame"><div style="font-size:14px;color:#334155;font-weight:600;margin-bottom:8px;">นำวัตถุ A, B, C และ D ใส่ลงในของเหลวที่มีความหนาแน่น <strong>1.5 g/cm³</strong></div><img src="images/sci-pretest-2026/q17_density.jpg" alt="แผนภูมิความหนาแน่นของวัตถุ A B C D" style="max-width:min(100%, 448px);" /></div>`,
+
+      q20_circuit: `<div class="img-frame"><img src="images/sci-pretest-2026/q20_circuit.jpg" alt="แผนภาพวงจรไฟฟ้า" style="max-width:min(100%, 384px);" /></div>`,
+
+      q21_ramps: `<div class="img-frame"><img src="images/sci-pretest-2026/q21_ramps.jpg" alt="ภาพการทดลองพื้นเอียง" style="max-width:min(100%, 576px);" /><div class="stmt-box"><div><strong>A.</strong> ตัวแปรต้น คือ ความสูงของกล่อง 1 และ 2</div><div><strong>B.</strong> ตัวแปรตาม คือ ความเร็วของรถในการเคลื่อนที่</div><div><strong>C.</strong> ตัวแปรควบคุม คือ ลักษณะของพื้นผิว</div><div><strong>D.</strong> สมมติฐาน คือ ที่ระดับความสูงต่างกันของไม้กระดาน ทำให้ความเร็วในการเคลื่อนที่ของรถต่างกัน</div><div><strong>E.</strong> ปัญหาของสถานการณ์ คือ ลักษณะพื้นผิวต่างกัน ทำให้ความเร็วในการเคลื่อนที่ของรถต่างกันหรือไม่</div></div></div>`,
+
+      q22_table: `
+        <table class="exam-table">
+          <thead>
+            <tr>
+              <th>วัตถุ</th>
+              <th>ผลการเปลี่ยนแปลงเมื่อนำหลอดตัวอย่างไปทดสอบ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>A</strong></td><td>ดูด</td></tr>
+            <tr><td><strong>B</strong></td><td>ผลัก</td></tr>
+            <tr><td><strong>C</strong></td><td>ดูด</td></tr>
+          </tbody>
+        </table>
+      `,
+
+      q23_moon: `<div class="img-frame"><img src="images/sci-pretest-2026/q23_moon.jpg" alt="รูปจำลองปรากฏการณ์จันทรุปราคา" /></div>`,
+
+      q28_rock: `<div class="img-frame"><img src="images/sci-pretest-2026/q28_rock.jpg" alt="แผนภาพกระบวนการเกิดหินตะกอน" /></div>`,
+
+      q24_table: `
+        <table class="exam-table">
+          <thead>
+            <tr>
+              <th>ดาวเคราะห์</th>
+              <th>เวลาที่ใช้หมุนรอบตัวเองครบ 1 รอบ (ชั่วโมง)</th>
+              <th>เวลาที่ใช้โคจรรอบดวงอาทิตย์ครบ 1 รอบ</th>
+              <th>ส่วนประกอบหลัก</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>A</strong></td><td>23.9</td><td>365.24 วัน</td><td>หิน โลหะ</td></tr>
+            <tr><td><strong>B</strong></td><td>5,832</td><td>88 วัน</td><td>หิน โลหะ</td></tr>
+            <tr><td><strong>C</strong></td><td>9.9</td><td>11.9 ปี</td><td>แก๊ส</td></tr>
+            <tr><td><strong>D</strong></td><td>17.2</td><td>83.8 ปี</td><td>แก๊ส</td></tr>
+          </tbody>
+        </table>
+      `
+    };
+
+    // =========================================================================
+    // Complete Question Bank (40 Questions)
+    // =========================================================================
+    const QUESTIONS = [
+      {
+        id: 1,
+        topic: 'ระบบนิเวศ',
+        text: 'จากสำนวนไทย "น้ำพึ่งเรือ เสือพึ่งป่า" ตรงกับความสัมพันธ์ของสิ่งมีชีวิตคู่ใด',
+        options: [
+          'กระต่ายกับผีเสื้อ',
+          'นกเอี้ยงกับควาย',
+          'กล้วยไม้กับต้นไม้ใหญ่',
+          'เสือกับกวาง'
+        ],
+        answer: 1,
+        explanation: 'สำนวน "น้ำพึ่งเรือ เสือพึ่งป่า" หมายถึงการเกื้อกูล เอื้อเฟื้อเผื่อแผ่กัน ต่างฝ่ายต่างได้ประโยชน์ (+, +) ซึ่งตรงกับ <strong>นกเอี้ยงกับควาย</strong> (นกเอี้ยงได้กินเห็บหมัด ควายก็หายรำคาญและลดปรสิต)<br/>• กล้วยไม้กับต้นไม้ใหญ่ = ภาวะอิงอาศัย (+, 0)<br/>• เสือกับกวาง = ภาวะล่าเหยื่อ (+, -)'
+      },
+      {
+        id: 2,
+        topic: 'ระบบนิเวศ',
+        text: 'พิจารณาสายใยอาหารในมหาสมุทรต่อไปนี้',
+        media: DIAGRAMS.q2_foodweb,
+        subText: 'สิ่งมีชีวิตในข้อใดเป็นผู้บริโภคลำดับเดียวกัน',
+        options: [
+          'สิงโตทะเลกับหมึก',
+          'นกนางนวลกับแมวน้ำ',
+          'หมึกกับวาฬเพชฌฆาต',
+          'วาฬสีน้ำเงินกับแมวน้ำ'
+        ],
+        answer: 1,
+        explanation: 'ไล่ตามสายใยอาหารจากสาหร่าย (ผู้ผลิต) → สิ่งมีชีวิตขนาดเล็ก (ผู้บริโภคลำดับ 1) → หมึก (ลำดับ 2) → ปลา (ลำดับ 3) → <strong>นกนางนวล และ แมวน้ำ (ผู้บริโภคลำดับที่ 4 เหมือนกัน)</strong><br/>• วาฬสีน้ำเงิน = ลำดับ 2, สิงโตทะเล = ลำดับ 5, วาฬเพชฌฆาต = ลำดับ 3 หรือ 5'
+      },
+      {
+        id: 3,
+        topic: 'การจำแนกสัตว์',
+        text: 'ตาราง ลักษณะลำตัว จำนวนขา และบริเวณที่อาศัยของสัตว์ 4 ชนิด',
+        media: DIAGRAMS.q3_table,
+        subText: 'ถ้าพบสัตว์ชนิดหนึ่งมีจะงอยปากแข็ง มีขนเป็นแผง มีเกล็ดที่ขาและนิ้วเท้า สัตว์ชนิดนี้ควรจัดอยู่พวกเดียวกับสัตว์ชนิดใดในตาราง',
+        options: ['A', 'B', 'C', 'D'],
+        answer: 1,
+        explanation: 'สัตว์ที่มีจะงอยปากแข็ง <strong>มีขนเป็นแผง</strong> และมีเกล็ดที่ขาและนิ้วเท้า คือกลุ่ม <strong>สัตว์ปีก (นก)</strong> จึงตรงกับชนิด <strong>B</strong><br/>(A = ปลา, B = สัตว์ปีก, C = สัตว์เลื้อยคลาน, D = สัตว์ครึ่งบกครึ่งน้ำ)'
+      },
+      {
+        id: 4,
+        topic: 'พันธุกรรม',
+        text: 'สุนัขตัวเมียสีขาวตัวหนึ่ง หูขาดเนื่องจากโดนสุนัขตัวอื่นกัด ผสมพันธุ์กับสุนัขตัวผู้สีดำ เมื่อตั้งท้อง ข้อใดเป็นไปไม่ได้',
+        options: [
+          'ลูกสุนัขบางตัวมีสีดำ',
+          'ลูกสุนัขทุกตัวมีขนสีขาว',
+          'ลูกบางตัวมีลักษณะหูขาด',
+          'ลูกสุนัขบางตัวมีลักษณะแตกต่างจากพ่อแม่'
+        ],
+        answer: 2,
+        explanation: 'อาการ "หูขาด" เกิดจากอุบัติเหตุ (โดนสุนัขตัวอื่นกัด) <strong>ไม่ใช่ลักษณะทางพันธุกรรม</strong> จึงไม่สามารถถ่ายทอดไปสู่ลูกได้ ส่วนสีขนเป็นลักษณะทางพันธุกรรมที่สามารถถ่ายทอดได้'
+      },
+      {
+        id: 5,
+        topic: 'พืชและการสืบพันธุ์',
+        text: 'ดอกไม้ชนิดหนึ่งมีส่วนประกอบดังภาพ',
+        media: DIAGRAMS.q5_flower,
+        subText: 'ส่วนประกอบในข้อใดจะพบในดอกสมบูรณ์เพศเสมอ',
+        options: ['ก และ ข', 'ข และ ค', 'ค และ ง', 'ก และ ค'],
+        answer: 0,
+        explanation: '<strong>ดอกสมบูรณ์เพศ</strong> ต้องมีทั้ง <strong>ยอดเกสรเพศเมีย (ก)</strong> และ <strong>เกสรเพศผู้ (ข)</strong> อยู่ในดอกเดียวกันเสมอ ส่วนกลีบดอก (ค) และกลีบเลี้ยง (ง) จะมีหรือไม่มีก็ได้'
+      },
+      {
+        id: 6,
+        topic: 'ระบบร่างกาย',
+        text: 'แผนภาพแสดงอวัยวะในระบบย่อยอาหาร เป็นดังนี้',
+        media: DIAGRAMS.q6_digestive,
+        subText: 'จากแผนภาพข้างต้น ข้อใดกล่าวถูกต้อง',
+        options: [
+          'อวัยวะ A คือบริเวณที่สามารถย่อย และดูดซึมสารอาหารได้ทุกประเภท',
+          'แป้งจะถูกย่อยที่กระเพาะอาหาร และถูกดูดซึมเข้าสู่ร่างกายที่อวัยวะ A',
+          'กากอาหารจะผ่านอวัยวะ B โดยไม่มีการดูดซึมแล้ว เพื่อขับออกผ่านทางทวารหนัก',
+          'อวัยวะ B คือบริเวณที่เกิดการย่อยอาหารครั้งสุดท้าย ก่อนจะขับกากอาหารออกทางทวารหนัก'
+        ],
+        answer: 0,
+        explanation: 'อวัยวะ A = <strong>ลำไส้เล็ก</strong> และอวัยวะ B = <strong>ลำไส้ใหญ่</strong><br/>• ข้อ 1 ถูก: ลำไส้เล็กย่อยและดูดซึมสารอาหารได้ทุกประเภท<br/>• ข้อ 2 ผิด: กระเพาะอาหารย่อย <strong>โปรตีน</strong> ไม่ใช่แป้ง<br/>• ข้อ 3 ผิด: ลำไส้ใหญ่ยังมีการดูดซึมน้ำและแร่ธาตุ<br/>• ข้อ 4 ผิด: ลำไส้ใหญ่ไม่มีการย่อยอาหารแล้ว'
+      },
+      {
+        id: 7,
+        topic: 'อาหารและสารอาหาร',
+        text: 'จากตารางแสดงผลการทดสอบน้ำผลไม้ชนิดต่าง ๆ ผู้ป่วยโรคเบาหวานควรหลีกเลี่ยงผลไม้ชนิดใด ส่วนผู้ที่เป็นโรคลักปิดลักเปิดควรรับประทานผลไม้ชนิดใด ตามลำดับ',
+        media: DIAGRAMS.q7_table,
+        options: [
+          'น้ำผลไม้ ก และ ข',
+          'น้ำผลไม้ ข และ ค',
+          'น้ำผลไม้ ค และ ง',
+          'น้ำผลไม้ ข และ ง'
+        ],
+        answer: 3,
+        explanation: '• <strong>เบาหวาน (เลี่ยงน้ำตาล)</strong>: ทดสอบด้วยสารละลายเบเนดิกส์ สีแดงอิฐ = น้ำตาลมากที่สุดอันดับ 1 คือ <strong>ข</strong><br/>• <strong>ลักปิดลักเปิด (ขาดวิตามินซี)</strong>: ทดสอบด้วยไอโอดีนในน้ำแป้ง จำนวนหยดน้อยที่สุด = วิตามินซีมากที่สุดอันดับ 1 คือ <strong>ง</strong> (ใช้เพียง 5 หยด)<br/>จึงตอบ <strong>น้ำผลไม้ ข และ ง</strong>'
+      },
+      {
+        id: 8,
+        topic: 'การปรับตัวของสิ่งมีชีวิต',
+        text: 'อ่านข้อความต่อไปนี้แล้วตอบคำถาม',
+        media: DIAGRAMS.q8_passage,
+        subText: 'คนเราไม่จำเป็นต้องจำศีลเหมือนกบ เพราะเหตุใด',
+        options: [
+          'คนมีร่างกายที่ใหญ่กว่ากบ',
+          'คนมีร่างกายที่อุณหภูมิคงที่เสมอ',
+          'คนมีอัตราเมแทบอลิซึมที่สูงกว่า',
+          'คนมีความเจริญทางด้านวัตถุและเครื่องใช้ดีกว่ากบ'
+        ],
+        answer: 3,
+        explanation: 'สัตว์ที่มีขนาดใหญ่กว่าและมีเมแทบอลิซึมสูงกว่ากบ เช่น หมี หรือสัตว์เลือดอุ่นที่มีอุณหภูมิคงที่ เช่น ค้างคาว กระรอกดิน และนกบางชนิด ก็มีการจำศีลเช่นกัน คนไม่ต้องจำศีลเพราะ <strong>มีความเจริญทางด้านวัตถุและเครื่องใช้ดีกว่ากบ</strong>'
+      },
+      {
+        id: 9,
+        topic: 'ทักษะกระบวนการทางวิทยาศาสตร์',
+        text: 'วิชิตต้องการทดลองว่า "แสงเป็นปัจจัยในการเจริญเติบโตของพืชหรือไม่" เขาควรออกแบบการทดลองอย่างไร จึงจะเหมาะสมที่สุด',
+        options: [
+          'ตั้งต้นไม้ทั้ง 2 กระถางไว้ในบริเวณเดียวกัน',
+          'ตั้งต้นไม้ทั้ง 2 กระถางไว้ในบริเวณที่ไม่มีแสงส่องเลย',
+          'ตั้งต้นไม้กระถางที่ 1 ไว้ในที่ที่มีแดดจัด ส่วนกระถางที่ 2 ตั้งไว้ในที่ร่ม',
+          'ตั้งต้นไม้กระถางที่ 1 ไว้ในที่ที่มีแดดส่อง ส่วนกระถางที่ 2 ตั้งไว้ในห้องมืด'
+        ],
+        answer: 3,
+        explanation: 'ตัวแปรต้น (สิ่งที่ต้องจัดให้แตกต่างกัน) คือ <strong>แสง</strong> จึงควรออกแบบให้กระถางที่ 1 <strong>มีแสง (แดดส่อง)</strong> และกระถางที่ 2 <strong>ไม่มีแสงเลย (ห้องมืด)</strong> เพื่อสังเกตตัวแปรตามคือการเจริญเติบโตของพืช'
+      },
+      {
+        id: 10,
+        topic: 'การจำแนกพืช',
+        text: 'นักเรียนสำรวจพืชบริเวณริมคลองของหมู่บ้าน แล้วจำแนกพืชออกเป็น 2 กลุ่ม ที่มีโครงสร้างที่ใช้ในการสืบพันธุ์ต่างกัน ดังนี้',
+        media: DIAGRAMS.q10_groups,
+        subText: 'ข้อใดกล่าวถูกต้อง',
+        options: [
+          'พืชทั้งสองกลุ่มใช้ดอกในการสืบพันธุ์',
+          'พืชกลุ่มที่ 1 จะไม่สามารถสร้างอาหารเองได้',
+          'เกณฑ์ที่ใช้ในการจำแนกพืชคือการมีดอกและไม่มีดอก',
+          'เกณฑ์ที่ใช้ในการจำแนกพืชคือใบเลี้ยงเดี่ยว และใบเลี้ยงคู่'
+        ],
+        answer: 2,
+        explanation: 'กลุ่มที่ 1 (เฟิน มอส สน) เป็น <strong>พืชไม่มีดอก</strong> แต่ยังสร้างอาหารเองได้เพราะมีคลอโรฟิลล์สีเขียว ส่วนกลุ่มที่ 2 เป็น <strong>พืชมีดอก</strong> ดังนั้นเกณฑ์ที่ใช้จำแนกคือ <strong>การมีดอกและไม่มีดอก</strong>'
+      },
+      {
+        id: 11,
+        topic: 'การขยายพันธุ์พืช',
+        text: 'พิจารณารูปต้นมันฝรั่งและต้นมะเขือเทศต่อไปนี้',
+        media: DIAGRAMS.q11_plants,
+        subText: 'เมื่อนำโครงสร้าง A และ B ไปขยายพันธุ์จะทำให้ต้นใหม่ที่เกิดขึ้นมีลักษณะเป็นตามข้อใด',
+        options: [
+          'มันฝรั่งต้นใหม่และมะเขือเทศต้นใหม่จะมีลักษณะเหมือนต้นเดิม',
+          'มันฝรั่งต้นใหม่และมะเขือเทศต้นใหม่จะมีลักษณะต่างไปจากต้นเดิม',
+          'มันฝรั่งต้นใหม่มีลักษณะเหมือนต้นเดิม แต่มะเขือเทศต้นใหม่อาจมีลักษณะต่างไปจากต้นเดิม',
+          'มันฝรั่งต้นใหม่อาจมีลักษณะต่างไปจากต้นเดิม แต่มะเขือเทศต้นใหม่จะมีลักษณะเหมือนต้นเดิม'
+        ],
+        answer: 2,
+        explanation: '• โครงสร้าง B ของมันฝรั่ง (ลำต้นใต้ดิน) เป็นการสืบพันธุ์แบบ <strong>ไม่อาศัยเพศ</strong> → ต้นใหม่ <strong>เหมือนต้นเดิม</strong><br/>• โครงสร้าง A ของมะเขือเทศ (ผล/เมล็ด) เป็นการสืบพันธุ์แบบ <strong>อาศัยเพศ</strong> → ต้นใหม่อาจกลายพันธุ์หรือ <strong>ต่างไปจากต้นเดิม</strong>'
+      },
+      {
+        id: 12,
+        topic: 'พลังงานความร้อน',
+        text: 'ข้อใดเกิดจากการได้รับ–สูญเสียพลังงานความร้อนที่แตกต่างจากพวก',
+        options: [
+          'การระเหิดของลูกเหม็น',
+          'แผ่นน้ำแข็งที่ขั้วโลกเกิดการละลาย',
+          'การทำไอศกรีม',
+          'การต้มซุปกระดูกหมู'
+        ],
+        answer: 2,
+        explanation: 'การระเหิดของลูกเหม็น การละลายของน้ำแข็ง และการต้มซุปกระดูกหมู ล้วนเป็นการ <strong>ได้รับความร้อน (ร้อนขึ้น)</strong> ส่วน <strong>การทำไอศกรีม</strong> เป็นการ <strong>สูญเสียความร้อน (เย็นลง)</strong> จึงแตกต่างจากพวก'
+      },
+      {
+        id: 13,
+        topic: 'การแยกสาร',
+        text: 'วิธีการแยกสารในข้อใด ไม่เหมาะสม',
+        options: [
+          'การละลายน้ำแล้วกรอง - เกลือแกงกับลูกเหม็น',
+          'ใช้แม่เหล็กดูด - ผงถ่านกับผงตะไบเหล็ก',
+          'การหยิบออก - แยกกรวดออกจากทราย',
+          'การระเหิด - การบูรและพิมเสน'
+        ],
+        answer: 3,
+        explanation: '<strong>การบูรและพิมเสน</strong> เมื่อโดนความร้อนจะ <strong>ระเหิดทั้งคู่</strong> จึงไม่สามารถแยกออกจากกันด้วยวิธีการระเหิดได้ ส่วนข้ออื่น ๆ เป็นวิธีที่เหมาะสมทั้งหมด'
+      },
+      {
+        id: 14,
+        topic: 'สถานะของสาร',
+        text: 'พิจารณาข้อมูลจากตาราง',
+        media: DIAGRAMS.q14_table,
+        subText: 'สาร A B และ C คือ ข้อใด ตามลำดับ',
+        options: [
+          'นมสด  PM2.5  น้ำเชื่อม',
+          'น้ำกลั่น  ไอน้ำ  น้ำตาลทราย',
+          'ไอน้ำ  ฝุ่นละออง  ทองสัมฤทธิ์',
+          'แก๊สออกซิเจน  น้ำอัดลม  ทองแดง'
+        ],
+        answer: 1,
+        explanation: '• A (รูปร่างไม่คงที่ ปริมาตรคงที่) = <strong>ของเหลว</strong> → น้ำกลั่น<br/>• B (รูปร่างไม่คงที่ ปริมาตรไม่คงที่) = <strong>แก๊ส</strong> → ไอน้ำ<br/>• C (รูปร่างคงที่ ปริมาตรคงที่) = <strong>ของแข็ง</strong> → น้ำตาลทราย'
+      },
+      {
+        id: 15,
+        topic: 'วัสดุและความร้อน',
+        text: 'นำโลหะชนิด A B C และ D จุ่มบีกเกอร์ที่มีน้ำเดือดเป็นเวลา 5 นาที และบันทึกผลอุณหภูมิก่อน-หลังจุ่มได้ตารางดังนี้',
+        media: DIAGRAMS.q15_table,
+        subText: 'โลหะชนิดใด เหมาะสำหรับการทำภาชนะเก็บความร้อนและความเย็นได้ดีที่สุด',
+        options: ['A', 'B', 'C', 'D'],
+        answer: 2,
+        explanation: 'ภาชนะเก็บความร้อนและความเย็นต้อง <strong>ทนต่อการเปลี่ยนแปลงอุณหภูมิ</strong> (ไม่เปลี่ยนอุณหภูมิง่าย) โลหะ <strong>C</strong> เปลี่ยนอุณหภูมิน้อยที่สุด (25 → 26 °C เพิ่มขึ้นเพียง 1 °C)'
+      },
+      {
+        id: 16,
+        topic: 'แรงและแรงลัพธ์',
+        text: 'พิจารณาแรงลัพธ์ต่อไปนี้',
+        media: DIAGRAMS.q16_forces,
+        subText: 'ข้อใดเรียงลำดับแรงลัพธ์ จากน้อยไปหามากได้ถูกต้อง',
+        options: ['A < B < C', 'B < A < C', 'B < C < A', 'C < A < B'],
+        answer: 3,
+        explanation: '• วัตถุ A: แรงซ้าย-ขวาหักล้างกัน (5N = 5N) เหลือแรงขึ้น <strong>2 N</strong><br/>• วัตถุ B: แรงขวา 8N (2+6) ลบแรงซ้าย 5N (3+2) = <strong>3 N</strong><br/>• วัตถุ C: แรงซ้าย 4N ลบแรงขวา 3N (2+1) = <strong>1 N</strong><br/>เรียงจากน้อยไปมากจึงได้ <strong>C < A < B</strong>'
+      },
+      {
+        id: 17,
+        topic: 'ความหนาแน่น',
+        text: 'พิจารณาการทดลองต่อไปนี้ (ข้อมูลสำหรับข้อ 17–18)',
+        media: DIAGRAMS.q17_density,
+        subText: 'ข้อใดถูกต้อง',
+        options: [
+          'วัตถุ A และ B ลอยในของเหลว',
+          'วัตถุ B และ D ลอยในของเหลว',
+          'วัตถุทุกชนิดจมในของเหลว ยกเว้นวัตถุ B',
+          'วัตถุทุกชนิดจมในของเหลว ยกเว้นวัตถุ C'
+        ],
+        answer: 2,
+        explanation: 'วัตถุที่ความหนาแน่น <strong>น้อยกว่า</strong> ของเหลว (1.5 g/cm³) จะ <strong>ลอย</strong> ส่วนที่มากกว่าจะ <strong>จม</strong><br/>จากแผนภูมิมีเพียงวัตถุ <strong>B</strong> (1 g/cm³) เท่านั้นที่น้อยกว่า 1.5 g/cm³ จึงลอย ส่วน A (3), C (3.5), D (2) จมทั้งหมด'
+      },
+      {
+        id: 18,
+        topic: 'ทักษะกระบวนการทางวิทยาศาสตร์',
+        text: 'จากการทดลองเรื่องความหนาแน่นของวัตถุ A–D ในข้อ 17 ข้อใดคือ ตัวแปรต้นและตัวแปรตาม',
+        media: DIAGRAMS.q17_density,
+        options: [
+          'ตัวแปรต้น: ชนิดของวัตถุ | ตัวแปรตาม: การจม - การลอย',
+          'ตัวแปรต้น: ความหนาแน่นของของเหลว | ตัวแปรตาม: การจม - การลอย',
+          'ตัวแปรต้น: ความหนาแน่นของวัตถุ | ตัวแปรตาม: ความหนาแน่นของของเหลว',
+          'ตัวแปรต้น: การจม - การลอย | ตัวแปรตาม: ชนิดของวัตถุ'
+        ],
+        answer: 1,
+        explanation: 'ตามเฉลยในเอกสารข้อสอบ ตอบข้อ <strong>2. ความหนาแน่นของของเหลว | การจม - การลอย</strong> (โดยตัวแปรตามคือผลที่สนใจ = การจม-การลอย)<br/><span style="font-size:13px;color:#475569;">*ข้อสังเกตเพิ่มเติม: ในโจทย์ข้อ 17 มีการกำหนดให้ความหนาแน่นของของเหลวคงที่ (1.5 g/cm³) และเปลี่ยนชนิดวัตถุ A–D หากพิจารณาตามหลักการออกแบบการทดลองจริง ตัวแปรต้นจึงควรเป็น "ชนิดของวัตถุ" (ข้อ 1) ด้วย</span>'
+      },
+      {
+        id: 19,
+        topic: 'การถ่ายโอนความร้อน',
+        text: 'ใช้ช้อนโลหะชงกาแฟและคนให้ละลาย เมื่อเวลาผ่านไปจะรู้สึกร้อนมือที่จับช้อนโลหะ แสดงว่าความร้อนจากกาแฟถ่ายโอนมาสู่มือด้วยกระบวนการใด',
+        options: [
+          'การนำความร้อน',
+          'การพาความร้อน',
+          'การแผ่รังสีความร้อน',
+          'การดูดความร้อน'
+        ],
+        answer: 0,
+        explanation: '<strong>การนำความร้อน</strong> คือการถ่ายโอนความร้อนโดยที่ตัวกลางไม่เคลื่อนที่ มักเกิดกับของแข็ง เช่น ช้อนโลหะ<br/>• การพาความร้อน: ตัวกลางเคลื่อนที่ (ของเหลว/แก๊ส)<br/>• การแผ่รังสีความร้อน: ไม่อาศัยตัวกลาง'
+      },
+      {
+        id: 20,
+        topic: 'วงจรไฟฟ้า',
+        text: 'จากรูปแสดงวงจรไฟฟ้า ข้อใดเป็นลำดับของสวิตช์ที่ปิดเพื่อให้ หลอด ก สว่างเป็นอันดับแรก หลอด ข แล้ว หลอด ค สว่างตามมา ตามลำดับ',
+        media: DIAGRAMS.q20_circuit,
+        options: [
+          'ปิดตัวแรก: 2 → ตัวที่สอง: 1 → ตัวที่สาม: 3',
+          'ปิดตัวแรก: 3 → ตัวที่สอง: 2 → ตัวที่สาม: 1',
+          'ปิดตัวแรก: 2 → ตัวที่สอง: 3 → ตัวที่สาม: 1',
+          'ปิดตัวแรก: 1 → ตัวที่สอง: 3 → ตัวที่สาม: 2'
+        ],
+        answer: 2,
+        explanation: 'หลอดไฟจะสว่างเมื่อกระแสไฟฟ้าไหลครบวงจรจากขั้ว + ไปขั้ว -:<br/>1. ปิด <strong>สวิตช์ 2</strong> (สายหลัก) → หลอด <strong>ก</strong> สว่างทันทีเป็นอันดับแรก<br/>2. ปิด <strong>สวิตช์ 3</strong> → หลอด <strong>ข</strong> สว่างเป็นอันดับสอง<br/>3. ปิด <strong>สวิตช์ 1</strong> → หลอด <strong>ค</strong> สว่างเป็นอันดับสาม'
+      },
+      {
+        id: 21,
+        topic: 'ทักษะกระบวนการทางวิทยาศาสตร์',
+        text: 'พิจารณาภาพการทดลองและข้อความต่อไปนี้',
+        media: DIAGRAMS.q21_ramps,
+        subText: 'ข้อใดถูกต้อง',
+        options: ['A และ C', 'B และ E', 'C และ E', 'B และ D'],
+        answer: 1,
+        explanation: '• A ผิด: กล่อง 1 และ 2 สูงเท่ากัน จึงไม่ใช่ตัวแปรต้น<br/>• <strong>B ถูก</strong>: ตัวแปรตาม (ผลที่วัด) คือความเร็วของรถในการเคลื่อนที่<br/>• C ผิด: ลักษณะพื้นผิวต่างกัน (ยาง vs กระดาษ) จึงเป็นตัวแปรต้น<br/>• D ผิด: ความสูงเท่ากัน ไม่ใช่ต่างกัน<br/>• <strong>E ถูก</strong>: ปัญหาของสถานการณ์ตรงกับสิ่งที่ทดลองเปรียบเทียบ'
+      },
+      {
+        id: 22,
+        topic: 'ไฟฟ้าสถิต',
+        text: 'นำหลอดตัวอย่างชนิดหนึ่งมาถูกับผ้าขนสัตว์ และนำหลอดนั้นไปทดสอบกับวัตถุ A, B และ C ได้ผลดังตาราง',
+        media: DIAGRAMS.q22_table,
+        subText: 'ข้อใดกล่าวถูกต้อง',
+        options: [
+          'วัตถุ A และหลอด มีประจุต่างชนิดกัน',
+          'วัตถุ B และหลอด มีประจุต่างชนิดกัน',
+          'วัตถุ C และหลอด มีประจุชนิดเดียวกัน',
+          'วัตถุ A และ C มีประจุต่างชนิดกัน'
+        ],
+        answer: 0,
+        explanation: 'จำง่าย ๆ: <strong>ประจุต่างชนิด = ดูด</strong>, <strong>ประจุชนิดเดียวกัน = ผลัก</strong><br/>วัตถุ A ถูกหลอด "ดูด" ดังนั้น <strong>วัตถุ A และหลอดจึงมีประจุต่างชนิดกัน</strong> (ข้อ 1 ถูก)'
+      },
+      {
+        id: 23,
+        topic: 'ดาราศาสตร์',
+        text: 'ในคืนหนึ่ง นักเรียนสังเกตเห็นดวงจันทร์ค่อย ๆ เว้าแหว่งมากขึ้น จนหมดลับดวงและเริ่มมองเห็นดวงจันทร์โผล่กลับขึ้นมาอีกครั้ง ดังรูป',
+        media: DIAGRAMS.q23_moon,
+        subText: 'ข้อใดอธิบายเหตุการณ์ดังกล่าวได้ถูกต้อง',
+        options: [
+          'ดวงจันทร์โคจรเข้าไปบดบังดวงอาทิตย์ ทำให้แสงอาทิตย์ส่องมาไม่ถึงโลก',
+          'ดวงจันทร์โคจรผ่านเข้าไปในเงาของโลก โดยโลกอยู่ระหว่างดวงอาทิตย์กับดวงจันทร์',
+          'เหตุการณ์ดังกล่าวเป็นอันตรายต่อดวงตาไม่ควรมองด้วยตาเปล่า ต้องใช้แว่นกรองแสง',
+          'เหตุการณ์ที่เกิดขึ้น เรียกว่า ข้างขึ้นข้างแรม ซึ่งจะมีการเปลี่ยนแปลงเช่นนี้เป็นแบบรูปซ้ำกันทุกเดือน'
+        ],
+        answer: 1,
+        explanation: 'การเปลี่ยนแปลงเกิดขึ้นภายใน <strong>คืนหนึ่ง</strong> (19.00–21.20 น.) คือปรากฏการณ์ <strong>จันทรุปราคา</strong> เกิดจาก <strong>ดวงจันทร์โคจรผ่านเข้าไปในเงาของโลก โดยโลกอยู่ระหว่างดวงอาทิตย์กับดวงจันทร์</strong> (ข้อ 1 และ 3 คือสุริยุปราคา)'
+      },
+      {
+        id: 24,
+        topic: 'ระบบสุริยะ',
+        text: 'พิจารณาข้อมูลเกี่ยวกับดาวเคราะห์ A B C และ D ในระบบสุริยะ ดังต่อไปนี้',
+        media: DIAGRAMS.q24_table,
+        subText: 'จากข้อมูล ข้อใดต่อไปนี้กล่าวไม่ถูกต้อง',
+        options: [
+          'ดาวเคราะห์ A เป็นดาวเคราะห์ชั้นในเหมือนกับดาวเคราะห์ B',
+          'ดาวเคราะห์ B มีช่วงเวลากลางวันนานกว่าดาวเคราะห์ C',
+          'ดาวเคราะห์ C มีวงโคจรไกลดวงอาทิตย์มากกว่าดาวเคราะห์ D',
+          'ดาวเคราะห์ D มีวงแหวนล้อมรอบ และมีอุณหภูมิสูงต่ำที่สุด'
+        ],
+        answer: 2,
+        explanation: 'ยิ่งอยู่ไกลดวงอาทิตย์ ยิ่งใช้เวลาโคจรรอบดวงอาทิตย์นาน:<br/>ดาว C ใช้เวลา 11.9 ปี ส่วนดาว D ใช้เวลา 83.8 ปี ดังนั้นดาว C อยู่ <strong>ใกล้</strong> ดวงอาทิตย์มากกว่าดาว D ข้อ 3 จึงกล่าว <strong>ไม่ถูกต้อง</strong>'
+      },
+      {
+        id: 25,
+        topic: 'ดาราศาสตร์',
+        text: 'ปรากฏการณ์ดาวขึ้น-ตก เกิดจากข้อใด',
+        options: [
+          'โลกหมุนรอบตัวเองจากทิศตะวันตกไปทิศตะวันออก',
+          'ดาวเคลื่อนที่รอบโลกจากทิศตะวันออกไปทิศตะวันตก',
+          'โลกโคจรรอบดวงอาทิตย์ทำให้สังเกตเห็นดาวเปลี่ยนตำแหน่ง',
+          'แรงโน้มถ่วงของโลกดึงดูดดาวให้เคลื่อนที่ตามโลกขณะที่โคจรรอบดวงอาทิตย์'
+        ],
+        answer: 0,
+        explanation: 'ปรากฏการณ์ดาวขึ้น–ตก เกิดจาก <strong>โลกหมุนรอบตัวเองจากทิศตะวันตกไปทิศตะวันออก</strong> ทำให้เราเห็นดวงดาวเหมือนเคลื่อนที่จากตะวันออกไปตะวันตก ทั้งที่จริงดาวไม่ได้เคลื่อนที่รอบโลก'
+      },
+      {
+        id: 26,
+        topic: 'เทคโนโลยีอวกาศ',
+        text: 'เทคโนโลยีอวกาศช่วยให้มนุษย์สามารถสำรวจอวกาศและสำรวจโลกได้กว้างขึ้น โดยมีการนำความรู้ทางเทคโนโลยีอวกาศมาใช้ในการพัฒนาคุณภาพชีวิตและประยุกต์ใช้ในชีวิตประจำวันในหลาย ๆ ด้าน ยกเว้นข้อใด',
+        options: [
+          'หมวกนิรภัย',
+          'นักบินอวกาศ',
+          'กล้องโทรศัพท์มือถือ',
+          'เครื่องวัดอุณหภูมิร่างกาย'
+        ],
+        answer: 1,
+        explanation: '<strong>นักบินอวกาศ</strong> เป็นมนุษย์ (บุคลากร) ไม่ใช่สิ่งประดิษฐ์เทคโนโลยีอวกาศ<br/>• หมวกนิรภัย ← หมวกอวกาศที่ทนแรงกระแทกและอุณหภูมิสูง<br/>• กล้องโทรศัพท์มือถือ ← เซนเซอร์และเทคโนโลยีประมวลผลภาพในอวกาศ<br/>• เครื่องวัดอุณหภูมิร่างกาย ← เทคโนโลยีตรวจวัดอินฟราเรดในดาวเทียม'
+      },
+      {
+        id: 27,
+        topic: 'โลกและการเปลี่ยนแปลง',
+        text: 'ปัจจัยใดส่งผลให้ภูมิอากาศของโลกเปลี่ยนแปลงน้อยที่สุด',
+        options: [
+          'การระเบิดของภูเขาไฟ',
+          'แผ่นดินไหวที่ประเทศพม่า',
+          'ปริมาณเมฆและฝุ่นละออง',
+          'ปริมาณของแก๊สเรือนกระจก'
+        ],
+        answer: 1,
+        explanation: 'การระเบิดของภูเขาไฟปล่อยเถ้าถ่านและแก๊สจำนวนมากสู่ชั้นบรรยากาศ ส่วนปริมาณเมฆ ฝุ่นละออง และแก๊สเรือนกระจกส่งผลโดยตรงต่อภูมิอากาศโลก ดังนั้น <strong>แผ่นดินไหวที่ประเทศพม่า</strong> จึงส่งผลต่อภูมิอากาศของโลกน้อยที่สุด'
+      },
+      {
+        id: 28,
+        topic: 'หินและธรณีวิทยา',
+        text: 'พิจารณากระบวนการเกิดหินตะกอน ดังแผนภาพ',
+        media: DIAGRAMS.q28_rock,
+        subText: 'ข้อใดต่อไปนี้ ระบุชนิดของหิน (ก) กระบวนการ (ข) และลักษณะของหินตะกอนได้ถูกต้อง',
+        options: [
+          '(ก) หินอัคนี | (ข) การสะสมตัวของตะกอน การตกผลึก และการแปรสภาพ | ลักษณะ: มีลักษณะเป็นผลึก ทั้งขนาดเล็กและขนาดใหญ่ บางชนิดมีรูพรุน',
+          '(ก) หินอัคนี | (ข) การผุพัง การสะสมของตะกอน และการตกผลึก | ลักษณะ: มีลักษณะเป็นเม็ดตะกอน มีทั้งเนื้อหยาบและเนื้อละเอียด',
+          '(ก) หินแปร | (ข) การสะสมตัวของตะกอน การตกผลึก และการแปรสภาพ | ลักษณะ: บางชนิดผลึกมีความแข็งมาก บางชนิดผลึกเรียงขนานกันเป็นแถบ',
+          '(ก) หินแปร | (ข) การผุพัง การสะสมของตะกอน และการตกผลึก | ลักษณะ: มีลักษณะเป็นเม็ดตะกอน มีทั้งเนื้อหยาบและเนื้อละเอียด'
+        ],
+        answer: 1,
+        explanation: 'ลาวาเย็นตัวและตกผลึกจะเกิดเป็น <strong>หินอัคนี (ก)</strong> จากนั้นหินอัคนีผ่าน <strong>กระบวนการ (ข)</strong> คือการผุพัง ทับถม อัดแน่น และเชื่อมประสาน (การสะสมของตะกอนและการตกผลึก) จนเกิดเป็น <strong>หินตะกอน</strong> ที่มีลักษณะเป็นเม็ดตะกอน ทั้งเนื้อหยาบและเนื้อละเอียด'
+      },
+      {
+        id: 29,
+        topic: 'หินและแร่',
+        text: 'ข้อใดไม่ใช่การใช้ประโยชน์จากแร่ในชีวิตประจำวัน',
+        options: [
+          'ยาสีฟัน',
+          'เครื่องสำอาง',
+          'เครื่องประดับ',
+          'เก้าอี้พลาสติก'
+        ],
+        answer: 3,
+        explanation: '<strong>เก้าอี้พลาสติก</strong> ผลิตจากปิโตรเคมี (พลาสติก) ไม่ใช่แร่โดยตรง<br/>• ยาสีฟัน: ใช้แร่ฟลูออไรต์<br/>• เครื่องสำอาง: ใช้แร่ทัลก์<br/>• เครื่องประดับ: ใช้แร่ทองคำ เพชร พลอย'
+      },
+      {
+        id: 30,
+        topic: 'ลมฟ้าอากาศ',
+        text: 'ข้อใดกล่าวผิด',
+        options: [
+          'หิมะเกิดจากไอน้ำในอากาศควบแน่นเป็นของเหลวและแข็งตัวเป็นผลึกน้ำแข็ง',
+          'ฝนเกิดจากละอองน้ำในเมฆรวมตัวกันจนอากาศไม่สามารถพยุงได้จึงตกลงมา',
+          'เมฆเกิดจากละอองน้ำเกาะกลุ่มรวมกันลอยอยู่สูงจากพื้นดินมาก',
+          'หมอกเกิดจากละอองน้ำที่เกาะกลุ่มรวมกันอยู่ใกล้พื้นดิน'
+        ],
+        answer: 0,
+        explanation: 'ข้อ 1 กล่าวผิด เพราะ <strong>หิมะเกิดจากไอน้ำในอากาศเปลี่ยนสถานะเป็นของแข็ง (ผลึกน้ำแข็ง) โดยตรง</strong> ไม่ได้ควบแน่นเป็นของเหลวก่อน'
+      },
+      {
+        id: 31,
+        topic: 'ซากดึกดำบรรพ์',
+        text: 'ถ้านักเรียนพบซากดึกดำบรรพ์ปะการังในหินปูนบนภูเขาสูงทางภาคตะวันออกเฉียงเหนือของประเทศไทย นักเรียนสามารถบอกสภาพแวดล้อมการเกิดหินปูนในบริเวณพื้นที่ดังกล่าวในอดีตได้หรือไม่',
+        options: [
+          'ได้ เพราะปะการังเป็นสิ่งมีชีวิตที่อาศัยอยู่ในทะเล',
+          'ได้ เพราะหินปูนเกิดจากการทับถมของซากปะการังซึ่งอาศัยอยู่ในทะเล',
+          'ไม่ได้ เพราะซากปะการังที่พบมาจากฝีมือของมนุษย์จึงใช้บอกสภาพแวดล้อมในอดีตไม่ได้',
+          'ไม่ได้ เพราะหลักฐานที่ค้นพบไม่เพียงพอต่อการบอกสภาพแวดล้อมในอดีตได้'
+        ],
+        answer: 0,
+        explanation: 'ตามเฉลยในเอกสารข้อสอบ ตอบข้อ <strong>1. ได้ เพราะปะการังเป็นสิ่งมีชีวิตที่อาศัยอยู่ในทะเล</strong> จึงบ่งชี้ได้ว่าพื้นที่ภูเขาสูงดังกล่าวในอดีตเคยเป็นทะเลมาก่อน'
+      },
+      {
+        id: 32,
+        topic: 'ลมมรสุมและฤดูกาล',
+        text: 'ลมมรสุมเป็นลมประจำฤดูที่เกิดจากความแตกต่างระหว่างอุณหภูมิของพื้นดินและพื้นน้ำ ทำให้ลมพัดเปลี่ยนทิศทางไปตามฤดูกาล ซึ่งประเทศไทยได้รับอิทธิพลของลมมรสุม 2 ชนิด คือ ลมมรสุมตะวันตกเฉียงใต้ และลมมรสุมตะวันออกเฉียงเหนือ ข้อใดอธิบายอิทธิพลของลมมรสุมต่อการเกิดฤดูกาลของประเทศไทยได้ถูกต้อง',
+        options: [
+          'ลมมรสุมตะวันตกเฉียงใต้ทำให้ประเทศไทยมีฝนตกในช่วงกลางปี',
+          'ลมมรสุมตะวันออกเฉียงเหนือทำให้ประเทศไทยมีอากาศร้อนทั้งปี',
+          'ลมมรสุมตะวันออกเฉียงเหนือทำให้ประเทศไทยมีฝนตกชุกในฤดูร้อน',
+          'ลมมรสุมตะวันตกเฉียงใต้ทำให้ประเทศไทยมีอากาศหนาวเย็นในช่วงปลายปี'
+        ],
+        answer: 0,
+        explanation: '• <strong>ลมมรสุมตะวันตกเฉียงใต้</strong> พัดจากทะเลนำความชื้นเข้ามา ทำให้ประเทศไทยมี <strong>ฝนตกในช่วงกลางปี (ฤดูฝน)</strong><br/>• ลมมรสุมตะวันออกเฉียงเหนือ พัดจากแผ่นดินนำอากาศเย็นและแห้งเข้ามา ทำให้มีอากาศหนาวเย็นในช่วงปลายปี (ฤดูหนาว)'
+      },
+      {
+        id: 33,
+        topic: 'เทคโนโลยีสารสนเทศ',
+        text: 'ซีพียู (CPU) มีบทบาทสำคัญในคอมพิวเตอร์ ซึ่งเปรียบเสมือนอวัยวะใดของมนุษย์มากที่สุด',
+        options: [
+          'ดวงตา เพราะใช้แสดงผลข้อมูล',
+          'มือ เพราะใช้สั่งงานอุปกรณ์ต่าง ๆ',
+          'หัวใจ เพราะทำหน้าที่สูบฉีดพลังงาน',
+          'สมอง เพราะทำหน้าที่ประมวลผลและควบคุมการทำงาน'
+        ],
+        answer: 3,
+        explanation: 'CPU (Central Processing Unit) ทำหน้าที่ประมวลผลคำสั่งและควบคุมการทำงานของคอมพิวเตอร์ จึงเปรียบเสมือน <strong>สมอง</strong> ของมนุษย์'
+      },
+      {
+        id: 34,
+        topic: 'เทคโนโลยีสารสนเทศ',
+        text: 'ข้อใดคืออุปกรณ์ของคอมพิวเตอร์ มีหน้าที่ในการแสดงผลลัพธ์ข้อมูล',
+        options: [
+          'ไมโครโฟน',
+          'คีย์บอร์ด',
+          'ลำโพง',
+          'เมาส์'
+        ],
+        answer: 2,
+        explanation: '<strong>ลำโพง</strong> ทำหน้าที่แสดงผลลัพธ์ข้อมูล (Output) ในรูปแบบเสียง ส่วนไมโครโฟน (รับเสียง), คีย์บอร์ด (รับข้อมูล) และเมาส์ (รับข้อมูล) ล้วนเป็นอุปกรณ์รับเข้า (Input)'
+      },
+      {
+        id: 35,
+        topic: 'เทคโนโลยีสารสนเทศ',
+        text: 'นักเรียนต้องการเปิดคอมพิวเตอร์เพื่อดูบทเรียน แต่ปรากฏว่าหน้าจอไม่แสดงผล สิ่งใดต่อไปนี้ที่ควรตรวจสอบก่อนเป็นอันดับแรก',
+        options: [
+          'สีของเครื่องคอมพิวเตอร์',
+          'โปรแกรมในคอมพิวเตอร์',
+          'เกมในคอมพิวเตอร์ที่เคยติดตั้งไว้',
+          'สายไฟและปุ่มเปิดปิดเครื่องคอมพิวเตอร์'
+        ],
+        answer: 3,
+        explanation: 'เมื่อหน้าจอไม่แสดงผล ควรตรวจสอบสิ่งพื้นฐานที่สุดก่อนเป็นอันดับแรกคือ <strong>สายไฟและปุ่มเปิดปิดเครื่องคอมพิวเตอร์</strong> ว่าเสียบแน่นและเปิดสวิตช์แล้วหรือยัง'
+      },
+      {
+        id: 36,
+        topic: 'การรู้เท่าทันสื่อ',
+        text: 'หากนักเรียนค้นหาข้อมูลในอินเทอร์เน็ตแล้วพบว่า ข้อมูลเดียวกันแต่มีเนื้อหาและรายละเอียดต่างกันจาก 2 เว็บไซต์ วิธีใดเหมาะสมที่สุด',
+        options: [
+          'เลือกข้อมูลในเว็บไซต์ที่ยาวกว่า',
+          'เลือกข้อมูลในเว็บไซต์ที่น่าสนใจกว่า',
+          'เลือกข้อมูลจากเว็บไซต์ที่มีรูปภาพเยอะกว่า',
+          'เปรียบเทียบข้อมูลจากเว็บไซต์หลายหลายแหล่ง'
+        ],
+        answer: 3,
+        explanation: 'เมื่อพบข้อมูลที่ขัดแย้งกันจาก 2 เว็บไซต์ ไม่ควรตัดสินจากความยาวหรือจำนวนรูปภาพ แต่ควร <strong>เปรียบเทียบข้อมูลจากเว็บไซต์หลาย ๆ แหล่ง</strong> ที่น่าเชื่อถือเพื่อตรวจสอบความถูกต้อง'
+      },
+      {
+        id: 37,
+        topic: 'วิทยาการคำนวณ',
+        text: 'ข้อใดต่อไปนี้แสดงถึงลำดับการทำงานของอัลกอริทึมได้ถูกต้อง',
+        options: [
+          'เริ่มต้น → วางแผน → ดำเนินการ → ทดสอบ → สิ้นสุด',
+          'เริ่มต้น → วางแผน → ทดสอบ → ดำเนินการ → สิ้นสุด',
+          'เริ่มต้น → ดำเนินการ → วางแผน → ทดสอบ → สิ้นสุด',
+          'เริ่มต้น → ดำเนินการ → ทดสอบ → วางแผน → สิ้นสุด'
+        ],
+        answer: 0,
+        explanation: 'ลำดับการทำงานของอัลกอริทึมที่ถูกต้องและเป็นระบบคือ <strong>เริ่มต้น → วางแผน → ดำเนินการ → ทดสอบ → สิ้นสุด</strong>'
+      },
+      {
+        id: 38,
+        topic: 'การรู้เท่าทันสื่อ',
+        text: 'นักเรียนพบข่าวในสื่อออนไลน์ที่ชวนให้แชร์ต่ออย่างเร่งด่วน แต่ไม่มีแหล่งอ้างอิง นักเรียนควรปฏิบัติอย่างไรจึงจะเหมาะสมที่สุด',
+        options: [
+          'แสดงความคิดเห็นในโพสต์ข่าวทันที',
+          'กดรายงาน (report page) เพจนั้นทันที',
+          'ตรวจสอบข้อมูลก่อนเชื่อหรือแชร์',
+          'แชร์ข่าวต่อทันที'
+        ],
+        answer: 2,
+        explanation: 'ข่าวที่ชวนให้แชร์อย่างเร่งด่วนแต่ไม่มีแหล่งอ้างอิงอาจเป็นข่าวปลอม จึงควร <strong>ตรวจสอบข้อมูลจากแหล่งที่เชื่อถือได้ก่อนเชื่อหรือแชร์</strong>'
+      },
+      {
+        id: 39,
+        topic: 'ความปลอดภัยออนไลน์',
+        text: 'หากนักเรียนได้รับข้อความจากคนแปลกหน้าใน Facebook ชวนให้ส่งชื่อ–นามสกุลและรูปถ่ายของตนเองเพื่อรับของรางวัล นักเรียนควรปฏิบัติอย่างไรจึงจะปลอดภัยที่สุด',
+        options: [
+          'ส่งข้อมูล ชื่อ-นามสกุล ไปก่อน',
+          'ถามเพื่อนสนิทก่อนแล้วค่อยส่ง',
+          'ส่งข้อมูลให้ทันทีเพื่อไม่ให้เสียโอกาส',
+          'ไม่ส่งข้อมูลส่วนตัวและแจ้งผู้ปกครองหรือครู'
+        ],
+        answer: 3,
+        explanation: 'ไม่ควรส่งข้อมูลส่วนตัวหรือรูปถ่ายให้คนแปลกหน้าในโลกออนไลน์เพื่อแลกของรางวัล เพราะเสี่ยงต่อมิจฉาชีพ ควร <strong>ไม่ส่งข้อมูลส่วนตัวและแจ้งผู้ปกครองหรือครู</strong>'
+      },
+      {
+        id: 40,
+        topic: 'การรู้เท่าทันสื่อ',
+        text: 'ข้อใดเป็นการใช้ข้อมูลจากอินเทอร์เน็ตอย่างเหมาะสมที่สุด',
+        options: [
+          'ใช้ข้อมูลจากเว็บไซต์ที่ยาวที่สุด',
+          'ใช้ข้อมูลจากแหล่งเว็บไซต์เดียว',
+          'คัดลอกข้อมูลทั้งหมดจากเว็บไซต์แรกที่ปรากฏบนหน้าจอ',
+          'เปรียบเทียบข้อมูลจากเว็บไซต์หลายแหล่งและอ้างอิงแหล่งที่มา'
+        ],
+        answer: 3,
+        explanation: 'การใช้ข้อมูลจากอินเทอร์เน็ตอย่างเหมาะสมคือ <strong>เปรียบเทียบข้อมูลจากเว็บไซต์หลายแหล่งเพื่อตรวจสอบความถูกต้อง และอ้างอิงแหล่งที่มา</strong> ทุกครั้ง'
+      }
+    ];
+
+
+
+
+
+
+    
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+    
+    
+    // =========================================================================
+    // 3. ระบบควบคุมเกม จับเวลา เสียงเอฟเฟกต์ และเสียงอ่านเฉลย (TTS)
+    // =========================================================================
+    const state = {
+      mode: "practice",
+      selectedCount: QUESTIONS.length,
+      shuffle: false,
+      tvMode: false,
+      ttsEnabled: true,
+      sfxEnabled: true,
+      sessionQuestions: [],
+      answers: [],
+      flags: [],
+      currentIndex: 0,
+      timerSeconds: 0,
+      timerId: null,
+      examTotalSeconds: 0,
+      startTimeMs: 0,
+      finished: false
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    // Build dynamic count pills based on total questions
+    function renderCountPills() {
+      const n = QUESTIONS.length;
+      $("headerSub").textContent = `แบบทดสอบวิชาวิทยาศาสตร์ (ชุดทดลอง ว00–ว03 • ${n} ข้อ)`;
+      $("examModeDesc").textContent = `จับเวลาถอยหลัง ${n * 2} นาที ไม่เฉลยระหว่างทำ กดส่งคำตอบเมื่อครบแล้วดูสรุปคะแนนทั้งหมด`;
+      const options = [n];
+      if (n >= 40) options.push(20, 10);
+      else if (n >= 20) options.push(10);
+      else if (n >= 4) options.push(Math.max(2, Math.floor(n / 2)));
+
+      const container = $("countPills");
+      container.innerHTML = "";
+      options.forEach((cnt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "count-pill" + (cnt === state.selectedCount ? " selected" : "");
+        btn.textContent = idx === 0 ? `ทั้งหมด ${cnt} ข้อ` : `สุ่ม ${cnt} ข้อ`;
+        btn.addEventListener("click", () => {
+          state.selectedCount = cnt;
+          container.querySelectorAll(".count-pill").forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    // Web Audio Sound Effects
+    let audioCtx = null;
+    function playSfx(isCorrect) {
+      if (!state.sfxEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (isCorrect) {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.09);
+          osc.frequency.setValueAtTime(783.99, now + 0.18);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+          osc.start(now);
+          osc.stop(now + 0.43);
+        } else {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.setValueAtTime(185, now + 0.13);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        }
+      } catch (e) {}
+    }
+
+    // Speech Synthesis (Thai TTS)
+    function stopSpeech() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+   function cleanForSpeech(str) {
+      if (!str) return '';
+      return str
+        .replace(/<br\s*\/?>/gi, ', ')
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/•/g, ', ')
+        .replace(/\|/g, ', ')
+        .replace(/→/g, ' ไป ')
+        .replace(/\(\+\s*,\s*\+\)/g, ' ต่างฝ่ายต่างได้ประโยชน์ ')
+        .replace(/\(\+\s*,\s*0\)/g, ' ฝ่ายหนึ่งได้ประโยชน์ อีกฝ่ายไม่ได้และไม่เสียประโยชน์ ')
+        .replace(/\(\+\s*,\s*-\)/g, ' ฝ่ายหนึ่งได้ประโยชน์ อีกฝ่ายเสียประโยชน์ ')
+        .replace(/g\/cm³/g, ' กรัมต่อลูกบาศก์เซนติเมตร ')
+        .replace(/°C/g, ' องศาเซลเซียส ')
+        .replace(/ΣF/g, ' แรงลัพธ์ ')
+        .replace(/</g, ' น้อยกว่า ')
+        .replace(/\*/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) return;
+      stopSpeech();
+      const utter = new SpeechSynthesisUtterance(cleanForSpeech(text));
+      utter.lang = "th-TH";
+      utter.rate = 0.98;
+      const voices = window.speechSynthesis.getVoices();
+      const thVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes("th"));
+      if (thVoice) utter.voice = thVoice;
+      window.speechSynthesis.speak(utter);
+    }
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = String(Math.floor(s / 60)).padStart(2, "0");
+      const r = String(s % 60).padStart(2, "0");
+      return `${m}:${r}`;
+    }
+
+    function startTimer() {
+      stopTimer();
+      state.startTimeMs = Date.now();
+      if (state.mode === "exam") {
+        state.examTotalSeconds = state.sessionQuestions.length * 120; // 2 นาทีต่อข้อ
+        state.timerSeconds = state.examTotalSeconds;
+        $("timerPill").textContent = `⏱️ ${formatTime(state.timerSeconds)}`;
+        state.timerId = setInterval(() => {
+          state.timerSeconds--;
+          $("timerPill").textContent = `⏱️ ${formatTime(state.timerSeconds)}`;
+          $("timerPill").classList.toggle("warn", state.timerSeconds <= 60);
+          if (state.timerSeconds <= 0) finishQuiz();
+        }, 1000);
+      } else {
+        state.timerSeconds = 0;
+        $("timerPill").classList.remove("warn");
+        $("timerPill").textContent = `⏱️ 00:00`;
+        state.timerId = setInterval(() => {
+          state.timerSeconds++;
+          $("timerPill").textContent = `⏱️ ${formatTime(state.timerSeconds)}`;
+        }, 1000);
+      }
+    }
+
+    function stopTimer() {
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startQuiz() {
+      stopSpeech();
+      let pool = [...QUESTIONS];
+      if (state.shuffle || state.selectedCount < QUESTIONS.length) {
+        pool = shuffleArray(pool);
+      }
+     state.sessionQuestions = pool.slice(0, state.selectedCount).map(q => {
+        const mapped = q.choices.map((text, idx) => ({
+          text,
+          isCorrect: idx === q.answer
+        }));
+        const shuffled = shuffleArray(mapped);
+        return {
+          ...q,
+          choices: shuffled.map(item => item.text),
+          answer: shuffled.findIndex(item => item.isCorrect)
+        };
+      });
+      state.answers = new Array(state.sessionQuestions.length).fill(null);
+      state.flags = new Array(state.sessionQuestions.length).fill(false);
+      state.currentIndex = 0;
+      state.finished = false;
+
+      $("startScreen").classList.add("hidden");
+      $("resultScreen").classList.add("hidden");
+      $("quizScreen").classList.remove("hidden");
+
+      $("modeChip").textContent = state.mode === "practice" ? "ฝึกฝน" : "สอบเสมือนจริง";
+      $("scorePill").classList.toggle("hidden", state.mode === "exam");
+
+      startTimer();
+      renderQuestion();
+    }
+
+    function countCorrect() {
+      return state.sessionQuestions.reduce((acc, q, i) => acc + (state.answers[i] === q.answer ? 1 : 0), 0);
+    }
+
+    function renderQuestion() {
+      const q = state.sessionQuestions[state.currentIndex];
+      const total = state.sessionQuestions.length;
+      const userAns = state.answers[state.currentIndex];
+      const isPracticeAnswered = state.mode === "practice" && userAns !== null;
+
+      $("progressLabel").textContent = `ข้อ ${state.currentIndex + 1} / ${total}`;
+      $("progressFill").style.width = `${((state.currentIndex + 1) / total) * 100}%`;
+      $("scorePill").textContent = `ถูก ${countCorrect()}`;
+
+      $("qOrigTag").textContent = `ข้อต้นฉบับ #${q.orig}`;
+      $("qCatTag").textContent = q.cat;
+
+      $("flagBtn").classList.toggle("flagged", state.flags[state.currentIndex]);
+      $("flagBtn").textContent = state.flags[state.currentIndex] ? "🚩 ปักหมุดแล้ว" : "🚩 ปักหมุด";
+
+      $("qText").textContent = q.text;
+      $("qDiagram").innerHTML = q.diagram ? (DIAGRAMS[q.diagram] || "") : "";
+
+      if (q.subprompt) {
+        $("qSubprompt").textContent = q.subprompt;
+        $("qSubprompt").classList.remove("hidden");
+      } else {
+        $("qSubprompt").classList.add("hidden");
+      }
+
+      const grid = $("choicesGrid");
+      grid.innerHTML = "";
+      q.choices.forEach((choiceText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-btn";
+
+        let mark = "";
+        if (state.mode === "practice" && isPracticeAnswered) {
+          btn.disabled = true;
+          if (idx === q.answer) {
+            btn.classList.add("correct");
+            mark = "✅";
+          } else if (idx === userAns && userAns !== q.answer) {
+            btn.classList.add("wrong");
+            mark = "✖";
+          } else {
+            btn.classList.add("dimmed");
+          }
+        } else if (state.mode === "exam" && userAns === idx) {
+          btn.classList.add("selected");
+        }
+
+        btn.innerHTML = `
+          <span class="choice-num">${idx + 1}</span>
+          <span class="choice-text">${choiceText}</span>
+          <span class="choice-mark">${mark}</span>
+        `;
+
+        btn.addEventListener("click", () => selectChoice(idx));
+        grid.appendChild(btn);
+      });
+
+      const fb = $("feedbackBox");
+      if (isPracticeAnswered) {
+        const isCorrect = userAns === q.answer;
+        fb.classList.remove("hidden");
+        fb.classList.toggle("is-wrong", !isCorrect);
+        $("feedbackTitle").textContent = isCorrect
+          ? "🎉 เก่งมาก คุณตอบถูก!"
+          : `💡 รอบหน้าค่อยตอบใหม่ รอบนี้ผิด คำตอบที่ถูกคือข้อ ${q.answer + 1} (${q.choices[q.answer]})`;
+        $("feedbackBody").innerHTML = q.explanationHtml;
+      } else {
+        fb.classList.add("hidden");
+      }
+
+      $("prevBtn").disabled = state.currentIndex === 0;
+     $("nextBtn").textContent = state.currentIndex === total - 1 ? "สรุปผลคะแนน 🏁" : "ข้อถัดไป →";
+    }
+
+    function selectChoice(idx) {
+      const q = state.sessionQuestions[state.currentIndex];
+      if (state.mode === "practice") {
+        if (state.answers[state.currentIndex] !== null) return;
+        state.answers[state.currentIndex] = idx;
+        const isCorrect = idx === q.answer;
+        playSfx(isCorrect);
+        renderQuestion();
+        if (state.ttsEnabled) {
+          const prefix = isCorrect ? "เก่งมาก คุณตอบถูก! " : "รอบนี้ยังผิดครับ ";
+          speakText(prefix + q.tts);
+        }
+      } else {
+        state.answers[state.currentIndex] = idx;
+        renderQuestion();
+      }
+    }
+
+    function requestFinish() {
+      const total = state.sessionQuestions.length;
+      const unanswered = state.answers.filter(a => a === null).length;
+      const answered = total - unanswered;
+      $("confirmDesc").textContent = unanswered > 0
+        ? `คุณตอบแล้ว ${answered} จาก ${total} ข้อ (เหลือยังไม่ได้ตอบ ${unanswered} ข้อ) ต้องการส่งคำตอบเลยหรือไม่?`
+        : `ตอบครบทั้ง ${total} ข้อแล้ว! พร้อมดูคะแนนและเฉลยละเอียดไหม?`;
+      $("confirmModal").classList.remove("hidden");
+    }
+    function finishQuiz() {
+      $("confirmModal").classList.add("hidden");
+      stopTimer();
+      stopSpeech();
+      state.finished = true;
+
+      const total = state.sessionQuestions.length;
+      const elapsedSec = Math.round((Date.now() - state.startTimeMs) / 1000);
+      let correct = 0, wrong = 0, skip = 0;
+
+      const reviewList = $("reviewList");
+      reviewList.innerHTML = "";
+
+      state.sessionQuestions.forEach((q, i) => {
+        const ua = state.answers[i];
+        let cls = "skip", statusLabel = "ไม่ได้ตอบ";
+        if (ua === null) skip++;
+        else if (ua === q.answer) { correct++; cls = "ok"; statusLabel = "ตอบถูก ✅"; }
+        else { wrong++; cls = "bad"; statusLabel = `ตอบผิด (เลือกข้อ ${ua + 1})`; }
+
+        const item = document.createElement("div");
+        item.className = `review-item ${cls}`;
+        item.innerHTML = `
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+            <strong>ข้อ ${i + 1} (ต้นฉบับ #${q.orig}) • ${q.cat}</strong>
+            <span style="font-size:0.84rem;font-weight:700;">${statusLabel}</span>
+          </div>
+          <div style="margin-bottom:8px;font-weight:500;">${q.text.replace(/\n/g, "<br>")}</div>
+          <div style="font-size:0.9rem;color:#065f46;font-weight:600;margin-bottom:6px;">
+            คำตอบที่ถูก: ข้อ ${q.answer + 1} — ${q.choices[q.answer]}
+          </div>
+          <div class="feedback-body" style="background:#f8fafc;border-radius:12px;padding:10px 12px;">
+            ${q.explanationHtml}
+          </div>
+          <div style="margin-top:8px;">
+            <button type="button" class="tts-btn review-tts">🔊 ฟังคำอธิบาย</button>
+          </div>
+        `;
+        item.querySelector(".review-tts").addEventListener("click", () => speakText(q.tts));
+        reviewList.appendChild(item);
+      });
+
+      const pct = Math.round((correct / total) * 100);
+      $("resultScore").textContent = `${correct} / ${total} (${pct}%)`;
+      $("resultMsg").textContent = pct >= 80 ? "ยอดเยี่ยมมาก! พร้อมลุยสนามสอบจริงแล้ว" : pct >= 50 ? "ทำได้ดีเลย ทบทวนข้อที่พลาดอีกนิดจะเป๊ะขึ้นครับ" : "ไม่ต้องท้อ ลองฟังคำอธิบายและฝึกใหม่อีกรอบนะครับ";
+      $("resCorrect").textContent = `ถูก ${correct} ข้อ`;
+      $("resWrong").textContent = `ผิด ${wrong} ข้อ`;
+      $("resSkip").textContent = `ไม่ได้ตอบ ${skip} ข้อ`;
+      $("resTime").textContent = `เวลาที่ใช้ ${formatTime(elapsedSec)}`;
+
+      $("quizScreen").classList.add("hidden");
+      $("retryWrongBtn").classList.toggle("hidden", wrong + skip === 0);
+      $("resultScreen").classList.remove("hidden");
+      
+    }let currentRevFilter = "all";
+
+    function renderReviewCards() {
+      const reviewList = $("reviewList");
+      reviewList.innerHTML = "";
+      const items = state.sessionQuestions.map((q, i) => ({ q, i })).filter(({ q, i }) => {
+        const ua = state.answers[i];
+        if (currentRevFilter === "correct") return ua === q.answer;
+        if (currentRevFilter === "wrong") return ua !== q.answer;
+        if (currentRevFilter === "flagged") return Boolean(state.flags[i]);
+        return true;
+      });
+      if (!items.length) {
+        reviewList.innerHTML = '<div class="rev-card" style="text-align:center;color:#64748b;font-weight:600;">ไม่มีข้อสอบในหมวดตัวกรองนี้</div>';
+        return;
+      }
+      items.forEach(({ q, i }) => {
+        const ua = state.answers[i];
+        const isCorrect = ua === q.answer;
+        const isSkip = ua === null;
+        const card = document.createElement("div");
+        card.className = "rev-card " + (isCorrect ? "ok" : isSkip ? "" : "bad");
+        const statusBadge = isCorrect
+          ? '<span class="rev-badge ok">✅ ตอบถูก</span>'
+          : isSkip
+          ? '<span class="rev-badge skip">⚪ ไม่ได้ตอบ</span>'
+          : '<span class="rev-badge bad">❌ ตอบผิด</span>';
+        const optsHtml = q.choices.map((txt, oi) => {
+          let cls = "rev-opt", tag = "";
+          if (oi === q.answer) { cls += " ans"; tag = '<span class="rev-tag">เฉลยที่ถูก ✓</span>'; }
+          else if (oi === ua) { cls += " picked-bad"; tag = '<span class="rev-tag">ที่เลือก</span>'; }
+          return `<div class="${cls}"><strong>${oi + 1}.</strong><span style="flex:1;">${txt}</span>${tag}</div>`;
+        }).join("");
+        card.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <strong style="color:#4338ca;">ข้อ ${i + 1}</strong>
+              <span class="rev-badge cat">${q.cat}</span>
+              ${state.flags[i] ? '<span>🚩</span>' : ''}
+            </div>
+            ${statusBadge}
+          </div>
+          <div style="font-weight:700;font-size:15.5px;margin-bottom:10px;color:#0f172a;">${q.text.replace(/\n/g, "<br>")}</div>
+          ${q.diagram && DIAGRAMS[q.diagram] ? `<div class="q-media" style="margin-bottom:10px;">${DIAGRAMS[q.diagram]}</div>` : ''}
+          <div style="margin-bottom:8px;">${optsHtml}</div>
+          <div class="rev-exp">
+            <div class="rev-exp-head">
+              <span>💡 เหตุผลและคำอธิบาย</span>
+              <button type="button" class="tts-btn review-tts" style="background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:4px 10px;font-size:12.5px;cursor:pointer;">🔊 ฟังเฉลย</button>
+            </div>
+            <div>${q.explanationHtml}</div>
+          </div>
+        `;
+        card.querySelector(".review-tts").addEventListener("click", () => speakText(q.tts));
+        reviewList.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll(".rev-filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentRevFilter = btn.dataset.filter;
+        document.querySelectorAll(".rev-filter-btn").forEach(b => b.classList.toggle("active", b === btn));
+        renderReviewCards();
+      });
+    });
+
+    function finishQuiz() {
+      $("confirmModal").classList.add("hidden");
+      stopTimer();
+      stopSpeech();
+      state.finished = true;
+      const total = state.sessionQuestions.length;
+      const elapsedSec = Math.round((Date.now() - state.startTimeMs) / 1000);
+      let correct = 0, wrong = 0, skip = 0;
+      state.sessionQuestions.forEach((q, i) => {
+        const ua = state.answers[i];
+        if (ua === null) skip++;
+        else if (ua === q.answer) correct++;
+        else wrong++;
+      });
+      const pct = Math.round((correct / total) * 100);
+      let emoji = "🌟", title = "ยอดเยี่ยมมาก!", sub = "ความเข้าใจแน่นมาก พร้อมลุยสนามสอบจริงแล้ว!";
+      if (pct >= 85) { emoji = "🏆"; title = "สุดยอดเกียรตินิยม!"; sub = "ทำคะแนนได้สูงมาก เก่งจริง ๆ เลย!"; }
+      else if (pct >= 70) { emoji = "🎉"; title = "เก่งมาก! ผ่านเกณฑ์สบาย ๆ"; sub = "ทบทวนข้อที่พลาดอีกนิดเดียว เต็มแน่นอน!"; }
+      else if (pct >= 50) { emoji = "💪"; title = "ดีแล้ว! มาฝึกเพิ่มกันอีกนิด"; sub = "ลองอ่านเฉลยข้อที่ผิดด้านล่าง จะเข้าใจเร็วขึ้นมากเลย"; }
+      else { emoji = "🌱"; title = "เริ่มต้นได้ดี สู้ ๆ นะ!"; sub = "ลองดูเฉลยทีละข้อแล้วกลับมาเล่นรอบใหม่ได้เลย"; }
+      $("resultEmoji").textContent = emoji;
+      $("resultTitle").textContent = title;
+      $("resultMsg").textContent = sub;
+      $("resScoreNum").textContent = correct;
+      $("resScoreDen").textContent = `/ ${total}`;
+      $("resScorePct").textContent = `${pct}%`;
+      $("resCorrect").textContent = correct;
+      $("resWrong").textContent = wrong;
+      $("resSkip").textContent = skip;
+      $("resTime").textContent = formatTime(elapsedSec);
+      if ($("retryWrongBtn")) $("retryWrongBtn").classList.toggle("hidden", wrong + skip === 0);
+      currentRevFilter = "all";
+      document.querySelectorAll(".rev-filter-btn").forEach(b => b.classList.toggle("active", b.dataset.filter === "all"));
+      renderReviewCards();
+      $("quizScreen").classList.add("hidden");
+      $("resultScreen").classList.remove("hidden");
+    }
+
+    function openMap() {
+      const grid = $("mapGrid");
+      grid.innerHTML = "";
+      state.sessionQuestions.forEach((q, i) => {
+        const cell = document.createElement("button");
+        cell.type = "button";
+        cell.className = "map-cell";
+        cell.textContent = i + 1;
+        if (i === state.currentIndex) cell.classList.add("current");
+        if (state.flags[i]) cell.classList.add("flagged");
+        const ua = state.answers[i];
+        if (ua !== null) {
+          if (state.mode === "practice") cell.classList.add(ua === q.answer ? "ok" : "bad");
+          else cell.classList.add("ans");
+        }
+        cell.addEventListener("click", () => {
+          stopSpeech();
+          state.currentIndex = i;
+          $("mapModal").classList.add("hidden");
+          renderQuestion();
+        });
+        grid.appendChild(cell);
+      });
+      $("mapModal").classList.remove("hidden");
+    }
+
+    // Event Bindings
+    document.querySelectorAll(".mode-card").forEach(card => {
+      card.addEventListener("click", () => {
+        state.mode = card.dataset.mode;
+        document.querySelectorAll(".mode-card").forEach(c => c.classList.remove("selected"));
+        card.classList.add("selected");
+      });
+    });
+
+    $("shuffleCheck").addEventListener("change", (e) => { state.shuffle = e.target.checked; });
+
+    $("tvModeBtn").addEventListener("click", () => {
+      state.tvMode = !state.tvMode;
+      document.body.classList.toggle("tv-mode", state.tvMode);
+      $("tvModeBtn").classList.toggle("tv-active-btn", state.tvMode);
+      $("tvModeBtn").textContent = `🖥️ โหมดจอทีวี: ${state.tvMode ? "เปิด" : "ปิด"}`;
+    });
+
+    $("ttsToggleBtn").addEventListener("click", () => {
+      state.ttsEnabled = !state.ttsEnabled;
+      $("ttsToggleBtn").classList.toggle("active-off", !state.ttsEnabled);
+      $("ttsToggleBtn").textContent = `🗣️ อ่านเฉลย: ${state.ttsEnabled ? "เปิด" : "ปิด"}`;
+      if (!state.ttsEnabled) stopSpeech();
+    });
+
+    $("sfxToggleBtn").addEventListener("click", () => {
+      state.sfxEnabled = !state.sfxEnabled;
+      $("sfxToggleBtn").classList.toggle("active-off", !state.sfxEnabled);
+      $("sfxToggleBtn").textContent = state.sfxEnabled ? "🔊 เปิดเสียง" : "🔇 ปิดเสียง";
+    });
+
+    $("startBtn").addEventListener("click", startQuiz);
+    $("flagBtn").addEventListener("click", () => {
+      state.flags[state.currentIndex] = !state.flags[state.currentIndex];
+      renderQuestion();
+    });
+    $("prevBtn").addEventListener("click", () => {
+      if (state.currentIndex > 0) {
+        stopSpeech();
+        state.currentIndex--;
+        renderQuestion();
+      }
+    });
+    $("nextBtn").addEventListener("click", () => {
+      stopSpeech();
+      if (state.currentIndex < state.sessionQuestions.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+      } else {
+        requestFinish();
+      }
+    });
+    $("finishBtn").addEventListener("click", requestFinish);
+    $("cancelSubmitBtn").addEventListener("click", () => $("confirmModal").classList.add("hidden"));
+    $("confirmSubmitBtn").addEventListener("click", finishQuiz);
+
+    $("playTtsBtn").addEventListener("click", () => {
+      speakText(state.sessionQuestions[state.currentIndex].tts);
+    });
+    $("stopTtsBtn").addEventListener("click", stopSpeech);
+
+    $("mapBtn").addEventListener("click", openMap);
+    $("closeMapBtn").addEventListener("click", () => $("mapModal").classList.add("hidden"));
+    $("mapModal").addEventListener("click", (e) => { if (e.target === $("mapModal")) $("mapModal").classList.add("hidden"); });
+
+    $("retryBtn").addEventListener("click", startQuiz);
+    $("retryWrongBtn").addEventListener("click", () => {
+      const wrongPool = state.sessionQuestions.filter((q, i) => state.answers[i] !== q.answer);
+      if (!wrongPool.length) return;
+      stopSpeech();
+      state.mode = "practice";
+      state.sessionQuestions = wrongPool;
+      state.answers = new Array(wrongPool.length).fill(null);
+      state.flags = new Array(wrongPool.length).fill(false);
+      state.currentIndex = 0;
+      state.finished = false;
+      $("startScreen").classList.add("hidden");
+      $("resultScreen").classList.add("hidden");
+      $("quizScreen").classList.remove("hidden");
+      $("modeChip").textContent = "ฝึกฝน (แก้ข้อผิด)";
+      $("scorePill").classList.remove("hidden");
+      startTimer();
+      renderQuestion();
+    });
+    $("retryWrongBtn").addEventListener("click", () => {
+      const wrongPool = state.sessionQuestions.filter((q, i) => state.answers[i] !== q.answer);
+      if (!wrongPool.length) return;
+      stopSpeech();
+      state.mode = "practice";
+      state.sessionQuestions = wrongPool;
+      state.answers = new Array(wrongPool.length).fill(null);
+      state.flags = new Array(wrongPool.length).fill(false);
+      state.currentIndex = 0;
+      state.finished = false;
+      $("startScreen").classList.add("hidden");
+      $("resultScreen").classList.add("hidden");
+      $("quizScreen").classList.remove("hidden");
+      $("modeChip").textContent = "ฝึกฝน (แก้ข้อผิด)";
+      $("scorePill").classList.remove("hidden");
+      startTimer();
+      renderQuestion();
+    });
+    $("backStartBtn").addEventListener("click", () => {
+      stopTimer();
+      stopSpeech();
+      $("resultScreen").classList.add("hidden");
+      $("quizScreen").classList.add("hidden");
+      $("startScreen").classList.remove("hidden");
+    });
+
+    // Keyboard shortcuts: 1-4 select, Enter next, ArrowLeft/Right navigate
+    document.addEventListener("keydown", (e) => {
+      if ($("quizScreen").classList.contains("hidden")) return;
+      if (!$("mapModal").classList.contains("hidden") || !$("confirmModal").classList.contains("hidden")) return;
+      if (e.key >= "1" && e.key <= "4") {
+        selectChoice(parseInt(e.key, 10) - 1);
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        $("nextBtn").click();
+      } else if (e.key === "ArrowLeft") {
+        $("prevBtn").click();
+      } else if (e.key === "ArrowRight") {
+        $("nextBtn").click();
+      }
+    });
+
+ // Init
+    if ("speechSynthesis" in window) window.speechSynthesis.getVoices();
+    renderCountPills();
+/* ===== แถบเลือกข้อแบบปุ่มตัวเลข (ตรงตัวแปรจริงของ pcshs-2026-sci.html) ===== */
+    (function() {
+      var STYLE_ID = 'qbar-style';
+      var BAR_ID = 'qbar-strip';
+      var isBuilding = false;
+      var obsTimer = null;
+
+      function injectStyle() {
+        if (document.getElementById(STYLE_ID)) return;
+        var style = document.createElement('style');
+        style.id = STYLE_ID;
+        style.textContent =
+          '#qp-fab { display: none !important; }' +
+          '#' + BAR_ID + ' { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:10px 4px 14px; margin:8px 0 12px; border-bottom:1px solid #e2e8f0; }' +
+          '.qbar-btn { min-width:42px; height:36px; padding:0 10px; border-radius:10px; border:1.5px solid #cbd5e1; background:#ffffff; color:#1e293b; font-family:inherit; font-size:14px; font-weight:700; cursor:pointer; line-height:1; }' +
+          '.qbar-btn:hover { border-color:#6366f1; background:#f8fafc; }' +
+          '.qbar-btn:focus { outline:3px solid #4f46e5; outline-offset:2px; }' +
+          '.qbar-btn.is-current { border-color:#4f46e5; box-shadow:0 0 0 3px rgba(79,70,229,.14); color:#3730a3; }' +
+          '.qbar-btn.is-correct { border-color:#16a34a; background:#f0fdf4; color:#15803d; }' +
+          '.qbar-btn.is-wrong { border-color:#ef4444; background:#fef2f2; color:#dc2626; }' +
+          '.qbar-btn.is-answered { border-color:#818cf8; background:#eef2ff; color:#3730a3; }' +
+          '.qbar-btn.is-flagged::after { content:"•"; color:#dc2626; margin-left:3px; }';
+        document.head.appendChild(style);
+      }
+
+      function jumpToIndex(targetIdx) {
+        if (!state.sessionQuestions || !state.sessionQuestions.length) return;
+        if (targetIdx < 0 || targetIdx >= state.sessionQuestions.length) return;
+        stopSpeech();
+        state.currentIndex = targetIdx;
+        renderQuestion();
+        syncCurrent();
+      }
+
+      function syncCurrent() {
+        var bar = document.getElementById(BAR_ID);
+        if (!bar || !state.sessionQuestions) return;
+        var btns = bar.querySelectorAll('.qbar-btn');
+        for (var i = 0; i < btns.length; i++) {
+          var b = btns[i];
+          var idx = parseInt(b.getAttribute('data-idx'), 10);
+          var q = state.sessionQuestions[idx];
+          var ua = state.answers[idx];
+
+          b.classList.toggle('is-current', idx === state.currentIndex);
+          b.classList.remove('is-correct', 'is-wrong', 'is-answered');
+          if (ua !== null && ua !== undefined) {
+            if (state.mode === 'practice') {
+              b.classList.add(ua === q.answer ? 'is-correct' : 'is-wrong');
+            } else {
+              b.classList.add('is-answered');
+            }
+          }
+          b.classList.toggle('is-flagged', Boolean(state.flags[idx]));
+        }
+      }
+
+      function buildBar() {
+        if (isBuilding) return;
+        isBuilding = true;
+        try {
+          var quizScreen = document.getElementById('quizScreen');
+          if (!quizScreen || quizScreen.classList.contains('hidden')) return;
+          if (!state.sessionQuestions || !state.sessionQuestions.length) return;
+
+          injectStyle();
+
+          var bar = document.getElementById(BAR_ID);
+          if (!bar) {
+            bar = document.createElement('div');
+            bar.id = BAR_ID;
+            bar.setAttribute('role', 'navigation');
+            bar.setAttribute('aria-label', 'เลือกข้อสอบ');
+            var anchor = quizScreen.querySelector('.status-bar') || quizScreen.firstElementChild;
+            if (anchor && anchor.parentNode) {
+              anchor.parentNode.insertBefore(bar, anchor);
+            } else {
+              quizScreen.insertBefore(bar, quizScreen.firstChild);
+            }
+          }
+
+          if (bar.childElementCount !== state.sessionQuestions.length) {
+            bar.innerHTML = '';
+            for (var i = 0; i < state.sessionQuestions.length; i++) {
+              (function(idx) {
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'qbar-btn';
+                btn.setAttribute('data-idx', String(idx));
+                btn.textContent = String(idx + 1);
+                btn.addEventListener('click', function() {
+                  jumpToIndex(idx);
+                });
+                bar.appendChild(btn);
+              })(i);
+            }
+          }
+          syncCurrent();
+        } finally {
+          isBuilding = false;
+        }
+      }
+
+      var quizScreen = document.getElementById('quizScreen');
+      if (quizScreen && typeof MutationObserver !== 'undefined') {
+        var obs = new MutationObserver(function() {
+          clearTimeout(obsTimer);
+          obsTimer = setTimeout(buildBar, 80);
+        });
+        obs.observe(quizScreen, { attributes: true, attributeFilter: ['class'] });
+      }
+
+      document.addEventListener('click', function(e) {
+        var el = e.target;
+        while (el && el !== document) {
+          if (el.id === 'nextBtn' || el.id === 'prevBtn' || el.id === 'flagBtn' || el.classList && (el.classList.contains('choice-btn') || el.classList.contains('map-cell'))) {
+            setTimeout(syncCurrent, 40);
+            break;
+          }
+          el = el.parentNode;
+        }
+      }, false);
+
+      var startBtn = document.getElementById('startBtn');
+      if (startBtn) {
+        startBtn.addEventListener('click', function() {
+          setTimeout(buildBar, 60);
+        });
+      }
+
+      setTimeout(buildBar, 120);
+    })();
+  </script>
+</body>
+</html>
+  
