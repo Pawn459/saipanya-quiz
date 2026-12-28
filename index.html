@@ -78,7 +78,7 @@
 
     .exam-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
     }
     .exam-card {
@@ -158,6 +158,16 @@
       background: #cbd5e1;
       color: #475569;
     }
+
+    @media (max-width: 600px) {
+      .exam-grid { gap: 10px; }
+      .exam-card { padding: 12px; }
+      .exam-top, .exam-meta { flex-wrap: wrap; }
+      .exam-card h2 { font-size: 15px; }
+      .exam-card p { font-size: 12.5px; }
+    }
+
+
   </style>
 </head>
 <body>
@@ -178,6 +188,8 @@
       </div>
 
       <div class="exam-grid">
+
+
         <!-- ชุดที่ 1: ไฟล์ข้อสอบเดิม -->
         <a href="sci-pretest-2026.html" class="exam-card">
           <div class="exam-top">
@@ -191,6 +203,8 @@
             <span class="go-btn">เข้าทำข้อสอบ →</span>
           </div>
         </a>
+
+        
 
         <!-- ชุดที่ 2: PCSHS Science Mathematics Test 2026 (ทดลอง ว00–ว03) -->
         <a href="pcshs-2026-sci.html" class="exam-card">
@@ -206,21 +220,99 @@
           </div>
         </a>
 
-        <!--
-        ตัวอย่างเวลาเพิ่มชุดที่ 3 จริง ให้คัดลอกบล็อกนี้มาวางเพิ่มด้านบน แล้วแก้ชื่อไฟล์/ข้อความ:
-        <a href="set3.html" class="exam-card">
+        
+        <!-- ชุดที่ 3 -->
+        <a href="satit.html" class="exam-card">
           <div class="exam-top">
-            <span class="exam-emoji">🔢</span>
+            <span class="exam-emoji">🎓</span>
             <span class="badge badge-ready">ชุดที่ 3 • พร้อมสอบ</span>
           </div>
-          <h2>ชื่อชุดข้อสอบชุดที่ 3</h2>
+          <h2>แนวข้อสอบเข้า ม.1 โรงเรียนสาธิต (ครบ 5 วิชา)</h2>
+          <p>คณิต • วิทย์ • อังกฤษ • ไทย • สังคม (วิชาละ 10 ข้อ) พร้อมแผนภาพ ตาราง เฉลยละเอียด และเสียงอ่าน</p>
+          <div class="exam-meta">
+            <span>50 ข้อ • 5 วิชา</span>
+            <span class="go-btn">เข้าทำข้อสอบ →</span>
+          </div>
+        </a>
+<!-- ชุดที่ 4 -->
+<a href="saipanya-m1.html" class="exam-card">
+  <div class="exam-top">
+    <span class="exam-emoji">🔬</span>
+    <span class="badge badge-ready">ชุดที่ 4 • พร้อมสอบ</span>
+  </div>
+  <h2>พรีเทส แนวข้อสอบเข้า ม.1 โรงเรียนสายปัญญารังสิต</h2>
+  <p>ทบทวนแนวข้อสอบวิทยาศาสตร์และทักษะการวิเคราะห์ก่อนสอบจริง</p>
+  <div class="exam-meta">
+    <span>40 ข้อ</span>
+    <span class="go-btn">เข้าทำข้อสอบ →</span>
+  </div>
+</a>
+
+
+<!-- ชุดที่ 5 -->
+<a href="math-pretest-2026.html" class="exam-card">
+  <div class="exam-top">
+    <span class="exam-emoji">📐</span>
+    <span class="badge badge-ready">ชุดที่ 5 • พร้อมสอบ</span>
+  </div>
+  <h2>คณิตศาสตร์ Pre-Test 2026</h2>
+  <p>สายปัญญารังสิต (ฉบับที่ 1) 20 ข้อ 40 คะแนน พร้อมเฉลยละเอียด</p>
+  <div class="exam-meta">
+    <span>20 ข้อ</span>
+    <span class="go-btn">เข้าทำข้อสอบ →</span>
+  </div>
+</a>
+
+
+
+ <!-- ชุดที่ 5 -->
+        <a href="template-quiz.html" class="exam-card">
+          <div class="exam-top">
+            <span class="exam-emoji">📘</span>
+            <span class="badge badge-ready">ชุดที่ 4 • พร้อมสอบ</span>
+          </div>
+          <h2>ชื่อชุดข้อสอบชุดที่ 4</h2>
           <p>คำอธิบายสั้นๆ ของชุดข้อสอบ</p>
           <div class="exam-meta">
             <span>40 ข้อ</span>
             <span class="go-btn">เข้าทำข้อสอบ →</span>
           </div>
-        </a>
-        -->
+        </a> 
+
+
+<!-- ชุดที่ 5 -->
+        <a href="template-bk.html" class="exam-card">
+          <div class="exam-top">
+            <span class="exam-emoji">📘</span>
+            <span class="badge badge-ready">ชุดที่ 4 • พร้อมสอบ</span>
+          </div>
+          <h2>ชื่อชุดข้อสอบชุดที่ 4</h2>
+          <p>คำอธิบายสั้นๆ ของชุดข้อสอบ</p>
+          <div class="exam-meta">
+            <span>40 ข้อ</span>
+            <span class="go-btn">เข้าทำข้อสอบ →</span>
+          </div>
+        </a> 
+
+
+<!-- ชุดที่ 5 -->
+        <a href="template-bk.html" class="exam-card">
+          <div class="exam-top">
+            <span class="exam-emoji">📘</span>
+            <span class="badge badge-ready">ชุดที่ 4 • พร้อมสอบ</span>
+          </div>
+          <h2>ชื่อชุดข้อสอบชุดที่ 4</h2>
+          <p>คำอธิบายสั้นๆ ของชุดข้อสอบ</p>
+          <div class="exam-meta">
+            <span>40 ข้อ</span>
+            <span class="go-btn">เข้าทำข้อสอบ →</span>
+          </div>
+        </a> 
+
+
+
+
+
       </div>
     </main>
   </div>

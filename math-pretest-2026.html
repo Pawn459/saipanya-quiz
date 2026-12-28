@@ -1,0 +1,2080 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>แบบทดสอบออนไลน์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-a: #f4f6ff;
+      --bg-b: #f9f5ff;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --border-soft: #e0e7ff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #5b4cf5;
+      --primary-2: #7c3aed;
+      --primary-soft: #eef2ff;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --bad-bg: #fef2f2;
+      --bad-border: #ef4444;
+      --bad-text: #991b1b;
+      --warn-bg: #fff7ed;
+      --warn-border: #fb923c;
+      --warn-text: #9a3412;
+      --shadow: 0 10px 30px rgba(79, 70, 229, 0.08);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, var(--bg-a), var(--bg-b));
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    .app {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* Top Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #4f46e5, #8b5cf6);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      box-shadow: 0 6px 16px rgba(91, 76, 245, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-title { font-size: 1.05rem; font-weight: 700; color: #0f172a; line-height: 1.25; }
+    .brand-sub { font-size: 0.78rem; color: var(--muted); }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .pill-btn:hover { border-color: #c7d2fe; transform: translateY(-1px); }
+    .pill-btn.active-off { color: var(--muted); background: #f8fafc; }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Start Screen */
+    .start-hero { text-align: center; padding: 8px 0 20px; }
+
+    .eyebrow {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: #4338ca;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .start-hero h1 {
+      font-size: clamp(1.6rem, 4vw, 2.3rem);
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .start-hero h1 span { color: var(--primary); }
+    .start-hero p { color: var(--muted); font-size: 0.92rem; max-width: 640px; margin: 0 auto; }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 18px 0;
+    }
+
+    .mode-card {
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      cursor: pointer;
+      background: #fff;
+      transition: all 0.15s ease;
+      position: relative;
+      text-align: left;
+    }
+
+    .mode-card:hover { border-color: #a5b4fc; }
+    .mode-card.selected { border-color: var(--primary); background: #f8f9ff; }
+
+    .mode-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      display: none;
+    }
+
+    .mode-card.selected .mode-badge { display: inline-block; }
+    .mode-icon { font-size: 1.35rem; margin-bottom: 6px; }
+    .mode-title { font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
+    .mode-desc { font-size: 0.82rem; color: var(--muted); }
+
+    .options-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .count-label { font-size: 0.82rem; font-weight: 600; margin-bottom: 6px; color: #334155; }
+    .count-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .count-pill {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .count-pill.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .toggle-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-check input { width: 16px; height: 16px; accent-color: var(--primary); }
+
+    .info-note {
+      background: #fefce8;
+      border: 1px solid #fde68a;
+      color: #713f12;
+      font-size: 0.84rem;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .primary-cta {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 20px;
+      background: linear-gradient(90deg, var(--primary), var(--primary-2));
+      color: #fff;
+      font-family: inherit;
+      font-size: 1.02rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(91, 76, 245, 0.3);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .primary-cta:hover { filter: brightness(1.05); transform: translateY(-1px); }
+
+    /* Quiz Header Status */
+    .status-bar {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .status-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .status-left, .status-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mode-chip {
+      background: var(--primary-soft);
+      color: #4338ca;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .progress-label { font-weight: 700; font-size: 0.96rem; }
+
+    .stat-pill {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .stat-pill.green { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+    .stat-pill.warn { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--primary-2));
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* Question Card */
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tag-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+    }
+    .tag.cat { background: #f3e8ff; color: #6d28d9; }
+
+    .flag-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #475569;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .flag-btn.flagged {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #92400e;
+    }
+
+    .q-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: #0f172a;
+      white-space: pre-line;
+      overflow-wrap: break-word;
+    }
+
+    .q-subprompt {
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin: 14px 0 12px;
+      color: #0f172a;
+      overflow-wrap: break-word;
+    }
+
+    .img-frame {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 14px;
+      margin: 12px 0;
+      text-align: center;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    .img-frame svg, .img-frame img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .exam-table {
+      width: 100%;
+      max-width: 620px;
+      margin: 12px auto 0;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: #fff;
+    }
+
+    .exam-table th, .exam-table td {
+      border: 1px solid #64748b;
+      padding: 8px 10px;
+      text-align: center;
+    }
+
+    .exam-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* Choices */
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .choice-btn {
+      width: 100%;
+      border: 2px solid var(--border);
+      background: #fff;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.14s ease;
+      position: relative;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: #a5b4fc;
+      background: #f8f9ff;
+    }
+
+    .choice-btn:disabled { cursor: default; }
+
+    .choice-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .choice-text { flex: 1; line-height: 1.4; overflow-wrap: break-word; }
+    .choice-mark { font-size: 1.1rem; font-weight: 700; flex-shrink: 0; display: none; }
+
+    .choice-btn.selected {
+      border-color: var(--primary);
+      background: #eef2ff;
+    }
+    .choice-btn.selected .choice-num { background: var(--primary); color: #fff; }
+
+    .choice-btn.correct {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      font-weight: 600;
+    }
+    .choice-btn.correct .choice-num { background: var(--ok-border); color: #fff; }
+    .choice-btn.correct .choice-mark { display: inline-block; color: #059669; }
+
+    .choice-btn.wrong {
+      border-color: var(--bad-border);
+      background: var(--bad-bg);
+      color: var(--bad-text);
+      font-weight: 600;
+    }
+    .choice-btn.wrong .choice-num { background: var(--bad-border); color: #fff; }
+    .choice-btn.wrong .choice-mark { display: inline-block; color: #dc2626; }
+
+    .choice-btn.dimmed { opacity: 0.55; }
+
+    /* Feedback Box */
+    .feedback-box {
+      border-radius: 16px;
+      padding: 16px;
+      margin: 14px 0 18px;
+      border: 1px solid var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .feedback-box.is-wrong {
+      border-color: #fdba74;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .feedback-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .feedback-title { font-weight: 700; font-size: 0.98rem; }
+    .tts-controls { display: flex; gap: 6px; }
+
+    .tts-btn {
+      border: 1px solid rgba(15, 23, 42, 0.16);
+      background: #fff;
+      color: #0f172a;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .tts-btn:hover { background: #f8fafc; }
+    .feedback-body { font-size: 0.9rem; line-height: 1.6; color: #1e293b; overflow-wrap: break-word; }
+    .feedback-body ul { margin: 6px 0 0 18px; }
+    .feedback-body li { margin-bottom: 3px; }
+
+    /* Footer Nav */
+    .q-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .nav-right { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .btn-ghost {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #334155;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .btn-ghost:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-finish {
+      border: 1px solid #fecdd3;
+      background: #fff1f2;
+      color: #e11d48;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .btn-next {
+      border: none;
+      background: linear-gradient(90deg, var(--primary), var(--primary-2));
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .kb-tip {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    /* Result Screen */
+    .res-hero {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 22px;
+      padding: 28px 20px;
+      text-align: center;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+    }
+    .res-emoji { font-size: 52px; line-height: 1.1; margin-bottom: 8px; }
+    .res-title { font-size: 26px; font-weight: 800; color: #0f172a; margin: 0 0 6px; }
+    .res-sub { font-size: 14.5px; color: #64748b; margin: 0 0 18px; }
+    .res-score-box {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 10px 24px;
+      margin-bottom: 20px;
+    }
+    .res-score-big { font-size: 38px; font-weight: 800; color: #4f46e5; line-height: 1; }
+    .res-score-total { font-size: 18px; font-weight: 700; color: #64748b; }
+    .res-pct-badge {
+      background: #4f46e5;
+      color: #fff;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-left: 4px;
+    }
+    .res-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      max-width: 620px;
+      margin: 0 auto 22px;
+    }
+    .res-stat-card { border-radius: 14px; padding: 12px 10px; border: 1px solid #e2e8f0; }
+    .res-stat-card.ok { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+    .res-stat-card.bad { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+    .res-stat-card.skip { background: #f8fafc; border-color: #e2e8f0; color: #334155; }
+    .res-stat-card.time { background: #eef2ff; border-color: #c7d2fe; color: #3730a3; }
+    .res-stat-label { font-size: 12.5px; font-weight: 600; margin-bottom: 4px; }
+    .res-stat-val { font-size: 22px; font-weight: 800; line-height: 1.1; }
+    .res-btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .res-btn {
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+    }
+    .res-btn-warn { background: #f59e0b; color: #fff; }
+    .res-btn-primary { background: #4f46e5; color: #fff; }
+    .res-btn-ghost { background: #fff; color: #1e293b; border: 1px solid #cbd5e1; }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin: 18px 0 14px;
+    }
+    .filter-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+    .rev-filter-btn {
+      padding: 6px 14px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .rev-filter-btn.active { background: #4f46e5; color: #fff; border-color: #4f46e5; }
+    .rev-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-left: 5px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      overflow-wrap: break-word;
+    }
+    .rev-card.ok { border-left-color: #10b981; }
+    .rev-card.bad { border-left-color: #ef4444; }
+    .rev-opt {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 6px;
+      font-size: 14.5px;
+    }
+    .rev-opt.ans { background: #ecfdf5; border-color: #10b981; color: #065f46; font-weight: 600; }
+    .rev-opt.picked-bad { background: #fef2f2; border-color: #ef4444; color: #991b1b; }
+    .rev-tag { margin-left: auto; font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .rev-exp {
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      font-size: 14px;
+      color: #1e293b;
+    }
+    .rev-exp-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-weight: 700;
+      color: #3730a3;
+    }
+    .rev-badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .rev-badge.ok { background: #dcfce7; color: #166534; }
+    .rev-badge.bad { background: #fee2e2; color: #991b1b; }
+    .rev-badge.skip { background: #f1f5f9; color: #475569; }
+    .rev-badge.cat { background: #ede9fe; color: #6d28d9; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(15, 23, 42, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+      overflow-y: auto;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 22px;
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      margin: auto;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .map-cell {
+      height: 44px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+    }
+    .map-cell.current { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(91, 76, 245, 0.2); }
+    .map-cell.ans { background: #eef2ff; border-color: #818cf8; color: #3730a3; }
+    .map-cell.ok { background: #ecfdf5; border-color: var(--ok-border); color: #065f46; }
+    .map-cell.bad { background: #fef2f2; border-color: var(--bad-border); color: #991b1b; }
+    .map-cell.flagged::after {
+      content: "🚩";
+      font-size: 10px;
+      position: absolute;
+      top: 1px;
+      right: 2px;
+    }
+
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* TV Mode */
+    body.tv-mode { font-size: 18px; }
+    body.tv-mode .app { max-width: 1220px; }
+    body.tv-mode .tv-active-btn {
+      background: #e0f2fe;
+      border-color: #0284c7;
+      color: #0369a1;
+      font-weight: 700;
+    }
+    body.tv-mode .q-text, body.tv-mode .q-subprompt { font-size: 1.3rem; }
+    body.tv-mode .choice-btn { font-size: 1.12rem; padding: 16px 18px; }
+    body.tv-mode .feedback-body { font-size: 1.05rem; }
+
+    @media (max-width: 680px) {
+      .mode-grid, .choices-grid { grid-template-columns: 1fr; }
+      .card { padding: 16px; }
+    }
+    @media (max-width: 600px) {
+      .res-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">📘</div>
+        <div>
+          <div class="brand-title">แบบทดสอบออนไลน์</div>
+          <div class="brand-sub" id="headerSub">แบบทดสอบ (0 ข้อ)</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="index.html" class="pill-btn">📚 เลือกชุดสอบ</a>
+        <button type="button" class="pill-btn" id="tvModeBtn">🖥️ โหมดจอทีวี: ปิด</button>
+        <button type="button" class="pill-btn" id="ttsToggleBtn">🗣️ อ่านเฉลย: เปิด</button>
+        <button type="button" class="pill-btn" id="sfxToggleBtn">🔊 เปิดเสียง</button>
+      </div>
+    </header>
+
+    <!-- Start Screen -->
+    <section class="card" id="startScreen">
+      <div class="start-hero">
+        <div class="eyebrow" id="startEyebrow">แบบทดสอบออนไลน์ • พร้อมใช้งานทุกอุปกรณ์</div>
+        <h1>แบบทดสอบ<span>ออนไลน์</span><br>คณิตศาสตร์ สายปัญญารังสิต Pre-Test 2026</h1>
+        <p>ฉบับที่ 1 • 20 ข้อ (40 คะแนน) • สอบวันอาทิตย์ที่ 18 มกราคม 2569</p>
+      </div>
+
+      <div class="mode-grid">
+        <button type="button" class="mode-card selected" data-mode="practice" id="modePractice">
+          <span class="mode-badge">เลือกอยู่</span>
+          <div class="mode-icon">🎮</div>
+          <div class="mode-title">โหมดฝึกฝน (เฉลยทันที)</div>
+          <div class="mode-desc">ตอบปุ๊บรู้ผลปั๊บ! แสดงสีเขียว/แดง พร้อมคำอธิบายเหตุผลและเสียงบรรยายทันทีหลังตอบทุกข้อ</div>
+        </button>
+        <button type="button" class="mode-card" data-mode="exam" id="modeExam">
+          <span class="mode-badge">เลือกอยู่</span>
+          <div class="mode-icon">📝</div>
+          <div class="mode-title">โหมดสอบเสมือนจริง</div>
+          <div class="mode-desc" id="examModeDesc">จับเวลาถอยหลัง ไม่เฉลยระหว่างทำ กดส่งคำตอบเมื่อครบแล้วดูสรุปคะแนนทั้งหมด</div>
+        </button>
+      </div>
+
+      <div class="options-bar">
+        <div>
+          <div class="count-label">จำนวนข้อที่ต้องการเล่น</div>
+          <div class="count-pills" id="countPills"></div>
+        </div>
+        <label class="toggle-check">
+          <input type="checkbox" id="shuffleCheck">
+          <span>สลับลำดับข้อสอบ</span>
+        </label>
+      </div>
+
+      <div class="info-note">
+        <span>✅</span>
+        <div id="infoText">รองรับการใช้งานทั้งบนคอมพิวเตอร์ มือถือ และสมาร์ตทีวี เพิ่มข้อสอบใหม่ได้ที่ตัวแปร QUESTIONS และรูปภาพหรือตารางที่ตัวแปร DIAGRAMS</div>
+      </div>
+
+      <button type="button" class="primary-cta" id="startBtn">🚀 เริ่มทำแบบทดสอบ</button>
+    </section>
+
+    <!-- Quiz Screen -->
+    <section class="hidden" id="quizScreen">
+      <div class="status-bar">
+        <div class="status-top">
+          <div class="status-left">
+            <span class="mode-chip" id="modeChip">ฝึกฝน</span>
+            <span class="progress-label" id="progressLabel">ข้อ 1 / 1</span>
+          </div>
+          <div class="status-right">
+            <span class="stat-pill green" id="scorePill">ถูก 0</span>
+            <span class="stat-pill" id="timerPill">⏱️ 00:00</span>
+            <button type="button" class="pill-btn" id="mapBtn">🗺️ แผนที่ข้อ</button>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="q-meta">
+          <div class="tag-group">
+            <span class="tag" id="qOrigTag">ข้อต้นฉบับ #1</span>
+            <span class="tag cat" id="qCatTag">หมวดวิชา</span>
+          </div>
+          <button type="button" class="flag-btn" id="flagBtn">🚩 ปักหมุด</button>
+        </div>
+
+        <div class="q-text" id="qText"></div>
+        <div id="qDiagram"></div>
+        <div class="q-subprompt hidden" id="qSubprompt"></div>
+
+        <div class="choices-grid" id="choicesGrid"></div>
+
+        <div class="feedback-box hidden" id="feedbackBox">
+          <div class="feedback-head">
+            <div class="feedback-title" id="feedbackTitle"></div>
+            <div class="tts-controls">
+              <button type="button" class="tts-btn" id="playTtsBtn">🔊 ฟังคำอธิบาย</button>
+              <button type="button" class="tts-btn" id="stopTtsBtn">⏹️ หยุด</button>
+            </div>
+          </div>
+          <div class="feedback-body" id="feedbackBody"></div>
+        </div>
+
+        <div class="q-footer">
+          <button type="button" class="btn-ghost" id="prevBtn">← ก่อนหน้า</button>
+          <div class="nav-right">
+            <button type="button" class="btn-finish" id="finishBtn">ส่งคำตอบ</button>
+            <button type="button" class="btn-next" id="nextBtn">ข้อถัดไป →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="kb-tip">เคล็ดลับ: กดปุ่มตัวเลข 1–4 เพื่อเลือกคำตอบ และกด Enter เพื่อไปข้อถัดไป</div>
+    </section>
+
+    <!-- Result Screen -->
+    <section class="card hidden" id="resultScreen">
+      <div class="res-hero">
+        <div id="resultEmoji" class="res-emoji">🌱</div>
+        <h2 id="resultTitle" class="res-title">เริ่มต้นได้ดี สู้ ๆ นะ!</h2>
+        <p id="resultMsg" class="res-sub">ลองดูเฉลยทีละข้อแล้วกลับมาเล่นรอบใหม่ได้เลย</p>
+        <div class="res-score-box">
+          <span id="resScoreNum" class="res-score-big">0</span>
+          <span id="resScoreDen" class="res-score-total">/ 0</span>
+          <span id="resScorePct" class="res-pct-badge">0%</span>
+        </div>
+        <div class="res-stats-grid">
+          <div class="res-stat-card ok">
+            <div class="res-stat-label">ตอบถูก</div>
+            <div id="resCorrect" class="res-stat-val">0</div>
+          </div>
+          <div class="res-stat-card bad">
+            <div class="res-stat-label">ตอบผิด</div>
+            <div id="resWrong" class="res-stat-val">0</div>
+          </div>
+          <div class="res-stat-card skip">
+            <div class="res-stat-label">ไม่ได้ตอบ</div>
+            <div id="resSkip" class="res-stat-val">0</div>
+          </div>
+          <div class="res-stat-card time">
+            <div class="res-stat-label">เวลาที่ใช้</div>
+            <div id="resTime" class="res-stat-val">00:00</div>
+          </div>
+        </div>
+        <div class="res-btn-row">
+          <button type="button" id="retryWrongBtn" class="res-btn res-btn-warn hidden">🔁 ฝึกเฉพาะข้อที่ผิด/ข้าม</button>
+          <button type="button" id="retryBtn" class="res-btn res-btn-primary">🔄 ทำใหม่อีกครั้ง</button>
+          <button type="button" id="backStartBtn" class="res-btn res-btn-ghost">🏠 กลับหน้าแรก</button>
+        </div>
+      </div>
+      <div class="filter-bar">
+        <strong style="font-size:15px;color:#0f172a;">เฉลยและคำอธิบายทีละข้อ</strong>
+        <div class="filter-btns">
+          <button type="button" class="rev-filter-btn active" data-filter="all">ทั้งหมด</button>
+          <button type="button" class="rev-filter-btn" data-filter="wrong">เฉพาะข้อที่ผิด</button>
+          <button type="button" class="rev-filter-btn" data-filter="correct">เฉพาะข้อที่ถูก</button>
+          <button type="button" class="rev-filter-btn" data-filter="flagged">ที่ปักหมุด</button>
+        </div>
+      </div>
+      <div id="reviewList"></div>
+    </section>
+  </div>
+
+  <!-- Question Map Modal -->
+  <div class="modal-backdrop hidden" id="mapModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong>🗺️ แผนที่ข้อสอบ</strong>
+        <button type="button" class="btn-ghost" id="closeMapBtn" style="padding:6px 12px;">ปิด</button>
+      </div>
+      <div class="map-grid" id="mapGrid"></div>
+      <div class="map-legend">
+        <span>⬜ ยังไม่ตอบ</span>
+        <span>🟦 ตอบแล้ว (โหมดสอบ)</span>
+        <span>🟩 ถูก</span>
+        <span>🟥 ผิด</span>
+        <span>🚩 ปักหมุด</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Submit Modal -->
+  <div class="modal-backdrop hidden" id="confirmModal">
+    <div class="modal-card" style="text-align:center;">
+      <div style="font-size:2rem;margin-bottom:8px;">📋</div>
+      <strong style="font-size:1.1rem;display:block;margin-bottom:6px;">ยืนยันการส่งคำตอบ?</strong>
+      <p id="confirmDesc" style="color:var(--muted);font-size:0.9rem;margin-bottom:16px;"></p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button type="button" class="btn-ghost" id="cancelSubmitBtn" style="margin-right:10px;">กลับไปทำต่อ</button>
+        <button type="button" class="btn-next" id="confirmSubmitBtn">ส่งคำตอบเลย</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. แผนภาพ SVG รูปภาพ และตาราง
+    // =========================================================================
+    const DIAGRAMS = {
+      q6_table: `
+        <div class="img-frame">
+          <table class="exam-table">
+            <thead><tr><th>ผลไม้</th><th>น้ำหนัก</th></tr></thead>
+            <tbody>
+              <tr><td>ทุเรียน 1 ลูก</td><td>2 1/3 กิโลกรัม</td></tr>
+              <tr><td>มะพร้าว 1 ลูก</td><td>8/9 กิโลกรัม</td></tr>
+              <tr><td>แตงโม 1 ลูก</td><td>7/5 กิโลกรัม</td></tr>
+              <tr><td>ขนุน 1 ลูก</td><td>1 7/15 กิโลกรัม</td></tr>
+            </tbody>
+          </table>
+        </div>`,
+      q9_table: `
+        <div class="img-frame">
+          <table class="exam-table">
+            <thead><tr><th>สัปดาห์ที่</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr></thead>
+            <tbody>
+              <tr><td>ชนิด A (ต้น)</td><td>5</td><td>12</td><td>19</td><td>26</td><td>33</td><td>40</td><td>?</td></tr>
+              <tr><td>ชนิด B (ต้น)</td><td>60</td><td>52</td><td>44</td><td>36</td><td>28</td><td>20</td><td>?</td></tr>
+            </tbody>
+          </table>
+        </div>`,
+      q14_svg: `
+        <div class="img-frame">
+          <svg viewBox="0 0 400 280" width="400" height="280" role="img" aria-label="รูปแปดเหลี่ยม ABCDEFGH">
+            <polygon
+              points="90,120 180,120 180,156 210,156 210,36 300,36 300,240 90,240"
+              fill="#eef2ff" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"
+            />
+            <line x1="180" y1="120" x2="180" y2="240" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3"/>
+            <line x1="210" y1="156" x2="300" y2="156" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3"/>
+            <line x1="90" y1="120" x2="90" y2="240" stroke="#0f172a" stroke-width="1.6"/>
+            <line x1="300" y1="36" x2="300" y2="240" stroke="#0f172a" stroke-width="1.6"/>
+            <text x="80" y="114" font-size="14" font-weight="700" fill="#0f172a">A</text>
+            <text x="176" y="114" font-size="14" font-weight="700" fill="#0f172a">B</text>
+            <text x="184" y="172" font-size="13" font-weight="700" fill="#0f172a">C</text>
+            <text x="213" y="172" font-size="13" font-weight="700" fill="#0f172a">D</text>
+            <text x="204" y="30" font-size="14" font-weight="700" fill="#0f172a">E</text>
+            <text x="304" y="30" font-size="14" font-weight="700" fill="#0f172a">F</text>
+            <text x="306" y="246" font-size="14" font-weight="700" fill="#0f172a">G</text>
+            <text x="76" y="246" font-size="14" font-weight="700" fill="#0f172a">H</text>
+            <text x="135" y="112" text-anchor="middle" font-size="13" fill="#0f172a">9 นิ้ว</text>
+            <text x="48" y="185" text-anchor="middle" font-size="13" fill="#0f172a">12 นิ้ว</text>
+                       <text x="345" y="142" text-anchor="middle" font-size="13" fill="#0f172a">21 นิ้ว</text>
+           
+          </svg>
+        </div>`,
+      q16_svg: `
+        <div class="img-frame">
+          <svg viewBox="0 0 380 180" width="380" height="180" role="img" aria-label="พื้นที่แรเงา">
+            <rect x="60" y="25" width="260" height="110" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
+            <path d="M 60 25 A 55 55 0 0 1 60 135 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+            <path d="M 320 25 A 55 55 0 0 0 320 135 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+            <text x="190" y="160" text-anchor="middle" font-size="14" fill="#0f172a">34 ซม.</text>
+            <text x="348" y="85" text-anchor="middle" font-size="14" fill="#0f172a">14 ซม.</text>
+          </svg>
+        </div>`,
+     q17_svg: `
+        <div class="img-frame">
+          <svg viewBox="0 0 460 225" width="460" height="225" role="img" aria-label="แผนภูมิแท่งชมรม">
+            <!-- แกน y และเส้นตาราง 0 ถึง 80 (ทีละ 10) -->
+            <line x1="56" y1="30" x2="56" y2="174" stroke="#334155" stroke-width="2"/>
+            <line x1="56" y1="174" x2="442" y2="174" stroke="#334155" stroke-width="2"/>
+
+            <line x1="52" y1="174" x2="442" y2="174" stroke="#cbd5e1" stroke-width="1"/>
+            <text x="46" y="178" text-anchor="end" font-size="11" fill="#334155">0</text>
+
+            <line x1="52" y1="156" x2="442" y2="156" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+            <text x="46" y="160" text-anchor="end" font-size="11" fill="#334155">10</text>
+
+            <line x1="52" y1="138" x2="442" y2="138" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+            <text x="46" y="142" text-anchor="end" font-size="11" fill="#334155">20</text>
+
+            <line x1="52" y1="120" x2="442" y2="120" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+            <text x="46" y="124" text-anchor="end" font-size="11" fill="#334155">30</text>
+
+            <line x1="52" y1="102" x2="442" y2="102" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+            <text x="46" y="106" text-anchor="end" font-size="11" fill="#334155">40</text>
+
+            <line x1="52" y1="84" x2="442" y2="84" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+            <text x="46" y="88" text-anchor="end" font-size="11" fill="#334155">50</text>
+
+            <line x1="52" y1="66" x2="442" y2="66" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+            <text x="46" y="70" text-anchor="end" font-size="11" fill="#334155">60</text>
+
+            <line x1="52" y1="48" x2="442" y2="48" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+            <text x="46" y="52" text-anchor="end" font-size="11" fill="#334155">70</text>
+
+            <line x1="52" y1="30" x2="442" y2="30" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+            <text x="46" y="34" text-anchor="end" font-size="11" fill="#334155">80</text>
+
+            <!-- ทำขนม: ชาย 35, หญิง 50 -->
+            <rect x="74" y="111" width="24" height="63" fill="#64748b"/>
+                       <rect x="100" y="84" width="24" height="90" fill="#a5b4fc"/>
+
+            <!-- ดนตรี: ชาย 55, หญิง 45 -->
+            <rect x="150" y="75" width="24" height="99" fill="#64748b"/>
+            <rect x="176" y="93" width="24" height="81" fill="#a5b4fc"/>
+
+            <!-- คณิตคิดสนุก: ชาย 60, หญิง 55 -->
+            <rect x="226" y="66" width="24" height="108" fill="#64748b"/>
+            <rect x="252" y="75" width="24" height="99" fill="#a5b4fc"/>
+
+            <!-- สิ่งประดิษฐ์: ชาย 50, หญิง 70 -->
+            <rect x="302" y="84" width="24" height="90" fill="#64748b"/>
+            <rect x="328" y="48" width="24" height="126" fill="#a5b4fc"/>
+
+            <!-- ศิลปะ: ชาย 50, หญิง 25 -->
+            <rect x="378" y="84" width="24" height="90" fill="#64748b"/>
+            <rect x="404" y="129" width="24" height="45" fill="#a5b4fc"/>
+
+            <!-- ป้ายแกน x -->
+            <text x="100" y="193" text-anchor="middle" font-size="11" fill="#0f172a">ทำขนม</text>
+            <text x="176" y="193" text-anchor="middle" font-size="11" fill="#0f172a">ดนตรี</text>
+            <text x="252" y="193" text-anchor="middle" font-size="11" fill="#0f172a">คณิตคิดสนุก</text>
+            <text x="328" y="193" text-anchor="middle" font-size="11" fill="#0f172a">สิ่งประดิษฐ์</text>
+            <text x="404" y="193" text-anchor="middle" font-size="11" fill="#0f172a">ศิลปะ</text>
+
+            <!-- คำอธิบายสี -->
+            <rect x="142" y="206" width="12" height="12" fill="#64748b"/>
+            <text x="159" y="216" font-size="11" fill="#334155">นักเรียนชาย</text>
+            <rect x="242" y="206" width="12" height="12" fill="#a5b4fc"/>
+            <text x="259" y="216" font-size="11" fill="#334155">นักเรียนหญิง</text>
+          </svg>
+        </div>`,
+    q18_svg: `
+        <div class="img-frame">
+          <svg viewBox="0 0 380 215" width="380" height="215" role="img" aria-label="เส้นขนาน AB และ CD">
+            <!-- เส้นขนาน AB และ CD -->
+            <line x1="48" y1="128" x2="292" y2="128" stroke="#0f172a" stroke-width="2"/>
+            <line x1="48" y1="186" x2="292" y2="186" stroke="#0f172a" stroke-width="2"/>
+            <!-- หัวลูกศรแสดงความขนาน -->
+            <path d="M 248 123 L 256 128 L 248 133" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+            <path d="M 248 181 L 256 186 L 248 191" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+
+            <!-- เส้นตัดรูปสามเหลี่ยม -->
+            <line x1="82" y1="186" x2="182" y2="24" stroke="#0f172a" stroke-width="2"/>
+            <line x1="258" y1="186" x2="182" y2="24" stroke="#0f172a" stroke-width="2"/>
+
+            <!-- ส่วนโค้งมุม 40°, 75° และ x -->
+            <path d="M 167 48 A 28 28 0 0 0 198 58" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+            <path d="M 106 186 A 24 24 0 0 0 96 164" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+            <path d="M 209 128 A 22 22 0 0 1 221 108" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+
+            <!-- ป้ายกำกับหมึกดำ -->
+            <text x="32" y="133" font-size="15" font-weight="700" fill="#0f172a">A</text>
+            <text x="302" y="133" font-size="15" font-weight="700" fill="#0f172a">B</text>
+            <text x="32" y="191" font-size="15" font-weight="700" fill="#0f172a">C</text>
+            <text x="302" y="191" font-size="15" font-weight="700" fill="#0f172a">D</text>
+            <text x="182" y="76" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">40°</text>
+            <text x="114" y="177" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">75°</text>
+            <text x="206" y="114" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">x</text>
+          </svg>
+        </div>`,
+      q19_svg: `
+        <div class="img-frame">
+          <svg viewBox="0 0 340 180" width="340" height="180" role="img" aria-label="แผนภูมิวงกลมนักดนตรี">
+            <circle cx="170" cy="90" r="70" fill="#eef2ff" stroke="#334155" stroke-width="2"/>
+            <line x1="170" y1="90" x2="170" y2="20" stroke="#334155" stroke-width="2"/>
+            <line x1="170" y1="90" x2="235" y2="110" stroke="#334155" stroke-width="2"/>
+            <line x1="170" y1="90" x2="115" y2="135" stroke="#334155" stroke-width="2"/>
+            <text x="208" y="65" font-size="13">ไวโอลิน 16 คน</text>
+            <text x="180" y="135" font-size="13">กีตาร์ 45%</text>
+            <text x="105" y="92" font-size="13">กลองชุด</text>
+          </svg>
+        </div>`
+    };
+
+    // =========================================================================
+    // 2. คลังข้อสอบ
+    // =========================================================================
+    const QUESTIONS = [
+      {
+        orig: 1,
+        cat: "จำนวนและค่าประจำหลัก",
+        text: "จากจำนวน 47,378,502 ค่าประจำหลักของเลข 3 เป็นกี่เท่าของค่าประจำหลักเลข 0",
+        choices: ["100 เท่า", "1,000 เท่า", "10,000 เท่า", "100,000 เท่า"],
+        answer: 2,
+        explanationHtml: "เลข 3 อยู่ในหลักแสน มีค่าประจำหลัก 100,000 ส่วนเลข 0 อยู่ในหลักสิบ มีค่าประจำหลัก 10 → 100,000 ÷ 10 = 10,000 เท่า"
+      },
+      {
+        orig: 2,
+        cat: "การบวก ลบ คูณ หารระคน",
+        text: "ผลลัพธ์ของ 4,500 + (96,000 − 72,000) × 15 มีค่าเท่าใด",
+        choices: ["360,500", "364,500", "365,500", "369,500"],
+        answer: 1,
+        explanationHtml: "ทำในวงเล็บก่อน 96,000 − 72,000 = 24,000 → คูณ 24,000 × 15 = 360,000 → บวก 4,500 + 360,000 = 364,500"
+      },
+      {
+        orig: 3,
+        cat: "โจทย์ปัญหาการหาร",
+        text: "ร้านเอขายโต๊ะตัวละ 750 บาท ได้เงิน 180,000 บาท ร้านบีขายโต๊ะชนิดเดียวกัน ได้เงิน 97,500 บาท ร้านเอขายโต๊ะได้มากกว่าร้านบีกี่ตัว",
+        choices: ["95 ตัว", "110 ตัว", "115 ตัว", "125 ตัว"],
+        answer: 1,
+        explanationHtml: "ร้านเอ: 180,000 ÷ 750 = 240 ตัว | ร้านบี: 97,500 ÷ 750 = 130 ตัว | ต่างกัน 240 − 130 = 110 ตัว"
+      },
+      {
+        orig: 4,
+        cat: "โจทย์ปัญหาเงินและมาตราส่วน",
+        text: "ร้านเครื่องเขียนติดราคาปากกาลูกลื่นสีน้ำเงินโหลละ 90 บาท และปากกาลูกลื่นสีแดงโหลละ 72 บาท ถ้าเด็กชายหอมกรุ่นต้องการซื้อปากกาลูกลื่นสีละ 4 ด้าม แล้วหอมกรุ่นต้องจ่ายเงินกี่บาท",
+        choices: ["54.00 บาท", "58.50 บาท", "63.00 บาท", "81.20 บาท"],
+        answer: 0,
+        explanationHtml: "1 โหล = 12 ด้าม | น้ำเงิน 4 ด้าม = (4/12)×90 = 30 บาท | แดง 4 ด้าม = (4/12)×72 = 24 บาท | รวม 30 + 24 = 54 บาท"
+      },
+      {
+        orig: 5,
+        cat: "อัตราส่วน",
+        text: "ในตะกร้าใบหนึ่งมีลูกบอลสีแดงและสีน้ำเงินในอัตราส่วน 3 : 5 ถ้าในตะกร้าใบนี้ มีลูกบอลทั้งหมด 40 ลูก จะมีลูกบอลสีน้ำเงินกี่ลูก",
+        choices: ["12 ลูก", "15 ลูก", "18 ลูก", "25 ลูก"],
+        answer: 3,
+        explanationHtml: "รวม 3 + 5 = 8 ส่วน = 40 ลูก → 1 ส่วน = 5 ลูก → สีน้ำเงิน 5 ส่วน = 25 ลูก"
+      },
+      {
+        orig: 6,
+        cat: "เศษส่วนและการเปรียบเทียบ",
+        text: "เลโอต้องการทราบน้ำหนักของผลไม้ 4 ชนิดซึ่งมีขนาดแตกต่างกัน โดยนำผลไม้ 4 ชนิดมาชั่งและบันทึกข้อมูลดังตาราง ถ้าเรียงน้ำหนักจากน้อยไปมาก ผลไม้ชนิดใดอยู่ในลำดับที่ 2",
+        diagram: "q6_table",
+        choices: ["ทุเรียน", "มะพร้าว", "แตงโม", "ขนุน"],
+        answer: 2,
+        explanationHtml: "มะพร้าว 8/9 (~0.89) < แตงโม 7/5 = 1 6/15 (1.40) < ขนุน 1 7/15 (~1.47) < ทุเรียน 2 1/3 (~2.33) → ลำดับที่ 2 คือ แตงโม"
+      },
+      {
+        orig: 7,
+        cat: "เศษส่วนของจำนวนนับ",
+        text: "คีรินซื้อคอมพิวเตอร์ราคา 26,000 บาท โดยต้องแบ่งชำระทั้งหมด 3 ครั้ง ครั้งแรกชำระ 2/5 ของราคา ครั้งที่สองชำระ 1/2 ของราคาที่เหลือ ครั้งที่สามต้องชำระส่วนที่เหลือกี่บาท",
+        choices: ["2,600 บาท", "7,800 บาท", "8,300 บาท", "15,600 บาท"],
+        answer: 1,
+        explanationHtml: "ครั้งแรก (2/5)×26,000 = 10,400 (เหลือ 15,600) | ครั้งที่สอง (1/2)×15,600 = 7,800 | ครั้งที่สาม 15,600 − 7,800 = 7,800 บาท"
+      },
+      {
+        orig: 8,
+        cat: "ร้อยละและกำไรขาดทุน",
+        text: "พ่อค้าปิดราคาขายโทรทัศน์เครื่องหนึ่งไว้สูงกว่าทุน 30% แต่เวลาขายลดให้ผู้ซื้อด้วยเงินสด 20% พ่อค้าขายสินค้าชิ้นนี้ราคาเงินสดจะได้กำไรหรือขาดทุนตรงกับข้อใด",
+        choices: ["เท่าทุนพอดี", "กำไร 10%", "ขาดทุน 4%", "กำไร 4%"],
+        answer: 3,
+        explanationHtml: "ทุน 100 → ติดราคา 130 → ลด 20% เหลือ 130 × 0.8 = 104 บาท → กำไร 4%"
+      },
+      {
+        orig: 9,
+        cat: "แบบรูปและความสัมพันธ์",
+        text: "ครูคนหนึ่งบันทึกจำนวนต้นกล้าที่ปลูกในแปลงทดลองดังตาราง ถ้าการเปลี่ยนแปลงยังคงเป็นแบบเดิม ในสัปดาห์ที่ 7 จะมีต้นกล้าชนิด A และชนิด B อย่างละกี่ต้น",
+        diagram: "q9_table",
+        choices: ["ชนิด A 47 ต้น ชนิด B 12 ต้น", "ชนิด A 47 ต้น ชนิด B 20 ต้น", "ชนิด A 54 ต้น ชนิด B 12 ต้น", "ชนิด A 54 ต้น ชนิด B 20 ต้น"],
+        answer: 0,
+        explanationHtml: "ชนิด A เพิ่มทีละ 7 → 40 + 7 = 47 ต้น | ชนิด B ลดทีละ 8 → 20 − 8 = 12 ต้น"
+      },
+      {
+        orig: 10,
+        cat: "เวลา",
+        text: "งานวัดแห่งหนึ่งเริ่มเปิดเวลา 18.30 น. และปิดเวลา 01.15 น. ของวันถัดไป งานวัดเปิดให้บริการทั้งหมดกี่ชั่วโมงกี่นาที",
+        choices: ["6 ชั่วโมง 45 นาที", "6 ชั่วโมง 55 นาที", "7 ชั่วโมง 45 นาที", "7 ชั่วโมง 55 นาที"],
+        answer: 0,
+        explanationHtml: "18.30 ถึง 24.00 = 5 ชม. 30 นาที | บวก 01.15 = 6 ชั่วโมง 45 นาที"
+      },
+      {
+        orig: 11,
+        cat: "ความยาวและการแปลงหน่วย",
+        text: "เด็กคนหนึ่งเดินออกกำลังกายวันจันทร์เดิน 1,250 เมตร วันอังคารเดินมากกว่าวันจันทร์ 350 เมตร วันพุธเดินน้อยกว่าอังคาร 200 เมตร เด็กคนนี้เดินออกกำลังกายรวม 3 วันเป็นระยะทางกี่กิโลเมตร",
+        choices: ["3.85 กิโลเมตร", "4.05 กิโลเมตร", "4.25 กิโลเมตร", "4.60 กิโลเมตร"],
+        answer: 2,
+        explanationHtml: "จันทร์ 1,250 + อังคาร 1,600 + พุธ 1,400 = 4,250 เมตร = 4.25 กิโลเมตร"
+      },
+      {
+        orig: 12,
+        cat: "น้ำหนักและสมการ",
+        text: "ถุงแป้ง 3 ถุง มีน้ำหนักรวมกัน 7 กิโลกรัม โดยถุงที่ 1 และถุงที่ 2 หนักเท่ากัน และถุงที่ 3 หนักกว่าถุงที่ 1 อยู่ 400 กรัม ถุงที่ 1 หนักกี่กิโลกรัมกี่กรัม",
+        choices: ["2 กิโลกรัม", "2 กิโลกรัม 200 กรัม", "2 กิโลกรัม 400 กรัม", "2 กิโลกรัม 600 กรัม"],
+        answer: 1,
+        explanationHtml: "7,000 − 400 = 6,600 กรัม → 6,600 ÷ 3 = 2,200 กรัม = 2 กิโลกรัม 200 กรัม"
+      },
+      {
+        orig: 13,
+        cat: "ปริมาตรและความจุ",
+        text: "ภาชนะใบหนึ่งมีความจุ 2 ลิตร ครูเทน้ำจากภาชนะใส่แก้วขนาด 250 มิลลิลิตร จนหมดพอดี ครูจะเทน้ำได้มากที่สุดกี่แก้ว",
+        choices: ["6 แก้ว", "7 แก้ว", "8 แก้ว", "9 แก้ว"],
+        answer: 2,
+        explanationHtml: "2 ลิตร = 2,000 มิลลิลิตร → 2,000 ÷ 250 = 8 แก้ว"
+      },
+      {
+        orig: 14,
+        cat: "เรขาคณิต ความยาวรอบรูป",
+        text: "โบนัสทำแผ่นกระดาษรูปสี่เหลี่ยมผืนผ้ายาว 12 นิ้ว กว้าง 9 นิ้ว จำนวน 3 แผ่น มาประกอบเป็นรูปแปดเหลี่ยม ABCDEFGH ดังรูป มีความยาวรอบรูปกี่นิ้ว",
+        diagram: "q14_svg",
+        choices: ["90 นิ้ว", "100 นิ้ว", "102 นิ้ว", "105 นิ้ว"],
+        answer: 0,
+        explanationHtml: "อ้างอิงเฉลยในเอกสารตรวจ: ผลรวมความยาวรอบรูปแปดเหลี่ยม = 90 นิ้ว"
+      },
+      {
+        orig: 15,
+        cat: "ปริมาตรทรงสี่เหลี่ยมมุมฉาก",
+        text: "ถังสี่เหลี่ยมมุมฉากใบหนึ่งกว้าง 5 นิ้ว ยาว 6 นิ้ว และสูง 10 นิ้ว มีน้ำอยู่ในถังโดยระดับน้ำในถังสูง 3 นิ้ว ถ้าเติมน้ำลงในถังจนเต็มความจุ ปริมาตรของน้ำที่เติมลงไปมีค่าเท่ากับข้อใด",
+        choices: ["90 ลูกบาศก์นิ้ว", "180 ลูกบาศก์นิ้ว", "210 ลูกบาศก์นิ้ว", "300 ลูกบาศก์นิ้ว"],
+        answer: 2,
+        explanationHtml: "ความสูงที่เติม = 10 − 3 = 7 นิ้ว → ปริมาตร = 5 × 6 × 7 = 210 ลูกบาศก์นิ้ว"
+      },
+      {
+        orig: 16,
+        cat: "พื้นที่รูปเรขาคณิต",
+        text: "จากรูปกำหนดให้ พื้นที่แรเงาคิดเป็นกี่ตารางเซนติเมตร (กำหนด π = 22/7)",
+        diagram: "q16_svg",
+        choices: ["154 ตารางเซนติเมตร", "322 ตารางเซนติเมตร", "399 ตารางเซนติเมตร", "476 ตารางเซนติเมตร"],
+        answer: 1,
+        explanationHtml: "สี่เหลี่ยม = 14 × 34 = 476 | วงกลม (r = 7) = (22/7)×7×7 = 154 | แรเงา = 476 − 154 = 322 ตารางเซนติเมตร"
+      },
+      {
+        orig: 17,
+        cat: "การนำเสนอข้อมูล",
+        text: "แผนภูมิแสดงจำนวนนักเรียนที่เป็นสมาชิกในชมรมของโรงเรียนแห่งหนึ่ง ปีการศึกษา 2568 ชมรมใดมีจำนวนนักเรียนชายแตกต่างจากนักเรียนหญิง 10 คน",
+        diagram: "q17_svg",
+        choices: ["ทำขนม", "ดนตรี", "คณิตคิดสนุก", "สิ่งประดิษฐ์"],
+        answer: 1,
+        explanationHtml: "ชมรมดนตรีมีนักเรียนชาย 55 คน และนักเรียนหญิง 45 คน ต่างกัน 10 คน"
+      },
+      {
+        orig: 18,
+        cat: "เส้นขนานและมุม",
+        text: "จากรูปกำหนดให้ AB // CD จงหาว่า x มีขนาดกี่องศา",
+        diagram: "q18_svg",
+        choices: ["35 องศา", "40 องศา", "65 องศา", "70 องศา"],
+        answer: 2,
+        explanationHtml: "มุมภายในสามเหลี่ยม = 180° − 40° − 75° = 65° → มุมภายในและมุมภายนอกข้างเดียวกันเท่ากัน x = 65°"
+      },
+      {
+        orig: 19,
+        cat: "แผนภูมิวงกลมและร้อยละ",
+        text: "นักดนตรี 80 คน เลือกเล่นเครื่องดนตรี 3 ประเภท ได้แก่ กีตาร์ ไวโอลิน และกลองชุด นักดนตรีที่เลือกเล่นกลองชุดคิดเป็นร้อยละเท่าใดของนักดนตรีทั้งหมด",
+        diagram: "q19_svg",
+        choices: ["ร้อยละ 19", "ร้อยละ 25", "ร้อยละ 30", "ร้อยละ 35"],
+        answer: 3,
+        explanationHtml: "กีตาร์ 45% ของ 80 = 36 คน | กลองชุด = 80 − 16 − 36 = 28 คน | (28/80)×100 = 35%"
+      },
+      {
+        orig: 20,
+        cat: "ความยาวรอบรูปและพื้นที่",
+        text: "รูปสี่เหลี่ยมผืนผ้ารูปหนึ่งมีความกว้างยาว 7 นิ้ว ถ้ารูปสี่เหลี่ยมผืนผ้ารูปนี้มีเส้นรอบรูปยาว 38 นิ้ว แล้วรูปสี่เหลี่ยมผืนผ้ารูปนี้มีพื้นที่ตรงกับข้อใด",
+        choices: ["45 ตารางนิ้ว", "56 ตารางนิ้ว", "72 ตารางนิ้ว", "84 ตารางนิ้ว"],
+        answer: 3,
+        explanationHtml: "กว้าง + ยาว = 38 ÷ 2 = 19 → ยาว = 19 − 7 = 12 นิ้ว → พื้นที่ = 7 × 12 = 84 ตารางนิ้ว"
+      }
+    ];
+
+    // =========================================================================
+    // 3. ระบบควบคุมเกม จับเวลา เสียงเอฟเฟกต์ และเสียงอ่านเฉลย (TTS)
+    // =========================================================================
+    const state = {
+      mode: "practice",
+      selectedCount: QUESTIONS.length,
+      shuffle: false,
+      tvMode: false,
+      ttsEnabled: true,
+      sfxEnabled: true,
+      sessionQuestions: [],
+      answers: [],
+      flags: [],
+      currentIndex: 0,
+      timerSeconds: 0,
+      timerId: null,
+      examTotalSeconds: 0,
+      startTimeMs: 0,
+      finished: false
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function renderCountPills() {
+      const n = QUESTIONS.length;
+      state.selectedCount = n;
+      $("headerSub").textContent = `แบบทดสอบ (${n} ข้อ)`;
+      $("examModeDesc").textContent = `จับเวลาถอยหลัง ${n * 2} นาที ไม่เฉลยระหว่างทำ กดส่งคำตอบเมื่อครบแล้วดูสรุปคะแนนทั้งหมด`;
+      const options = [n];
+      if (n >= 40) options.push(20, 10);
+      else if (n >= 20) options.push(10);
+      else if (n >= 4) options.push(Math.max(2, Math.floor(n / 2)));
+
+      const container = $("countPills");
+      container.innerHTML = "";
+      options.forEach((cnt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "count-pill" + (cnt === state.selectedCount ? " selected" : "");
+        btn.textContent = idx === 0 ? `ทั้งหมด ${cnt} ข้อ` : `สุ่ม ${cnt} ข้อ`;
+        btn.addEventListener("click", () => {
+          state.selectedCount = cnt;
+          container.querySelectorAll(".count-pill").forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    let audioCtx = null;
+    function playSfx(isCorrect) {
+      if (!state.sfxEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (isCorrect) {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.09);
+          osc.frequency.setValueAtTime(783.99, now + 0.18);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+          osc.start(now);
+          osc.stop(now + 0.43);
+        } else {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.setValueAtTime(185, now + 0.13);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        }
+      } catch (e) {}
+    }
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function cleanForSpeech(str) {
+      if (!str) return "";
+      return str
+        .replace(/<br\s*\/?>/gi, ", ")
+        .replace(/<[^>]+>/g, " ")
+        .replace(/•/g, ", ")
+        .replace(/\|/g, ", ")
+        .replace(/→/g, " ไป ")
+        .replace(/\(\+\s*,\s*\+\)/g, " ต่างฝ่ายต่างได้ประโยชน์ ")
+        .replace(/\(\+\s*,\s*0\)/g, " ฝ่ายหนึ่งได้ประโยชน์ อีกฝ่ายไม่ได้และไม่เสียประโยชน์ ")
+        .replace(/\(\+\s*,\s*-\)/g, " ฝ่ายหนึ่งได้ประโยชน์ อีกฝ่ายเสียประโยชน์ ")
+        .replace(/g\/cm³/g, " กรัมต่อลูกบาศก์เซนติเมตร ")
+        .replace(/°C/g, " องศาเซลเซียส ")
+        .replace(/ΣF/g, " แรงลัพธ์ ")
+        .replace(/</g, " น้อยกว่า ")
+        .replace(/\*/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) return;
+      stopSpeech();
+      const utter = new SpeechSynthesisUtterance(cleanForSpeech(text));
+      utter.lang = "th-TH";
+      utter.rate = 0.98;
+      const voices = window.speechSynthesis.getVoices();
+      const thVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes("th"));
+      if (thVoice) utter.voice = thVoice;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = String(Math.floor(s / 60)).padStart(2, "0");
+      const r = String(s % 60).padStart(2, "0");
+      return `${m}:${r}`;
+    }
+
+    function startTimer() {
+      stopTimer();
+      state.startTimeMs = Date.now();
+      if (state.mode === "exam") {
+        state.examTotalSeconds = state.sessionQuestions.length * 120;
+        state.timerSeconds = state.examTotalSeconds;
+        $("timerPill").textContent = `⏱️ ${formatTime(state.timerSeconds)}`;
+        state.timerId = setInterval(() => {
+          state.timerSeconds--;
+          $("timerPill").textContent = `⏱️ ${formatTime(state.timerSeconds)}`;
+          $("timerPill").classList.toggle("warn", state.timerSeconds <= 60);
+          if (state.timerSeconds <= 0) finishQuiz();
+        }, 1000);
+      } else {
+        state.timerSeconds = 0;
+        $("timerPill").classList.remove("warn");
+        $("timerPill").textContent = "⏱️ 00:00";
+        state.timerId = setInterval(() => {
+          state.timerSeconds++;
+          $("timerPill").textContent = `⏱️ ${formatTime(state.timerSeconds)}`;
+        }, 1000);
+      }
+    }
+
+    function stopTimer() {
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startQuiz() {
+      if (!QUESTIONS.length) {
+        alert("ยังไม่มีข้อสอบใน QUESTIONS กรุณาเพิ่มข้อสอบก่อนเริ่มทำครับ");
+        return;
+      }
+      stopSpeech();
+      let pool = [...QUESTIONS];
+      const count = state.selectedCount > 0 ? Math.min(state.selectedCount, pool.length) : pool.length;
+      if (state.shuffle || count < QUESTIONS.length) {
+        pool = shuffleArray(pool);
+      }
+      state.sessionQuestions = pool.slice(0, count).map((q, qIdx) => {
+        const rawChoices = q.choices || q.options || [];
+        const mapped = rawChoices.map((text, idx) => ({
+          text,
+          isCorrect: idx === q.answer
+        }));
+        const shuffled = shuffleArray(mapped);
+        const exp = q.explanationHtml ?? q.explanation ?? "";
+        return {
+          ...q,
+          orig: q.orig ?? (qIdx + 1),
+          cat: q.cat ?? "ทั่วไป",
+          diagram: q.diagram ?? q.media ?? "",
+          choices: shuffled.map(item => item.text),
+          answer: shuffled.findIndex(item => item.isCorrect),
+          explanationHtml: exp,
+          tts: q.tts ?? exp
+        };
+      });
+      state.answers = new Array(state.sessionQuestions.length).fill(null);
+      state.flags = new Array(state.sessionQuestions.length).fill(false);
+      state.currentIndex = 0;
+      state.finished = false;
+
+      $("startScreen").classList.add("hidden");
+      $("resultScreen").classList.add("hidden");
+      $("quizScreen").classList.remove("hidden");
+
+      $("modeChip").textContent = state.mode === "practice" ? "ฝึกฝน" : "สอบเสมือนจริง";
+      $("scorePill").classList.toggle("hidden", state.mode === "exam");
+
+      startTimer();
+      renderQuestion();
+    }
+
+    function countCorrect() {
+      return state.sessionQuestions.reduce((acc, q, i) => acc + (state.answers[i] === q.answer ? 1 : 0), 0);
+    }
+
+    function renderQuestion() {
+      const q = state.sessionQuestions[state.currentIndex];
+      const total = state.sessionQuestions.length;
+      const userAns = state.answers[state.currentIndex];
+      const isPracticeAnswered = state.mode === "practice" && userAns !== null;
+
+      $("progressLabel").textContent = `ข้อ ${state.currentIndex + 1} / ${total}`;
+      $("progressFill").style.width = `${((state.currentIndex + 1) / total) * 100}%`;
+      $("scorePill").textContent = `ถูก ${countCorrect()}`;
+
+      $("qOrigTag").textContent = `ข้อต้นฉบับ #${q.orig}`;
+      $("qCatTag").textContent = q.cat;
+
+      $("flagBtn").classList.toggle("flagged", state.flags[state.currentIndex]);
+      $("flagBtn").textContent = state.flags[state.currentIndex] ? "🚩 ปักหมุดแล้ว" : "🚩 ปักหมุด";
+
+      $("qText").textContent = q.text;
+      $("qDiagram").innerHTML = q.diagram ? (DIAGRAMS[q.diagram] || "") : "";
+
+      if (q.subprompt) {
+        $("qSubprompt").textContent = q.subprompt;
+        $("qSubprompt").classList.remove("hidden");
+      } else {
+        $("qSubprompt").classList.add("hidden");
+      }
+
+      const grid = $("choicesGrid");
+      grid.innerHTML = "";
+      q.choices.forEach((choiceText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-btn";
+
+        let mark = "";
+        if (state.mode === "practice" && isPracticeAnswered) {
+          btn.disabled = true;
+          if (idx === q.answer) {
+            btn.classList.add("correct");
+            mark = "✅";
+          } else if (idx === userAns && userAns !== q.answer) {
+            btn.classList.add("wrong");
+            mark = "✖";
+          } else {
+            btn.classList.add("dimmed");
+          }
+        } else if (state.mode === "exam" && userAns === idx) {
+          btn.classList.add("selected");
+        }
+
+        btn.innerHTML = `
+          <span class="choice-num">${idx + 1}</span>
+          <span class="choice-text">${choiceText}</span>
+          <span class="choice-mark">${mark}</span>
+        `;
+
+        btn.addEventListener("click", () => selectChoice(idx));
+        grid.appendChild(btn);
+      });
+
+      const fb = $("feedbackBox");
+      if (isPracticeAnswered) {
+        const isCorrect = userAns === q.answer;
+        fb.classList.remove("hidden");
+        fb.classList.toggle("is-wrong", !isCorrect);
+        $("feedbackTitle").textContent = isCorrect
+          ? "🎉 เก่งมาก คุณตอบถูก!"
+          : `💡 รอบหน้าค่อยตอบใหม่ รอบนี้ผิด คำตอบที่ถูกคือข้อ ${q.answer + 1} (${q.choices[q.answer]})`;
+        $("feedbackBody").innerHTML = q.explanationHtml;
+      } else {
+        fb.classList.add("hidden");
+      }
+
+      $("prevBtn").disabled = state.currentIndex === 0;
+      $("nextBtn").textContent = state.currentIndex === total - 1 ? "สรุปผลคะแนน 🏁" : "ข้อถัดไป →";
+    }
+
+    function selectChoice(idx) {
+      const q = state.sessionQuestions[state.currentIndex];
+      if (state.mode === "practice") {
+        if (state.answers[state.currentIndex] !== null) return;
+        state.answers[state.currentIndex] = idx;
+        const isCorrect = idx === q.answer;
+        playSfx(isCorrect);
+        renderQuestion();
+        if (state.ttsEnabled) {
+          const prefix = isCorrect ? "เก่งมาก คุณตอบถูก! " : "รอบนี้ยังผิดครับ ";
+          speakText(prefix + q.tts);
+        }
+      } else {
+        state.answers[state.currentIndex] = idx;
+        renderQuestion();
+      }
+    }
+
+    function requestFinish() {
+      const total = state.sessionQuestions.length;
+      const unanswered = state.answers.filter(a => a === null).length;
+      const answered = total - unanswered;
+      $("confirmDesc").textContent = unanswered > 0
+        ? `คุณตอบแล้ว ${answered} จาก ${total} ข้อ (เหลือยังไม่ได้ตอบ ${unanswered} ข้อ) ต้องการส่งคำตอบเลยหรือไม่?`
+        : `ตอบครบทั้ง ${total} ข้อแล้ว! พร้อมดูคะแนนและเฉลยละเอียดไหม?`;
+      $("confirmModal").classList.remove("hidden");
+    }
+
+    let currentRevFilter = "all";
+
+    function renderReviewCards() {
+      const reviewList = $("reviewList");
+      reviewList.innerHTML = "";
+      const items = state.sessionQuestions.map((q, i) => ({ q, i })).filter(({ q, i }) => {
+        const ua = state.answers[i];
+        if (currentRevFilter === "correct") return ua === q.answer;
+        if (currentRevFilter === "wrong") return ua !== q.answer;
+        if (currentRevFilter === "flagged") return Boolean(state.flags[i]);
+        return true;
+      });
+      if (!items.length) {
+        reviewList.innerHTML = '<div class="rev-card" style="text-align:center;color:#64748b;font-weight:600;">ไม่มีข้อสอบในหมวดตัวกรองนี้</div>';
+        return;
+      }
+      items.forEach(({ q, i }) => {
+        const ua = state.answers[i];
+        const isCorrect = ua === q.answer;
+        const isSkip = ua === null;
+        const card = document.createElement("div");
+        card.className = "rev-card " + (isCorrect ? "ok" : isSkip ? "" : "bad");
+        const statusBadge = isCorrect
+          ? '<span class="rev-badge ok">✅ ตอบถูก</span>'
+          : isSkip
+          ? '<span class="rev-badge skip">⚪ ไม่ได้ตอบ</span>'
+          : '<span class="rev-badge bad">❌ ตอบผิด</span>';
+        const optsHtml = q.choices.map((txt, oi) => {
+          let cls = "rev-opt", tag = "";
+          if (oi === q.answer) { cls += " ans"; tag = '<span class="rev-tag">เฉลยที่ถูก ✓</span>'; }
+          else if (oi === ua) { cls += " picked-bad"; tag = '<span class="rev-tag">ที่เลือก</span>'; }
+          return `<div class="${cls}"><strong>${oi + 1}.</strong><span style="flex:1;">${txt}</span>${tag}</div>`;
+        }).join("");
+        card.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <strong style="color:#4338ca;">ข้อ ${i + 1}</strong>
+              <span class="rev-badge cat">${q.cat}</span>
+              ${state.flags[i] ? '<span>🚩</span>' : ''}
+            </div>
+            ${statusBadge}
+          </div>
+          <div style="font-weight:700;font-size:15.5px;margin-bottom:10px;color:#0f172a;">${q.text.replace(/\n/g, "<br>")}</div>
+          ${q.diagram && DIAGRAMS[q.diagram] ? `<div class="q-media" style="margin-bottom:10px;">${DIAGRAMS[q.diagram]}</div>` : ''}
+          ${q.subprompt ? `<div style="font-weight:600;font-size:14.5px;margin-bottom:8px;color:#334155;">${q.subprompt}</div>` : ''}
+          <div style="margin-bottom:8px;">${optsHtml}</div>
+          <div class="rev-exp">
+            <div class="rev-exp-head">
+              <span>💡 เหตุผลและคำอธิบาย</span>
+              <button type="button" class="tts-btn review-tts" style="background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:4px 10px;font-size:12.5px;cursor:pointer;">🔊 ฟังเฉลย</button>
+            </div>
+            <div>${q.explanationHtml}</div>
+          </div>
+        `;
+        card.querySelector(".review-tts").addEventListener("click", () => speakText(q.tts));
+        reviewList.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll(".rev-filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentRevFilter = btn.dataset.filter;
+        document.querySelectorAll(".rev-filter-btn").forEach(b => b.classList.toggle("active", b === btn));
+        renderReviewCards();
+      });
+    });
+
+    function finishQuiz() {
+      $("confirmModal").classList.add("hidden");
+      stopTimer();
+      stopSpeech();
+      state.finished = true;
+      const total = state.sessionQuestions.length;
+      const elapsedSec = Math.round((Date.now() - state.startTimeMs) / 1000);
+      let correct = 0, wrong = 0, skip = 0;
+      state.sessionQuestions.forEach((q, i) => {
+        const ua = state.answers[i];
+        if (ua === null) skip++;
+        else if (ua === q.answer) correct++;
+        else wrong++;
+      });
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+      let emoji = "🌟", title = "ยอดเยี่ยมมาก!", sub = "ความเข้าใจแน่นมาก พร้อมลุยสนามสอบจริงแล้ว!";
+      if (pct >= 85) { emoji = "🏆"; title = "สุดยอดเกียรตินิยม!"; sub = "ทำคะแนนได้สูงมาก เก่งจริง ๆ เลย!"; }
+      else if (pct >= 70) { emoji = "🎉"; title = "เก่งมาก! ผ่านเกณฑ์สบาย ๆ"; sub = "ทบทวนข้อที่พลาดอีกนิดเดียว เต็มแน่นอน!"; }
+      else if (pct >= 50) { emoji = "💪"; title = "ดีแล้ว! มาฝึกเพิ่มกันอีกนิด"; sub = "ลองอ่านเฉลยข้อที่ผิดด้านล่าง จะเข้าใจเร็วขึ้นมากเลย"; }
+      else { emoji = "🌱"; title = "เริ่มต้นได้ดี สู้ ๆ นะ!"; sub = "ลองดูเฉลยทีละข้อแล้วกลับมาเล่นรอบใหม่ได้เลย"; }
+      $("resultEmoji").textContent = emoji;
+      $("resultTitle").textContent = title;
+      $("resultMsg").textContent = sub;
+      $("resScoreNum").textContent = correct;
+      $("resScoreDen").textContent = `/ ${total}`;
+      $("resScorePct").textContent = `${pct}%`;
+      $("resCorrect").textContent = correct;
+      $("resWrong").textContent = wrong;
+      $("resSkip").textContent = skip;
+      $("resTime").textContent = formatTime(elapsedSec);
+      if ($("retryWrongBtn")) $("retryWrongBtn").classList.toggle("hidden", wrong + skip === 0);
+      currentRevFilter = "all";
+      document.querySelectorAll(".rev-filter-btn").forEach(b => b.classList.toggle("active", b.dataset.filter === "all"));
+      renderReviewCards();
+      $("quizScreen").classList.add("hidden");
+      $("resultScreen").classList.remove("hidden");
+    }
+
+    function openMap() {
+      const grid = $("mapGrid");
+      grid.innerHTML = "";
+      state.sessionQuestions.forEach((q, i) => {
+        const cell = document.createElement("button");
+        cell.type = "button";
+        cell.className = "map-cell";
+        cell.textContent = i + 1;
+        if (i === state.currentIndex) cell.classList.add("current");
+        if (state.flags[i]) cell.classList.add("flagged");
+        const ua = state.answers[i];
+        if (ua !== null) {
+          if (state.mode === "practice") cell.classList.add(ua === q.answer ? "ok" : "bad");
+          else cell.classList.add("ans");
+        }
+        cell.addEventListener("click", () => {
+          stopSpeech();
+          state.currentIndex = i;
+          $("mapModal").classList.add("hidden");
+          renderQuestion();
+        });
+        grid.appendChild(cell);
+      });
+      $("mapModal").classList.remove("hidden");
+    }
+
+    // Event Bindings
+    document.querySelectorAll(".mode-card").forEach(card => {
+      card.addEventListener("click", () => {
+        state.mode = card.dataset.mode;
+        document.querySelectorAll(".mode-card").forEach(c => c.classList.remove("selected"));
+        card.classList.add("selected");
+      });
+    });
+
+    $("shuffleCheck").addEventListener("change", (e) => { state.shuffle = e.target.checked; });
+
+    $("tvModeBtn").addEventListener("click", () => {
+      state.tvMode = !state.tvMode;
+      document.body.classList.toggle("tv-mode", state.tvMode);
+      $("tvModeBtn").classList.toggle("tv-active-btn", state.tvMode);
+      $("tvModeBtn").textContent = `🖥️ โหมดจอทีวี: ${state.tvMode ? "เปิด" : "ปิด"}`;
+    });
+
+    $("ttsToggleBtn").addEventListener("click", () => {
+      state.ttsEnabled = !state.ttsEnabled;
+      $("ttsToggleBtn").classList.toggle("active-off", !state.ttsEnabled);
+      $("ttsToggleBtn").textContent = `🗣️ อ่านเฉลย: ${state.ttsEnabled ? "เปิด" : "ปิด"}`;
+      if (!state.ttsEnabled) stopSpeech();
+    });
+
+    $("sfxToggleBtn").addEventListener("click", () => {
+      state.sfxEnabled = !state.sfxEnabled;
+      $("sfxToggleBtn").classList.toggle("active-off", !state.sfxEnabled);
+      $("sfxToggleBtn").textContent = state.sfxEnabled ? "🔊 เปิดเสียง" : "🔇 ปิดเสียง";
+    });
+
+    $("startBtn").addEventListener("click", startQuiz);
+    $("flagBtn").addEventListener("click", () => {
+      state.flags[state.currentIndex] = !state.flags[state.currentIndex];
+      renderQuestion();
+    });
+    $("prevBtn").addEventListener("click", () => {
+      if (state.currentIndex > 0) {
+        stopSpeech();
+        state.currentIndex--;
+        renderQuestion();
+      }
+    });
+    $("nextBtn").addEventListener("click", () => {
+      stopSpeech();
+      if (state.currentIndex < state.sessionQuestions.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+      } else {
+        requestFinish();
+      }
+    });
+    $("finishBtn").addEventListener("click", requestFinish);
+    $("cancelSubmitBtn").addEventListener("click", () => $("confirmModal").classList.add("hidden"));
+    $("confirmSubmitBtn").addEventListener("click", finishQuiz);
+
+    $("playTtsBtn").addEventListener("click", () => {
+      speakText(state.sessionQuestions[state.currentIndex].tts);
+    });
+    $("stopTtsBtn").addEventListener("click", stopSpeech);
+
+    $("mapBtn").addEventListener("click", openMap);
+    $("closeMapBtn").addEventListener("click", () => $("mapModal").classList.add("hidden"));
+    $("mapModal").addEventListener("click", (e) => { if (e.target === $("mapModal")) $("mapModal").classList.add("hidden"); });
+
+    $("retryBtn").addEventListener("click", startQuiz);
+    $("retryWrongBtn").addEventListener("click", () => {
+      const wrongPool = state.sessionQuestions.filter((q, i) => state.answers[i] !== q.answer);
+      if (!wrongPool.length) return;
+      stopSpeech();
+      state.mode = "practice";
+      state.sessionQuestions = wrongPool;
+      state.answers = new Array(wrongPool.length).fill(null);
+      state.flags = new Array(wrongPool.length).fill(false);
+      state.currentIndex = 0;
+      state.finished = false;
+      $("startScreen").classList.add("hidden");
+      $("resultScreen").classList.add("hidden");
+      $("quizScreen").classList.remove("hidden");
+      $("modeChip").textContent = "ฝึกฝน (แก้ข้อผิด)";
+      $("scorePill").classList.remove("hidden");
+      startTimer();
+      renderQuestion();
+    });
+    $("backStartBtn").addEventListener("click", () => {
+      stopTimer();
+      stopSpeech();
+      $("resultScreen").classList.add("hidden");
+      $("quizScreen").classList.add("hidden");
+      $("startScreen").classList.remove("hidden");
+    });
+
+    // Keyboard shortcuts: 1-4 select, Enter next, ArrowLeft/Right navigate
+    document.addEventListener("keydown", (e) => {
+      if ($("quizScreen").classList.contains("hidden")) return;
+      if (!$("mapModal").classList.contains("hidden") || !$("confirmModal").classList.contains("hidden")) return;
+      if (e.key >= "1" && e.key <= "4") {
+        selectChoice(parseInt(e.key, 10) - 1);
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        $("nextBtn").click();
+      } else if (e.key === "ArrowLeft") {
+        $("prevBtn").click();
+      } else if (e.key === "ArrowRight") {
+        $("nextBtn").click();
+      }
+    });
+
+    // Init
+    if ("speechSynthesis" in window) window.speechSynthesis.getVoices();
+    renderCountPills();
+
+    /* ===== แถบเลือกข้อแบบปุ่มตัวเลข ===== */
+    (function() {
+      var STYLE_ID = 'qbar-style';
+      var BAR_ID = 'qbar-strip';
+      var isBuilding = false;
+      var obsTimer = null;
+
+      function injectStyle() {
+        if (document.getElementById(STYLE_ID)) return;
+        var style = document.createElement('style');
+        style.id = STYLE_ID;
+        style.textContent =
+          '#qp-fab { display: none !important; }' +
+          '#' + BAR_ID + ' { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:10px 4px 14px; margin:8px 0 12px; border-bottom:1px solid #e2e8f0; }' +
+          '.qbar-btn { min-width:42px; height:36px; padding:0 10px; border-radius:10px; border:1.5px solid #cbd5e1; background:#ffffff; color:#1e293b; font-family:inherit; font-size:14px; font-weight:700; cursor:pointer; line-height:1; }' +
+          '.qbar-btn:hover { border-color:#6366f1; background:#f8fafc; }' +
+          '.qbar-btn:focus { outline:3px solid #4f46e5; outline-offset:2px; }' +
+          '.qbar-btn.is-current { border-color:#4f46e5; box-shadow:0 0 0 3px rgba(79,70,229,.14); color:#3730a3; }' +
+          '.qbar-btn.is-correct { border-color:#16a34a; background:#f0fdf4; color:#15803d; }' +
+          '.qbar-btn.is-wrong { border-color:#ef4444; background:#fef2f2; color:#dc2626; }' +
+          '.qbar-btn.is-answered { border-color:#818cf8; background:#eef2ff; color:#3730a3; }' +
+          '.qbar-btn.is-flagged::after { content:"•"; color:#dc2626; margin-left:3px; }';
+        document.head.appendChild(style);
+      }
+
+      function jumpToIndex(targetIdx) {
+        if (!state.sessionQuestions || !state.sessionQuestions.length) return;
+        if (targetIdx < 0 || targetIdx >= state.sessionQuestions.length) return;
+        stopSpeech();
+        state.currentIndex = targetIdx;
+        renderQuestion();
+        syncCurrent();
+      }
+
+      function syncCurrent() {
+        var bar = document.getElementById(BAR_ID);
+        if (!bar || !state.sessionQuestions) return;
+        var btns = bar.querySelectorAll('.qbar-btn');
+        for (var i = 0; i < btns.length; i++) {
+          var b = btns[i];
+          var idx = parseInt(b.getAttribute('data-idx'), 10);
+          var q = state.sessionQuestions[idx];
+          var ua = state.answers[idx];
+
+          b.classList.toggle('is-current', idx === state.currentIndex);
+          b.classList.remove('is-correct', 'is-wrong', 'is-answered');
+          if (ua !== null && ua !== undefined) {
+            if (state.mode === 'practice') {
+              b.classList.add(ua === q.answer ? 'is-correct' : 'is-wrong');
+            } else {
+              b.classList.add('is-answered');
+            }
+          }
+          b.classList.toggle('is-flagged', Boolean(state.flags[idx]));
+        }
+      }
+
+      function buildBar() {
+        if (isBuilding) return;
+        isBuilding = true;
+        try {
+          var quizScreen = document.getElementById('quizScreen');
+          if (!quizScreen || quizScreen.classList.contains('hidden')) return;
+          if (!state.sessionQuestions || !state.sessionQuestions.length) return;
+
+          injectStyle();
+
+          var bar = document.getElementById(BAR_ID);
+          if (!bar) {
+            bar = document.createElement('div');
+            bar.id = BAR_ID;
+            bar.setAttribute('role', 'navigation');
+            bar.setAttribute('aria-label', 'เลือกข้อสอบ');
+            var anchor = quizScreen.querySelector('.status-bar') || quizScreen.firstElementChild;
+            if (anchor && anchor.parentNode) {
+              anchor.parentNode.insertBefore(bar, anchor);
+            } else {
+              quizScreen.insertBefore(bar, quizScreen.firstChild);
+            }
+          }
+
+          if (bar.childElementCount !== state.sessionQuestions.length) {
+            bar.innerHTML = '';
+            for (var i = 0; i < state.sessionQuestions.length; i++) {
+              (function(idx) {
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'qbar-btn';
+                btn.setAttribute('data-idx', String(idx));
+                btn.textContent = String(idx + 1);
+                btn.addEventListener('click', function() {
+                  jumpToIndex(idx);
+                });
+                bar.appendChild(btn);
+              })(i);
+            }
+          }
+          syncCurrent();
+        } finally {
+          isBuilding = false;
+        }
+      }
+
+      var quizScreen = document.getElementById('quizScreen');
+      if (quizScreen && typeof MutationObserver !== 'undefined') {
+        var obs = new MutationObserver(function() {
+          clearTimeout(obsTimer);
+          obsTimer = setTimeout(buildBar, 80);
+        });
+        obs.observe(quizScreen, { attributes: true, attributeFilter: ['class'] });
+      }
+
+      document.addEventListener('click', function(e) {
+        var el = e.target;
+        while (el && el !== document) {
+          if (el.id === 'nextBtn' || el.id === 'prevBtn' || el.id === 'flagBtn' || (el.classList && (el.classList.contains('choice-btn') || el.classList.contains('map-cell')))) {
+            setTimeout(syncCurrent, 40);
+            break;
+          }
+          el = el.parentNode;
+        }
+      }, false);
+
+      var startBtn = document.getElementById('startBtn');
+      if (startBtn) {
+        startBtn.addEventListener('click', function() {
+          setTimeout(buildBar, 60);
+        });
+      }
+
+      setTimeout(buildBar, 120);
+    })();
+  </script>
+</body>
+</html>
