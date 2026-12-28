@@ -1,0 +1,3890 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>แบบทดสอบออนไลน์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-a: #f4f6ff;
+      --bg-b: #f9f5ff;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --border-soft: #e0e7ff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #5b4cf5;
+      --primary-2: #7c3aed;
+      --primary-soft: #eef2ff;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --bad-bg: #fef2f2;
+      --bad-border: #ef4444;
+      --bad-text: #991b1b;
+      --warn-bg: #fff7ed;
+      --warn-border: #fb923c;
+      --warn-text: #9a3412;
+      --shadow: 0 10px 30px rgba(79, 70, 229, 0.08);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, var(--bg-a), var(--bg-b));
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    .app {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* Top Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #4f46e5, #8b5cf6);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      box-shadow: 0 6px 16px rgba(91, 76, 245, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-title { font-size: 1.05rem; font-weight: 700; color: #0f172a; line-height: 1.25; }
+    .brand-sub { font-size: 0.78rem; color: var(--muted); }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .pill-btn:hover { border-color: #c7d2fe; transform: translateY(-1px); }
+    .pill-btn.active-off { color: var(--muted); background: #f8fafc; }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Start Screen */
+    .start-hero { text-align: center; padding: 8px 0 20px; }
+
+    .eyebrow {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: #4338ca;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .start-hero h1 {
+      font-size: clamp(1.6rem, 4vw, 2.3rem);
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .start-hero h1 span { color: var(--primary); }
+    .start-hero p { color: var(--muted); font-size: 0.92rem; max-width: 640px; margin: 0 auto; }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 18px 0;
+    }
+
+    .mode-card {
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      cursor: pointer;
+      background: #fff;
+      transition: all 0.15s ease;
+      position: relative;
+      text-align: left;
+    }
+
+    .mode-card:hover { border-color: #a5b4fc; }
+    .mode-card.selected { border-color: var(--primary); background: #f8f9ff; }
+
+    .mode-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      display: none;
+    }
+
+    .mode-card.selected .mode-badge { display: inline-block; }
+    .mode-icon { font-size: 1.35rem; margin-bottom: 6px; }
+    .mode-title { font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
+    .mode-desc { font-size: 0.82rem; color: var(--muted); }
+
+    .options-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .count-label { font-size: 0.82rem; font-weight: 600; margin-bottom: 6px; color: #334155; }
+    .count-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .count-pill {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .count-pill.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .toggle-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-check input { width: 16px; height: 16px; accent-color: var(--primary); }
+
+    .info-note {
+      background: #fefce8;
+      border: 1px solid #fde68a;
+      color: #713f12;
+      font-size: 0.84rem;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .primary-cta {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 20px;
+      background: linear-gradient(90deg, var(--primary), var(--primary-2));
+      color: #fff;
+      font-family: inherit;
+      font-size: 1.02rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(91, 76, 245, 0.3);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .primary-cta:hover { filter: brightness(1.05); transform: translateY(-1px); }
+
+    /* Quiz Header Status */
+    .status-bar {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .status-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .status-left, .status-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mode-chip {
+      background: var(--primary-soft);
+      color: #4338ca;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .progress-label { font-weight: 700; font-size: 0.96rem; }
+
+    .stat-pill {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .stat-pill.green { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+    .stat-pill.warn { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--primary-2));
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* Question Card */
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tag-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+    }
+    .tag.cat { background: #f3e8ff; color: #6d28d9; }
+
+    .flag-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #475569;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .flag-btn.flagged {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #92400e;
+    }
+
+    .q-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: #0f172a;
+      white-space: pre-line;
+      overflow-wrap: break-word;
+    }
+
+    .q-subprompt {
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin: 14px 0 12px;
+      color: #0f172a;
+      overflow-wrap: break-word;
+    }
+
+    .img-frame {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 14px;
+      margin: 12px 0;
+      text-align: center;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    .img-frame svg, .img-frame img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .exam-table {
+      width: 100%;
+      max-width: 620px;
+      margin: 12px auto 0;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: #fff;
+    }
+
+    .exam-table th, .exam-table td {
+      border: 1px solid #64748b;
+      padding: 8px 10px;
+      text-align: center;
+    }
+
+    .exam-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* Choices */
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .choice-btn {
+      width: 100%;
+      border: 2px solid var(--border);
+      background: #fff;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.14s ease;
+      position: relative;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: #a5b4fc;
+      background: #f8f9ff;
+    }
+
+    .choice-btn:disabled { cursor: default; }
+
+    .choice-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .choice-text { flex: 1; line-height: 1.4; overflow-wrap: break-word; }
+    .choice-mark { font-size: 1.1rem; font-weight: 700; flex-shrink: 0; display: none; }
+
+    .choice-btn.selected {
+      border-color: var(--primary);
+      background: #eef2ff;
+    }
+    .choice-btn.selected .choice-num { background: var(--primary); color: #fff; }
+
+    .choice-btn.correct {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      font-weight: 600;
+    }
+    .choice-btn.correct .choice-num { background: var(--ok-border); color: #fff; }
+    .choice-btn.correct .choice-mark { display: inline-block; color: #059669; }
+
+    .choice-btn.wrong {
+      border-color: var(--bad-border);
+      background: var(--bad-bg);
+      color: var(--bad-text);
+      font-weight: 600;
+    }
+    .choice-btn.wrong .choice-num { background: var(--bad-border); color: #fff; }
+    .choice-btn.wrong .choice-mark { display: inline-block; color: #dc2626; }
+
+    .choice-btn.dimmed { opacity: 0.55; }
+
+    /* Feedback Box */
+    .feedback-box {
+      border-radius: 16px;
+      padding: 16px;
+      margin: 14px 0 18px;
+      border: 1px solid var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .feedback-box.is-wrong {
+      border-color: #fdba74;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .feedback-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .feedback-title { font-weight: 700; font-size: 0.98rem; }
+    .tts-controls { display: flex; gap: 6px; }
+
+    .tts-btn {
+      border: 1px solid rgba(15, 23, 42, 0.16);
+      background: #fff;
+      color: #0f172a;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .tts-btn:hover { background: #f8fafc; }
+    .feedback-body { font-size: 0.9rem; line-height: 1.6; color: #1e293b; overflow-wrap: break-word; }
+    .feedback-body ul { margin: 6px 0 0 18px; }
+    .feedback-body li { margin-bottom: 3px; }
+
+    /* Footer Nav */
+    .q-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .nav-right { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .btn-ghost {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #334155;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .btn-ghost:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-finish {
+      border: 1px solid #fecdd3;
+      background: #fff1f2;
+      color: #e11d48;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .btn-next {
+      border: none;
+      background: linear-gradient(90deg, var(--primary), var(--primary-2));
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .kb-tip {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    /* Result Screen */
+    .res-hero {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 22px;
+      padding: 28px 20px;
+      text-align: center;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+    }
+    .res-emoji { font-size: 52px; line-height: 1.1; margin-bottom: 8px; }
+    .res-title { font-size: 26px; font-weight: 800; color: #0f172a; margin: 0 0 6px; }
+    .res-sub { font-size: 14.5px; color: #64748b; margin: 0 0 18px; }
+    .res-score-box {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 10px 24px;
+      margin-bottom: 20px;
+    }
+    .res-score-big { font-size: 38px; font-weight: 800; color: #4f46e5; line-height: 1; }
+    .res-score-total { font-size: 18px; font-weight: 700; color: #64748b; }
+    .res-pct-badge {
+      background: #4f46e5;
+      color: #fff;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-left: 4px;
+    }
+    .res-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      max-width: 620px;
+      margin: 0 auto 22px;
+    }
+    .res-stat-card { border-radius: 14px; padding: 12px 10px; border: 1px solid #e2e8f0; }
+    .res-stat-card.ok { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+    .res-stat-card.bad { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+    .res-stat-card.skip { background: #f8fafc; border-color: #e2e8f0; color: #334155; }
+    .res-stat-card.time { background: #eef2ff; border-color: #c7d2fe; color: #3730a3; }
+    .res-stat-label { font-size: 12.5px; font-weight: 600; margin-bottom: 4px; }
+    .res-stat-val { font-size: 22px; font-weight: 800; line-height: 1.1; }
+    .res-btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .res-btn {
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+    }
+    .res-btn-warn { background: #f59e0b; color: #fff; }
+    .res-btn-primary { background: #4f46e5; color: #fff; }
+    .res-btn-ghost { background: #fff; color: #1e293b; border: 1px solid #cbd5e1; }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin: 18px 0 14px;
+    }
+    .filter-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+    .rev-filter-btn {
+      padding: 6px 14px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .rev-filter-btn.active { background: #4f46e5; color: #fff; border-color: #4f46e5; }
+    .rev-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-left: 5px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      overflow-wrap: break-word;
+    }
+    .rev-card.ok { border-left-color: #10b981; }
+    .rev-card.bad { border-left-color: #ef4444; }
+    .rev-opt {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 6px;
+      font-size: 14.5px;
+    }
+    .rev-opt.ans { background: #ecfdf5; border-color: #10b981; color: #065f46; font-weight: 600; }
+    .rev-opt.picked-bad { background: #fef2f2; border-color: #ef4444; color: #991b1b; }
+    .rev-tag { margin-left: auto; font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .rev-exp {
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      font-size: 14px;
+      color: #1e293b;
+    }
+    .rev-exp-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-weight: 700;
+      color: #3730a3;
+    }
+    .rev-badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .rev-badge.ok { background: #dcfce7; color: #166534; }
+    .rev-badge.bad { background: #fee2e2; color: #991b1b; }
+    .rev-badge.skip { background: #f1f5f9; color: #475569; }
+    .rev-badge.cat { background: #ede9fe; color: #6d28d9; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(15, 23, 42, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+      overflow-y: auto;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 22px;
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      margin: auto;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .map-cell {
+      height: 44px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+    }
+    .map-cell.current { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(91, 76, 245, 0.2); }
+    .map-cell.ans { background: #eef2ff; border-color: #818cf8; color: #3730a3; }
+    .map-cell.ok { background: #ecfdf5; border-color: var(--ok-border); color: #065f46; }
+    .map-cell.bad { background: #fef2f2; border-color: var(--bad-border); color: #991b1b; }
+    .map-cell.flagged::after {
+      content: "🚩";
+      font-size: 10px;
+      position: absolute;
+      top: 1px;
+      right: 2px;
+    }
+
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* TV Mode */
+    body.tv-mode { font-size: 18px; }
+    body.tv-mode .app { max-width: 1220px; }
+    body.tv-mode .tv-active-btn {
+      background: #e0f2fe;
+      border-color: #0284c7;
+      color: #0369a1;
+      font-weight: 700;
+    }
+    body.tv-mode .q-text, body.tv-mode .q-subprompt { font-size: 1.3rem; }
+    body.tv-mode .choice-btn { font-size: 1.12rem; padding: 16px 18px; }
+    body.tv-mode .feedback-body { font-size: 1.05rem; }
+
+    @media (max-width: 680px) {
+      .mode-grid, .choices-grid { grid-template-columns: 1fr; }
+      .card { padding: 16px; }
+    }
+    @media (max-width: 600px) {
+      .res-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    *:not(code):not(pre),
+svg text,
+svg tspan {
+  font-family: "Sarabun", "TH Sarabun New", "TH SarabunPSK", sans-serif !important;
+}
+
+body {
+  font-size: 18px;
+  line-height: 1.65;
+}
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">📘</div>
+        <div>
+          <div class="brand-title">แบบทดสอบออนไลน์</div>
+          <div class="brand-sub" id="headerSub">แบบทดสอบ (0 ข้อ)</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="index.html" class="pill-btn">📚 เลือกชุดสอบ</a>
+        <button type="button" class="pill-btn" id="tvModeBtn">🖥️ โหมดจอทีวี: ปิด</button>
+        <button type="button" class="pill-btn" id="ttsToggleBtn">🗣️ อ่านเฉลย: เปิด</button>
+        <button type="button" class="pill-btn" id="sfxToggleBtn">🔊 เปิดเสียง</button>
+      </div>
+    </header>
+
+    <!-- Start Screen -->
+    <section class="card" id="startScreen">
+      <div class="start-hero">
+        <div class="eyebrow" id="startEyebrow">แบบทดสอบออนไลน์ • พร้อมใช้งานทุกอุปกรณ์</div>
+        <h1>แบบทดสอบ<span>ออนไลน์</span><br>ชื่อชุดข้อสอบ</h1>
+        <p>คำอธิบายสั้น ๆ เกี่ยวกับชุดข้อสอบนี้</p>
+      </div>
+
+      <div class="mode-grid">
+        <button type="button" class="mode-card selected" data-mode="practice" id="modePractice">
+          <span class="mode-badge">เลือกอยู่</span>
+          <div class="mode-icon">🎮</div>
+          <div class="mode-title">โหมดฝึกฝน (เฉลยทันที)</div>
+          <div class="mode-desc">ตอบปุ๊บรู้ผลปั๊บ! แสดงสีเขียว/แดง พร้อมคำอธิบายเหตุผลและเสียงบรรยายทันทีหลังตอบทุกข้อ</div>
+        </button>
+        <button type="button" class="mode-card" data-mode="exam" id="modeExam">
+          <span class="mode-badge">เลือกอยู่</span>
+          <div class="mode-icon">📝</div>
+          <div class="mode-title">โหมดสอบเสมือนจริง</div>
+          <div class="mode-desc" id="examModeDesc">จับเวลาถอยหลัง ไม่เฉลยระหว่างทำ กดส่งคำตอบเมื่อครบแล้วดูสรุปคะแนนทั้งหมด</div>
+        </button>
+      </div>
+
+      <div class="options-bar">
+        <div>
+          <div class="count-label">จำนวนข้อที่ต้องการเล่น</div>
+          <div class="count-pills" id="countPills"></div>
+        </div>
+        <label class="toggle-check">
+          <input type="checkbox" id="shuffleCheck">
+          <span>สลับลำดับข้อสอบ</span>
+        </label>
+      </div>
+
+      <div class="info-note">
+        <span>✅</span>
+        <div id="infoText">รองรับการใช้งานทั้งบนคอมพิวเตอร์ มือถือ และสมาร์ตทีวี เพิ่มข้อสอบใหม่ได้ที่ตัวแปร QUESTIONS และรูปภาพหรือตารางที่ตัวแปร DIAGRAMS</div>
+      </div>
+
+      <button type="button" class="primary-cta" id="startBtn">🚀 เริ่มทำแบบทดสอบ</button>
+    </section>
+
+    <!-- Quiz Screen -->
+    <section class="hidden" id="quizScreen">
+      <div class="status-bar">
+        <div class="status-top">
+          <div class="status-left">
+            <span class="mode-chip" id="modeChip">ฝึกฝน</span>
+            <span class="progress-label" id="progressLabel">ข้อ 1 / 1</span>
+          </div>
+          <div class="status-right">
+            <span class="stat-pill green" id="scorePill">ถูก 0</span>
+            <span class="stat-pill" id="timerPill">⏱️ 00:00</span>
+            <button type="button" class="pill-btn" id="mapBtn">🗺️ แผนที่ข้อ</button>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="q-meta">
+          <div class="tag-group">
+            <span class="tag" id="qOrigTag">ข้อต้นฉบับ #1</span>
+            <span class="tag cat" id="qCatTag">หมวดวิชา</span>
+          </div>
+          <button type="button" class="flag-btn" id="flagBtn">🚩 ปักหมุด</button>
+        </div>
+
+        <div class="q-text" id="qText"></div>
+        <div id="qDiagram"></div>
+        <div class="q-subprompt hidden" id="qSubprompt"></div>
+
+        <div class="choices-grid" id="choicesGrid"></div>
+
+        <div class="feedback-box hidden" id="feedbackBox">
+          <div class="feedback-head">
+            <div class="feedback-title" id="feedbackTitle"></div>
+            <div class="tts-controls">
+              <button type="button" class="tts-btn" id="playTtsBtn">🔊 ฟังคำอธิบาย</button>
+              <button type="button" class="tts-btn" id="stopTtsBtn">⏹️ หยุด</button>
+            </div>
+          </div>
+          <div class="feedback-body" id="feedbackBody"></div>
+        </div>
+
+        <div class="q-footer">
+          <button type="button" class="btn-ghost" id="prevBtn">← ก่อนหน้า</button>
+          <div class="nav-right">
+            <button type="button" class="btn-finish" id="finishBtn">ส่งคำตอบ</button>
+            <button type="button" class="btn-next" id="nextBtn">ข้อถัดไป →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="kb-tip">เคล็ดลับ: กดปุ่มตัวเลข 1–4 เพื่อเลือกคำตอบ และกด Enter เพื่อไปข้อถัดไป</div>
+    </section>
+
+    <!-- Result Screen -->
+    <section class="card hidden" id="resultScreen">
+      <div class="res-hero">
+        <div id="resultEmoji" class="res-emoji">🌱</div>
+        <h2 id="resultTitle" class="res-title">เริ่มต้นได้ดี สู้ ๆ นะ!</h2>
+        <p id="resultMsg" class="res-sub">ลองดูเฉลยทีละข้อแล้วกลับมาเล่นรอบใหม่ได้เลย</p>
+        <div class="res-score-box">
+          <span id="resScoreNum" class="res-score-big">0</span>
+          <span id="resScoreDen" class="res-score-total">/ 0</span>
+          <span id="resScorePct" class="res-pct-badge">0%</span>
+        </div>
+        <div class="res-stats-grid">
+          <div class="res-stat-card ok">
+            <div class="res-stat-label">ตอบถูก</div>
+            <div id="resCorrect" class="res-stat-val">0</div>
+          </div>
+          <div class="res-stat-card bad">
+            <div class="res-stat-label">ตอบผิด</div>
+            <div id="resWrong" class="res-stat-val">0</div>
+          </div>
+          <div class="res-stat-card skip">
+            <div class="res-stat-label">ไม่ได้ตอบ</div>
+            <div id="resSkip" class="res-stat-val">0</div>
+          </div>
+          <div class="res-stat-card time">
+            <div class="res-stat-label">เวลาที่ใช้</div>
+            <div id="resTime" class="res-stat-val">00:00</div>
+          </div>
+        </div>
+        <div class="res-btn-row">
+          <button type="button" id="retryWrongBtn" class="res-btn res-btn-warn hidden">🔁 ฝึกเฉพาะข้อที่ผิด/ข้าม</button>
+          <button type="button" id="retryBtn" class="res-btn res-btn-primary">🔄 ทำใหม่อีกครั้ง</button>
+          <button type="button" id="backStartBtn" class="res-btn res-btn-ghost">🏠 กลับหน้าแรก</button>
+        </div>
+      </div>
+      <div class="filter-bar">
+        <strong style="font-size:15px;color:#0f172a;">เฉลยและคำอธิบายทีละข้อ</strong>
+        <div class="filter-btns">
+          <button type="button" class="rev-filter-btn active" data-filter="all">ทั้งหมด</button>
+          <button type="button" class="rev-filter-btn" data-filter="wrong">เฉพาะข้อที่ผิด</button>
+          <button type="button" class="rev-filter-btn" data-filter="correct">เฉพาะข้อที่ถูก</button>
+          <button type="button" class="rev-filter-btn" data-filter="flagged">ที่ปักหมุด</button>
+        </div>
+      </div>
+      <div id="reviewList"></div>
+    </section>
+  </div>
+
+  <!-- Question Map Modal -->
+  <div class="modal-backdrop hidden" id="mapModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong>🗺️ แผนที่ข้อสอบ</strong>
+        <button type="button" class="btn-ghost" id="closeMapBtn" style="padding:6px 12px;">ปิด</button>
+      </div>
+      <div class="map-grid" id="mapGrid"></div>
+      <div class="map-legend">
+        <span>⬜ ยังไม่ตอบ</span>
+        <span>🟦 ตอบแล้ว (โหมดสอบ)</span>
+        <span>🟩 ถูก</span>
+        <span>🟥 ผิด</span>
+        <span>🚩 ปักหมุด</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Submit Modal -->
+  <div class="modal-backdrop hidden" id="confirmModal">
+    <div class="modal-card" style="text-align:center;">
+      <div style="font-size:2rem;margin-bottom:8px;">📋</div>
+      <strong style="font-size:1.1rem;display:block;margin-bottom:6px;">ยืนยันการส่งคำตอบ?</strong>
+      <p id="confirmDesc" style="color:var(--muted);font-size:0.9rem;margin-bottom:16px;"></p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button type="button" class="btn-ghost" id="cancelSubmitBtn" style="margin-right:10px;">กลับไปทำต่อ</button>
+        <button type="button" class="btn-next" id="confirmSubmitBtn">ส่งคำตอบเลย</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+
+
+
+// =========================================================================
+    // 1. แผนภาพ SVG รูปภาพ และตาราง (ชุดที่ 2: วิทยาศาสตร์ & ภาษาอังกฤษ)
+    // =========================================================================
+    const DIAGRAMS = {
+      s2_q5_tables: `
+        <div class="img-frame">
+          <div style="font-weight:700;margin:4px 0 6px;">เด็กหญิงชมพู จำแนกได้ดังตาราง</div>
+          <table class="exam-table" style="margin-bottom:12px;">
+            <thead>
+              <tr><th>กลุ่ม</th><th>สิ่งมีชีวิตที่สำรวจได้</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>มอส กล้วยไม้ พุทธรักษา มะละกอ</td></tr>
+              <tr><td>2</td><td>ราดำขนมปัง เห็ดหูหนู ยุง แมว</td></tr>
+            </tbody>
+          </table>
+          <div style="font-weight:700;margin:4px 0 6px;">เด็กหญิงน้ำตาล จำแนกได้ดังตาราง</div>
+          <table class="exam-table">
+            <thead>
+              <tr><th>กลุ่ม</th><th>สิ่งมีชีวิตที่สำรวจได้</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>ไส้เดือนดิน มด ตั๊กแตน กุ้ง</td></tr>
+              <tr><td>2</td><td>กบ ปลา สุนัข กระรอก</td></tr>
+            </tbody>
+          </table>
+        </div>`,
+      s2_q6_svg: `
+        <div class="img-frame">
+          <svg viewBox="0 0 430 270" width="430" height="270" style="max-width:100%;height:auto;display:block;margin:0 auto;" role="img" aria-label="กราฟระหว่างอุณหภูมิกับเวลาเมื่อนำน้ำแข็งมาให้ความร้อน">
+            <defs>
+              <marker id="arrQ6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/>
+              </marker>
+            </defs>
+            <text x="16" y="24" font-size="12.5" font-weight="700" fill="#0f172a">อุณหภูมิ (องศาเซลเซียส)</text>
+            <!-- แกน Y และ แกน X -->
+            <line x1="65" y1="242" x2="65" y2="34" stroke="#475569" stroke-width="2" marker-end="url(#arrQ6)"/>
+            <line x1="65" y1="227.5" x2="395" y2="227.5" stroke="#475569" stroke-width="2" marker-end="url(#arrQ6)"/>
+            <text x="392" y="252" text-anchor="end" font-size="12.5" font-weight="700" fill="#0f172a">เวลา (นาที)</text>
+            <!-- ขีดและค่าบนแกน Y -->
+            <g font-size="11.5" fill="#0f172a" text-anchor="end">
+              <text x="58" y="69">200</text><line x1="62" y1="65" x2="68" y2="65" stroke="#475569" stroke-width="1.3"/>
+              <text x="58" y="101.5">150</text><line x1="62" y1="97.5" x2="68" y2="97.5" stroke="#475569" stroke-width="1.3"/>
+              <text x="58" y="134">100</text><line x1="62" y1="130" x2="68" y2="130" stroke="#475569" stroke-width="1.3"/>
+              <text x="58" y="166.5">50</text><line x1="62" y1="162.5" x2="68" y2="162.5" stroke="#475569" stroke-width="1.3"/>
+              <text x="58" y="199">0</text><line x1="62" y1="195" x2="68" y2="195" stroke="#475569" stroke-width="1.3"/>
+              <text x="58" y="231">-50</text>
+            </g>
+            <!-- เส้นกราฟ -->
+            <line x1="65" y1="212" x2="100" y2="195" stroke="#334155" stroke-width="2.2"/>
+            <line x1="100" y1="195" x2="152" y2="195" stroke="#334155" stroke-width="2" stroke-dasharray="6,5"/>
+            <line x1="152" y1="195" x2="212" y2="130" stroke="#334155" stroke-width="2.2"/>
+            <line x1="212" y1="130" x2="314" y2="130" stroke="#334155" stroke-width="2" stroke-dasharray="6,5"/>
+            <line x1="314" y1="130" x2="364" y2="65" stroke="#334155" stroke-width="2.2"/>
+            <!-- ป้าย A B C D E -->
+            <g font-size="14" font-weight="700" fill="#0f172a">
+              <text x="93" y="187">A</text>
+              <text x="145" y="187">B</text>
+              <text x="200" y="122">C</text>
+              <text x="303" y="122">D</text>
+              <text x="360" y="56">E</text>
+            </g>
+          </svg>
+        </div>`,
+      s2_q7_table: `
+        <div class="img-frame">
+          <table class="exam-table">
+            <thead>
+              <tr><th>หลอดทดลอง</th><th>สารผสม</th><th>อุณหภูมิ (°C)</th><th>ผลที่เกิดขึ้น</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>พิมเสน + น้ำ</td><td>25</td><td>ไม่รวมเป็นเนื้อเดียวกัน</td></tr>
+              <tr><td>2</td><td>ดีเกลือ + น้ำ</td><td>25</td><td>เป็นของเหลวสีใส ไม่มีตะกอน</td></tr>
+              <tr><td>3</td><td>พิมเสน + เอทานอล</td><td>25</td><td>เป็นของเหลวสีใส ไม่มีตะกอน</td></tr>
+              <tr><td>4</td><td>ดีเกลือ + เอทานอล</td><td>25</td><td>ไม่รวมเป็นเนื้อเดียวกัน</td></tr>
+            </tbody>
+          </table>
+        </div>`,
+      s2_q8_svg: `
+        <div class="img-frame">
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-bottom:10px;">
+            <div style="text-align:center;">
+              <svg viewBox="0 0 165 88" width="165" height="88" style="max-width:100%;height:auto;display:block;margin:0 auto;" role="img" aria-label="แผนภาพอนุภาคสาร A">
+                <g fill="#ffffff" stroke="#1e293b" stroke-width="2">
+                  <circle cx="20" cy="18" r="7"/>
+                  <circle cx="54" cy="24" r="7"/>
+                  <circle cx="54" cy="48" r="7"/>
+                  <circle cx="24" cy="66" r="7"/>
+                  <circle cx="94" cy="38" r="7"/>
+                  <circle cx="120" cy="16" r="7"/>
+                  <circle cx="110" cy="70" r="7"/>
+                  <circle cx="138" cy="62" r="7"/>
+                </g>
+              </svg>
+              <div style="font-weight:700;font-size:0.95rem;margin-top:2px;">สาร A</div>
+            </div>
+            <div style="text-align:center;">
+              <svg viewBox="0 0 175 88" width="175" height="88" style="max-width:100%;height:auto;display:block;margin:0 auto;" role="img" aria-label="แผนภาพอนุภาคสาร B">
+                <g stroke="#1e293b" stroke-width="1.9">
+                  <!-- คู่บนซ้าย -->
+                  <rect x="32" y="10" width="12" height="12" fill="#ffffff" transform="rotate(-18 38 16)"/>
+                  <circle cx="50.3" cy="12" r="6.8" fill="#334155"/>
+                  <!-- คู่บนกลาง -->
+                  <rect x="82" y="10" width="12" height="12" fill="#ffffff" transform="rotate(-12 88 16)"/>
+                  <circle cx="100.7" cy="13.3" r="6.8" fill="#334155"/>
+                  <!-- คู่บนขวา -->
+                  <circle cx="140" cy="22" r="6.8" fill="#334155"/>
+                  <rect x="143.2" y="25.2" width="12" height="12" fill="#ffffff" transform="rotate(45 149.2 31.2)"/>
+                  <!-- คู่ซ้ายสุด -->
+                  <rect x="18" y="52" width="12" height="12" fill="#ffffff" transform="rotate(30 24 58)"/>
+                  <circle cx="30.5" cy="46.7" r="6.8" fill="#334155"/>
+                  <!-- คู่กลางซ้าย -->
+                  <rect x="60" y="36" width="12" height="12" fill="#ffffff" transform="rotate(-15 66 42)"/>
+                  <circle cx="78.6" cy="38.6" r="6.8" fill="#334155"/>
+                  <!-- คู่กลางขวา -->
+                  <circle cx="112" cy="48" r="6.8" fill="#334155"/>
+                  <rect x="116.4" y="34.2" width="12" height="12" fill="#ffffff" transform="rotate(-37 122.4 40.2)"/>
+                  <!-- คู่ล่างซ้าย -->
+                  <circle cx="54" cy="68" r="6.8" fill="#334155"/>
+                  <rect x="60.7" y="64.7" width="12" height="12" fill="#ffffff" transform="rotate(12 66.7 70.7)"/>
+                  <!-- คู่ล่างขวา -->
+                  <circle cx="132" cy="68" r="6.8" fill="#334155"/>
+                  <rect x="138.7" y="64.7" width="12" height="12" fill="#ffffff" transform="rotate(12 144.7 70.7)"/>
+                </g>
+              </svg>
+              <div style="font-weight:700;font-size:0.95rem;margin-top:2px;">สาร B</div>
+            </div>
+          </div>
+
+          <table class="exam-table" style="width:100%;max-width:480px;margin:0 auto;">
+            <thead>
+              <tr>
+                <th style="width:42px;">ข้อ</th>
+                <th>สาร C</th>
+                <th>ผลการสังเกต</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-weight:700;text-align:center;">1)</td>
+                <td style="text-align:center;padding:6px;">
+                  <svg viewBox="0 0 155 86" width="155" height="86" style="max-width:100%;height:auto;display:block;margin:0 auto;" role="img" aria-label="สาร C แบบที่ 1">
+                    <g stroke="#1e293b" stroke-width="1.9">
+                      <circle cx="56" cy="13" r="6.5" fill="#ffffff"/>
+                      <circle cx="108" cy="16" r="6.5" fill="#ffffff"/>
+                      <circle cx="58" cy="46" r="6.5" fill="#ffffff"/>
+                      <circle cx="94" cy="73" r="6.5" fill="#ffffff"/>
+                      <circle cx="26" cy="28" r="6.5" fill="#334155"/>
+                      <rect x="32.7" y="24.7" width="12" height="12" fill="#ffffff" transform="rotate(12 38.7 30.7)"/>
+                      <rect x="70" y="30" width="12" height="12" fill="#ffffff" transform="rotate(-12 76 36)"/>
+                      <circle cx="88.7" cy="33.3" r="6.5" fill="#334155"/>
+                      <circle cx="116" cy="46" r="6.5" fill="#334155"/>
+                      <rect x="122.6" y="43.4" width="12" height="12" fill="#ffffff" transform="rotate(15 128.6 49.4)"/>
+                      <rect x="42" y="60" width="12" height="12" fill="#ffffff" transform="rotate(15 48 66)"/>
+                      <circle cx="60.6" cy="69.4" r="6.5" fill="#334155"/>
+                    </g>
+                  </svg>
+                </td>
+                <td style="text-align:center;">ไม่เกิดการเปลี่ยนแปลง</td>
+              </tr>
+              <tr>
+                <td style="font-weight:700;text-align:center;">2)</td>
+                <td style="text-align:center;padding:6px;">
+                  <svg viewBox="0 0 155 86" width="155" height="86" style="max-width:100%;height:auto;display:block;margin:0 auto;" role="img" aria-label="สาร C แบบที่ 2">
+                    <g stroke="#1e293b" stroke-width="1.9">
+                      <rect x="46" y="10" width="12" height="12" fill="#ffffff" transform="rotate(15 52 16)"/>
+                      <rect x="88" y="10" width="12" height="12" fill="#ffffff" transform="rotate(-12 94 16)"/>
+                      <rect x="38" y="66" width="12" height="12" fill="#ffffff" transform="rotate(-18 44 72)"/>
+                      <rect x="108" y="66" width="12" height="12" fill="#ffffff" transform="rotate(10 114 72)"/>
+                      <circle cx="26" cy="44" r="6.5" fill="#ffffff"/>
+                      <circle cx="39.5" cy="44" r="6.5" fill="#334155"/>
+                      <circle cx="69" cy="44" r="6.5" fill="#334155"/>
+                      <circle cx="82.5" cy="44" r="6.5" fill="#ffffff"/>
+                      <circle cx="114" cy="44" r="6.5" fill="#334155"/>
+                      <circle cx="127.5" cy="44" r="6.5" fill="#ffffff"/>
+                      <circle cx="74" cy="74" r="6.5" fill="#ffffff"/>
+                      <circle cx="86" cy="67" r="6.5" fill="#334155"/>
+                    </g>
+                  </svg>
+                </td>
+                <td style="text-align:center;">มีอุณหภูมิสูงขึ้น</td>
+              </tr>
+              <tr>
+                <td style="font-weight:700;text-align:center;">3)</td>
+                <td style="text-align:center;padding:6px;">
+                  <svg viewBox="0 0 155 86" width="155" height="86" style="max-width:100%;height:auto;display:block;margin:0 auto;" role="img" aria-label="สาร C แบบที่ 3">
+                    <g stroke="#1e293b" stroke-width="1.9">
+                      <!-- โมเลกุล 1 (บนซ้าย) -->
+                      <circle cx="26" cy="27" r="6.3" fill="#334155"/>
+                      <rect x="32" y="16" width="12" height="12" fill="#ffffff" transform="rotate(-22 38 22)"/>
+                      <circle cx="50" cy="17" r="6.3" fill="#ffffff"/>
+                      <!-- โมเลกุล 2 (ล่างซ้าย) -->
+                      <circle cx="36" cy="57.5" r="6.3" fill="#ffffff"/>
+                      <rect x="42" y="57" width="12" height="12" fill="#ffffff" transform="rotate(25 48 63)"/>
+                      <circle cx="60" cy="68.5" r="6.3" fill="#334155"/>
+                      <!-- โมเลกุล 3 (กลางขวา) -->
+                      <circle cx="99.5" cy="22.3" r="6.3" fill="#334155"/>
+                      <rect x="86" y="27" width="12" height="12" fill="#ffffff" transform="rotate(35 92 33)"/>
+                      <circle cx="84.5" cy="43.7" r="6.3" fill="#ffffff"/>
+                      <!-- โมเลกุล 4 (ล่างขวา) -->
+                      <circle cx="115.5" cy="67.7" r="6.3" fill="#334155"/>
+                      <rect x="117" y="51" width="12" height="12" fill="#ffffff" transform="rotate(35 123 57)"/>
+                      <circle cx="130.5" cy="46.3" r="6.3" fill="#ffffff"/>
+                    </g>
+                  </svg>
+                </td>
+                <td style="text-align:center;">เกิดกลิ่นที่ไม่เหมือนเดิม</td>
+              </tr>
+              <tr>
+                <td style="font-weight:700;text-align:center;">4)</td>
+                <td style="text-align:center;padding:6px;">
+                  <svg viewBox="0 0 155 86" width="155" height="86" style="max-width:100%;height:auto;display:block;margin:0 auto;" role="img" aria-label="สาร C แบบที่ 4">
+                    <g stroke="#1e293b" stroke-width="1.9">
+                      <circle cx="56" cy="13" r="6.5" fill="#ffffff"/>
+                      <circle cx="108" cy="16" r="6.5" fill="#ffffff"/>
+                      <circle cx="58" cy="46" r="6.5" fill="#ffffff"/>
+                      <circle cx="94" cy="73" r="6.5" fill="#ffffff"/>
+                      <circle cx="26" cy="28" r="6.5" fill="#334155"/>
+                      <rect x="32.7" y="24.7" width="12" height="12" fill="#ffffff" transform="rotate(12 38.7 30.7)"/>
+                      <rect x="70" y="30" width="12" height="12" fill="#ffffff" transform="rotate(-12 76 36)"/>
+                      <circle cx="88.7" cy="33.3" r="6.5" fill="#334155"/>
+                      <circle cx="116" cy="46" r="6.5" fill="#334155"/>
+                      <rect x="122.6" y="43.4" width="12" height="12" fill="#ffffff" transform="rotate(15 128.6 49.4)"/>
+                      <rect x="42" y="60" width="12" height="12" fill="#ffffff" transform="rotate(15 48 66)"/>
+                      <circle cx="60.6" cy="69.4" r="6.5" fill="#334155"/>
+                    </g>
+                  </svg>
+                </td>
+                <td style="text-align:center;">เกิดฟองแก๊สจำนวนมาก</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>`,
+      s2_q9_table: `
+        <div class="img-frame">
+          <table class="exam-table" style="margin-top:4px;">
+            <thead>
+              <tr>
+                <th style="width:12%;">สาร</th>
+                <th style="width:34%;">ลักษณะเนื้อสาร</th>
+                <th style="width:22%;">สี</th>
+                <th style="width:32%;">การดูดด้วยแม่เหล็ก</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>A</td>
+                <td>ผงละเอียด</td>
+                <td>ดำ</td>
+                <td>ดูด</td>
+              </tr>
+              <tr>
+                <td>B</td>
+                <td>ผงละเอียด</td>
+                <td>ขาว</td>
+                <td>ไม่ดูด</td>
+              </tr>
+              <tr>
+                <td>C</td>
+                <td>ก้อนขนาด 1.5 ซม.</td>
+                <td>ดำ</td>
+                <td>ไม่ดูด</td>
+              </tr>
+              <tr>
+                <td>D</td>
+                <td>ก้อนขนาด 0.5 ซม.</td>
+                <td>ใส ไม่มีสี</td>
+                <td>ไม่ดูด</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div style="font-weight:700;text-align:left;max-width:620px;margin:16px auto 6px;color:#0f172a;">
+            ข้อใดเลือกใช้วิธีการแยกสารผสมได้ถูกต้อง
+          </div>
+
+          <table class="exam-table" style="margin-top:0;border-collapse:collapse;">
+            <thead>
+              <tr>
+                <th style="width:42px;border:none;border-right:1px solid #64748b;background:transparent;"></th>
+                <th style="border-left:1px solid #64748b;">สารผสมระหว่าง A และ B</th>
+                <th>สารผสมระหว่าง C และ D</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="border:none;border-right:1px solid #64748b;background:transparent;text-align:right;font-weight:700;padding:8px 8px 8px 0;">1)</td>
+                <td style="border-left:1px solid #64748b;">การใช้แม่เหล็กดูด</td>
+                <td>การกรอง</td>
+              </tr>
+              <tr>
+                <td style="border:none;border-right:1px solid #64748b;background:transparent;text-align:right;font-weight:700;padding:8px 8px 8px 0;">2)</td>
+                <td style="border-left:1px solid #64748b;">การหยิบออก</td>
+                <td>การร่อน</td>
+              </tr>
+              <tr>
+                <td style="border:none;border-right:1px solid #64748b;background:transparent;text-align:right;font-weight:700;padding:8px 8px 8px 0;">3)</td>
+                <td style="border-left:1px solid #64748b;">การใช้แม่เหล็กดูด</td>
+                <td>การหยิบออก</td>
+              </tr>
+              <tr>
+                <td style="border:none;border-right:1px solid #64748b;background:transparent;text-align:right;font-weight:700;padding:8px 8px 8px 0;">4)</td>
+                <td style="border-left:1px solid #64748b;">การหยิบออก</td>
+                <td>การตกตะกอน</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>`,
+      s2_q11_svg: `
+        <div class="img-frame">
+          <svg viewBox="0 0 360 215" width="360" height="215" style="max-width:100%;height:auto;display:block;margin:0 auto;" role="img" aria-label="การแขวนกล่องด้วยเครื่องชั่งสปริง 2 แบบ">
+            <!-- คานยึด -->
+            <line x1="20" y1="36" x2="340" y2="36" stroke="#0f172a" stroke-width="2"/>
+            <text x="90" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">แบบที่ 1</text>
+            <text x="262" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">แบบที่ 2</text>
+            <!-- แบบที่ 1: เครื่องชั่ง 2 เครื่อง + กล่อง 1 ใบ -->
+            <g transform="translate(52,36)">
+              <polygon points="8,0 16,0 14,8 10,8" fill="#64748b"/>
+              <rect x="2" y="8" width="20" height="58" fill="#f8fafc" stroke="#0f172a" stroke-width="1.6"/>
+              <rect x="9" y="16" width="6" height="42" fill="#e2e8f0" stroke="#0f172a" stroke-width="1"/>
+              <line x1="12" y1="66" x2="12" y2="78" stroke="#0f172a" stroke-width="1.6"/>
+              <path d="M 12 78 Q 16 82 12 86 Q 8 88 12 91" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+            </g>
+            <g transform="translate(104,36)">
+              <polygon points="8,0 16,0 14,8 10,8" fill="#64748b"/>
+              <rect x="2" y="8" width="20" height="58" fill="#f8fafc" stroke="#0f172a" stroke-width="1.6"/>
+              <rect x="9" y="16" width="6" height="42" fill="#e2e8f0" stroke="#0f172a" stroke-width="1"/>
+              <line x1="12" y1="66" x2="12" y2="78" stroke="#0f172a" stroke-width="1.6"/>
+              <path d="M 12 78 Q 16 82 12 86 Q 8 88 12 91" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+            </g>
+            <rect x="44" y="126" width="92" height="36" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+            <!-- แบบที่ 2: เครื่องชั่ง 3 เครื่อง + กล่อง 2 ใบซ้อนแนวตั้ง -->
+            <g transform="translate(216,36)">
+              <polygon points="8,0 16,0 14,8 10,8" fill="#64748b"/>
+              <rect x="2" y="8" width="20" height="58" fill="#f8fafc" stroke="#0f172a" stroke-width="1.6"/>
+              <rect x="9" y="16" width="6" height="42" fill="#e2e8f0" stroke="#0f172a" stroke-width="1"/>
+              <line x1="12" y1="66" x2="12" y2="78" stroke="#0f172a" stroke-width="1.6"/>
+              <path d="M 12 78 Q 16 82 12 86 Q 8 88 12 91" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+            </g>
+            <g transform="translate(250,36)">
+              <polygon points="8,0 16,0 14,8 10,8" fill="#64748b"/>
+              <rect x="2" y="8" width="20" height="58" fill="#f8fafc" stroke="#0f172a" stroke-width="1.6"/>
+              <rect x="9" y="16" width="6" height="42" fill="#e2e8f0" stroke="#0f172a" stroke-width="1"/>
+              <line x1="12" y1="66" x2="12" y2="78" stroke="#0f172a" stroke-width="1.6"/>
+              <path d="M 12 78 Q 16 82 12 86 Q 8 88 12 91" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+            </g>
+            <g transform="translate(284,36)">
+              <polygon points="8,0 16,0 14,8 10,8" fill="#64748b"/>
+              <rect x="2" y="8" width="20" height="58" fill="#f8fafc" stroke="#0f172a" stroke-width="1.6"/>
+              <rect x="9" y="16" width="6" height="42" fill="#e2e8f0" stroke="#0f172a" stroke-width="1"/>
+              <line x1="12" y1="66" x2="12" y2="78" stroke="#0f172a" stroke-width="1.6"/>
+              <path d="M 12 78 Q 16 82 12 86 Q 8 88 12 91" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+            </g>
+            <rect x="216" y="126" width="92" height="34" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+            <line x1="262" y1="160" x2="262" y2="171" stroke="#0f172a" stroke-width="2"/>
+            <rect x="216" y="171" width="92" height="34" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+          </svg>
+        </div>`,
+      s2_q12_svg: `
+        <div class="img-frame">
+          <svg viewBox="0 0 480 132" width="480" height="132" style="max-width:100%;height:auto;display:block;margin:0 auto;" role="img" aria-label="แผนภาพการทดลองลูกโป่งก่อนและหลังการทดลอง">
+            <!-- ก่อนเริ่มการทดลอง -->
+            <text x="92" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">ก่อนเริ่มการทดลอง</text>
+            <g stroke="#1e293b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="70" y1="34" x2="70" y2="60"/>
+              <polygon points="67,60 73,60 70,66" fill="#ffffff"/>
+              <path d="M 0 -24 C 11 -24, 21 -12, 20 4 C 19 16, 11 25, 0 25 C -11 25, -19 16, -20 4 C -21 -12, -11 -24, 0 -24 Z" fill="#ffffff" transform="translate(70,90)"/>
+
+              <line x1="114" y1="34" x2="114" y2="60"/>
+              <polygon points="111,60 117,60 114,66" fill="#ffffff"/>
+              <path d="M 0 -24 C 11 -24, 21 -12, 20 4 C 19 16, 11 25, 0 25 C -11 25, -19 16, -20 4 C -21 -12, -11 -24, 0 -24 Z" fill="#ffffff" transform="translate(114,90)"/>
+            </g>
+
+            <!-- ภายหลังการทดลอง -->
+            <text x="325" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">ภายหลังการทดลอง</text>
+            <g stroke="#1e293b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 298 34 C 294 44, 280 44, 276 60" fill="none"/>
+              <polygon points="273,60 279,60 276,66" fill="#ffffff"/>
+              <path d="M 0 -24 C 11 -24, 21 -12, 20 4 C 19 16, 11 25, 0 25 C -11 25, -19 16, -20 4 C -21 -12, -11 -24, 0 -24 Z" fill="#ffffff" transform="translate(276,90)"/>
+              <line x1="246" y1="90" x2="228" y2="90" stroke="#475569" stroke-width="2"/>
+              <polygon points="220,90 229,85 229,95" fill="#475569" stroke="none"/>
+
+              <path d="M 352 34 C 356 44, 370 44, 374 60" fill="none"/>
+              <polygon points="371,60 377,60 374,66" fill="#ffffff"/>
+              <path d="M 0 -24 C 11 -24, 21 -12, 20 4 C 19 16, 11 25, 0 25 C -11 25, -19 16, -20 4 C -21 -12, -11 -24, 0 -24 Z" fill="#ffffff" transform="translate(374,90)"/>
+              <line x1="404" y1="90" x2="422" y2="90" stroke="#475569" stroke-width="2"/>
+              <polygon points="430,90 421,85 421,95" fill="#475569" stroke="none"/>
+            </g>
+          </svg>
+          <div style="font-weight:700;text-align:left;max-width:620px;margin:12px auto 0;color:#0f172a;">
+            การทดลองในข้อใดมีโอกาสทำให้เกิดผลดังภาพได้มากที่สุด
+          </div>
+        </div>`,
+      s2_q13_svg: `
+        <div class="img-frame">
+          <!-- ภาพส่วนประกอบแจกันดอกไม้ -->
+          <svg viewBox="0 0 520 124" width="520" height="124" style="max-width:100%;height:auto;display:block;margin:0 auto;" role="img" aria-label="ส่วนประกอบผลงานแจกันดอกไม้ของโมเน่">
+            <!-- กรอบรูปและแจกัน -->
+            <rect x="182" y="12" width="66" height="96" fill="none" stroke="#1e293b" stroke-width="2.6"/>
+            <rect x="188" y="18" width="54" height="84" fill="#f8fafc" stroke="#1e293b" stroke-width="1.2"/>
+            <!-- ก้านดอก -->
+            <path d="M213,58 Q209,42 201,32 M217,58 Q221,47 229,39" fill="none" stroke="#1e293b" stroke-width="2"/>
+            <!-- กลีบดอก -->
+            <g fill="#ffffff" stroke="#1e293b" stroke-width="1.3">
+              <ellipse cx="197" cy="29" rx="5.5" ry="3.2" transform="rotate(-25 197 29)"/>
+              <ellipse cx="203" cy="34" rx="5" ry="2.9" transform="rotate(20 203 34)"/>
+              <ellipse cx="204" cy="27" rx="4.2" ry="2.7" transform="rotate(-55 204 27)"/>
+              <ellipse cx="227" cy="36" rx="5" ry="2.9" transform="rotate(-35 227 36)"/>
+              <ellipse cx="232" cy="41" rx="4.6" ry="2.7" transform="rotate(25 232 41)"/>
+              <ellipse cx="226" cy="43" rx="4.2" ry="2.5" transform="rotate(-10 226 43)"/>
+            </g>
+            <!-- แจกัน -->
+            <path d="M210,58 L220,58 C220,63 219,66 222,71 C228,78 229,86 225,94 L205,94 C201,86 202,78 208,71 C211,66 210,63 210,58 Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+
+            <!-- ลูกศรและข้อความฝั่งซ้าย -->
+            <text x="144" y="49" text-anchor="end" font-size="13.5" fill="#0f172a">ก้านดอกทำจากเชือก</text>
+            <line x1="150" y1="45" x2="200" y2="45" stroke="#1e293b" stroke-width="1.4"/>
+            <polygon points="207,45 199,41.5 199,48.5" fill="#1e293b"/>
+
+            <text x="144" y="85" text-anchor="end" font-size="13.5" fill="#0f172a">กรอบรูปทำจากไม้</text>
+            <line x1="150" y1="81" x2="173" y2="81" stroke="#1e293b" stroke-width="1.4"/>
+            <polygon points="180,81 172,77.5 172,84.5" fill="#1e293b"/>
+
+            <!-- ลูกศรและข้อความฝั่งขวา -->
+            <text x="284" y="38" text-anchor="start" font-size="13.5" fill="#0f172a">กลีบดอกทำจากเศษผ้าขนหนูหลากสี</text>
+            <line x1="278" y1="34" x2="243" y2="34" stroke="#1e293b" stroke-width="1.4"/>
+            <polygon points="236,34 244,30.5 244,37.5" fill="#1e293b"/>
+
+            <text x="284" y="64" text-anchor="start" font-size="13.5" fill="#0f172a">พื้นหลังทำจากกระดาษไข</text>
+            <line x1="278" y1="60" x2="245" y2="60" stroke="#1e293b" stroke-width="1.4"/>
+            <polygon points="238,60 246,56.5 246,63.5" fill="#1e293b"/>
+
+            <text x="284" y="90" text-anchor="start" font-size="13.5" fill="#0f172a">แจกันทำจากพลาสติกใส</text>
+            <line x1="278" y1="86" x2="233" y2="86" stroke="#1e293b" stroke-width="1.4"/>
+            <polygon points="226,86 234,82.5 234,89.5" fill="#1e293b"/>
+          </svg>
+
+          <div style="text-align:left;max-width:620px;margin:12px auto 8px;color:#0f172a;font-size:0.96rem;">
+            เมื่อฉายแสงจากหลอดไฟใส่ผลงานของโมเน่ตรงๆ จากมุมมองด้านหน้าและด้านข้าง ดังภาพ
+          </div>
+
+          <!-- ทิศทางการฉายแสง -->
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:28px;margin-bottom:12px;">
+            <div style="text-align:center;">
+              <svg viewBox="0 0 110 86" width="110" height="86" style="max-width:100%;height:auto;display:block;margin:0 auto;" role="img" aria-label="ฉายแสงจากด้านหน้า">
+                <rect x="31" y="6" width="48" height="70" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+                <rect x="35" y="10" width="40" height="62" fill="#f8fafc" stroke="#1e293b" stroke-width="1"/>
+                <path d="M53,43 Q50,31 44,21 M57,43 Q60,34 66,27" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+                <g fill="#ffffff" stroke="#1e293b" stroke-width="1.1">
+                  <ellipse cx="42" cy="19" rx="4.5" ry="2.6" transform="rotate(-25 42 19)"/>
+                  <ellipse cx="46" cy="23" rx="4" ry="2.4" transform="rotate(20 46 23)"/>
+                  <ellipse cx="65" cy="24" rx="4.2" ry="2.5" transform="rotate(-35 65 24)"/>
+                  <ellipse cx="68" cy="29" rx="3.8" ry="2.3" transform="rotate(25 68 29)"/>
+                </g>
+                <path d="M51,43 L59,43 C59,47 58,50 61,54 C65,60 66,66 63,71 L47,71 C44,66 45,60 49,54 C52,50 51,47 51,43 Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.2"/>
+                <line x1="20" y1="68" x2="43" y2="50" stroke="#0f172a" stroke-width="2"/>
+                <polygon points="48,46 39,48.5 43.5,54" fill="#0f172a"/>
+              </svg>
+              <div style="font-weight:600;font-size:0.9rem;">ฉายแสงจากด้านหน้า</div>
+            </div>
+            <div style="text-align:center;">
+              <svg viewBox="0 0 120 86" width="120" height="86" style="max-width:100%;height:auto;display:block;margin:0 auto;" role="img" aria-label="ฉายแสงจากด้านข้าง">
+                <rect x="24" y="6" width="48" height="70" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+                <rect x="28" y="10" width="40" height="62" fill="#f8fafc" stroke="#1e293b" stroke-width="1"/>
+                <path d="M46,43 Q43,31 37,21 M50,43 Q53,34 59,27" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+                <g fill="#ffffff" stroke="#1e293b" stroke-width="1.1">
+                  <ellipse cx="35" cy="19" rx="4.5" ry="2.6" transform="rotate(-25 35 19)"/>
+                  <ellipse cx="39" cy="23" rx="4" ry="2.4" transform="rotate(20 39 23)"/>
+                  <ellipse cx="58" cy="24" rx="4.2" ry="2.5" transform="rotate(-35 58 24)"/>
+                  <ellipse cx="61" cy="29" rx="3.8" ry="2.3" transform="rotate(25 61 29)"/>
+                </g>
+                <path d="M44,43 L52,43 C52,47 51,50 54,54 C58,60 59,66 56,71 L40,71 C37,66 38,60 42,54 C45,50 44,47 44,43 Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.2"/>
+                <line x1="112" y1="41" x2="84" y2="41" stroke="#0f172a" stroke-width="2"/>
+                <polygon points="76,41 85,37.2 85,44.8" fill="#0f172a"/>
+              </svg>
+              <div style="font-weight:600;font-size:0.9rem;">ฉายแสงจากด้านข้าง</div>
+            </div>
+          </div>
+
+          <div style="font-weight:700;text-align:left;max-width:620px;margin:8px auto 6px;color:#0f172a;">
+            ข้อใดแสดงลักษณะของเงาที่เกิดขึ้นบนฉากด้านตรงข้ามของหลอดไฟได้ถูกต้องมากที่สุด
+          </div>
+
+          <!-- ตารางตัวเลือก 1-4 -->
+          <table class="exam-table" style="margin-top:0;border-collapse:collapse;max-width:540px;">
+            <thead>
+              <tr>
+                <th style="width:42px;border:none;border-right:1px solid #64748b;background:transparent;"></th>
+                <th style="border-left:1px solid #64748b;width:45%;">เมื่อฉายแสงจากด้านหน้า</th>
+                <th style="width:45%;">เมื่อฉายแสงจากด้านข้าง</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="border:none;border-right:1px solid #64748b;background:transparent;text-align:right;font-weight:700;padding:8px 8px 8px 0;">1)</td>
+                <td style="border-left:1px solid #64748b;padding:6px;">
+                  <svg viewBox="0 0 68 82" width="60" height="72" style="display:block;margin:0 auto;" role="img" aria-label="เงาด้านหน้าตัวเลือก 1">
+                    <rect x="10" y="6" width="48" height="70" fill="#ffffff" stroke="#0f172a" stroke-width="3.6"/>
+                    <path d="M32,43 Q29,31 23,21 M36,43 Q39,34 45,27" fill="none" stroke="#0f172a" stroke-width="2.2"/>
+                    <g fill="#0f172a">
+                      <ellipse cx="21" cy="19" rx="5.2" ry="3" transform="rotate(-25 21 19)"/>
+                      <ellipse cx="25" cy="23" rx="4.5" ry="2.6" transform="rotate(20 25 23)"/>
+                      <ellipse cx="26" cy="16" rx="4" ry="2.5" transform="rotate(-50 26 16)"/>
+                      <ellipse cx="44" cy="24" rx="4.8" ry="2.8" transform="rotate(-35 44 24)"/>
+                      <ellipse cx="47" cy="29" rx="4.2" ry="2.5" transform="rotate(25 47 29)"/>
+                      <ellipse cx="42" cy="30" rx="3.8" ry="2.3" transform="rotate(-10 42 30)"/>
+                      <path d="M30,43 L38,43 C38,47 37,50 40,54 C44,60 45,66 42,71 L26,71 C23,66 24,60 28,54 C31,50 30,47 30,43 Z"/>
+                    </g>
+                  </svg>
+                </td>
+                <td style="text-align:center;">ไม่เกิดเงา</td>
+              </tr>
+              <tr>
+                <td style="border:none;border-right:1px solid #64748b;background:transparent;text-align:right;font-weight:700;padding:8px 8px 8px 0;">2)</td>
+                <td style="border-left:1px solid #64748b;padding:6px;">
+                  <svg viewBox="0 0 68 82" width="60" height="72" style="display:block;margin:0 auto;" role="img" aria-label="เงาด้านหน้าตัวเลือก 2">
+                    <rect x="10" y="6" width="48" height="70" fill="#cbd5e1" stroke="#334155" stroke-width="3.6"/>
+                    <path d="M32,43 Q29,31 23,21 M36,43 Q39,34 45,27" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+                    <g fill="#1e293b">
+                      <ellipse cx="21" cy="19" rx="5.2" ry="3" transform="rotate(-25 21 19)"/>
+                      <ellipse cx="25" cy="23" rx="4.5" ry="2.6" transform="rotate(20 25 23)"/>
+                      <ellipse cx="26" cy="16" rx="4" ry="2.5" transform="rotate(-50 26 16)"/>
+                      <ellipse cx="44" cy="24" rx="4.8" ry="2.8" transform="rotate(-35 44 24)"/>
+                      <ellipse cx="47" cy="29" rx="4.2" ry="2.5" transform="rotate(25 47 29)"/>
+                      <ellipse cx="42" cy="30" rx="3.8" ry="2.3" transform="rotate(-10 42 30)"/>
+                    </g>
+                    <path d="M30,43 L38,43 C38,47 37,50 40,54 C44,60 45,66 42,71 L26,71 C23,66 24,60 28,54 C31,50 30,47 30,43 Z" fill="#ffffff" stroke="#475569" stroke-width="1"/>
+                  </svg>
+                </td>
+                <td style="padding:6px;">
+                  <svg viewBox="0 0 68 82" width="60" height="72" style="display:block;margin:0 auto;" role="img" aria-label="เงาด้านข้างตัวเลือก 2">
+                    <path d="M32,43 Q29,31 23,21 M36,43 Q39,34 45,27" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+                    <g fill="#1e293b">
+                      <ellipse cx="21" cy="19" rx="5.2" ry="3" transform="rotate(-25 21 19)"/>
+                      <ellipse cx="25" cy="23" rx="4.5" ry="2.6" transform="rotate(20 25 23)"/>
+                      <ellipse cx="26" cy="16" rx="4" ry="2.5" transform="rotate(-50 26 16)"/>
+                      <ellipse cx="44" cy="24" rx="4.8" ry="2.8" transform="rotate(-35 44 24)"/>
+                      <ellipse cx="47" cy="29" rx="4.2" ry="2.5" transform="rotate(25 47 29)"/>
+                      <ellipse cx="42" cy="30" rx="3.8" ry="2.3" transform="rotate(-10 42 30)"/>
+                      <path d="M30,43 L38,43 C38,47 37,50 40,54 C44,60 45,66 42,71 L26,71 C23,66 24,60 28,54 C31,50 30,47 30,43 Z"/>
+                    </g>
+                  </svg>
+                </td>
+              </tr>
+              <tr>
+                <td style="border:none;border-right:1px solid #64748b;background:transparent;text-align:right;font-weight:700;padding:8px 8px 8px 0;">3)</td>
+                <td style="border-left:1px solid #64748b;padding:6px;">
+                  <svg viewBox="0 0 68 82" width="60" height="72" style="display:block;margin:0 auto;" role="img" aria-label="เงาด้านหน้าตัวเลือก 3">
+                    <rect x="10" y="6" width="48" height="70" fill="#cbd5e1" stroke="#334155" stroke-width="3.6"/>
+                    <path d="M32,43 Q29,31 23,21 M36,43 Q39,34 45,27" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+                    <g fill="#1e293b">
+                      <ellipse cx="21" cy="19" rx="5.2" ry="3" transform="rotate(-25 21 19)"/>
+                      <ellipse cx="25" cy="23" rx="4.5" ry="2.6" transform="rotate(20 25 23)"/>
+                      <ellipse cx="26" cy="16" rx="4" ry="2.5" transform="rotate(-50 26 16)"/>
+                      <ellipse cx="44" cy="24" rx="4.8" ry="2.8" transform="rotate(-35 44 24)"/>
+                      <ellipse cx="47" cy="29" rx="4.2" ry="2.5" transform="rotate(25 47 29)"/>
+                      <ellipse cx="42" cy="30" rx="3.8" ry="2.3" transform="rotate(-10 42 30)"/>
+                    </g>
+                    <path d="M30,43 L38,43 C38,47 37,50 40,54 C44,60 45,66 42,71 L26,71 C23,66 24,60 28,54 C31,50 30,47 30,43 Z" fill="#ffffff" stroke="#475569" stroke-width="1"/>
+                  </svg>
+                </td>
+                <td style="padding:6px;">
+                  <svg viewBox="0 0 68 82" width="60" height="72" style="display:block;margin:0 auto;" role="img" aria-label="เงาด้านข้างตัวเลือก 3">
+                    <line x1="34" y1="6" x2="34" y2="76" stroke="#1e293b" stroke-width="4.2"/>
+                  </svg>
+                </td>
+              </tr>
+              <tr>
+                <td style="border:none;border-right:1px solid #64748b;background:transparent;text-align:right;font-weight:700;padding:8px 8px 8px 0;">4)</td>
+                <td style="border-left:1px solid #64748b;padding:6px;">
+                  <svg viewBox="0 0 68 82" width="60" height="72" style="display:block;margin:0 auto;" role="img" aria-label="เงาด้านหน้าตัวเลือก 4">
+                    <rect x="10" y="6" width="48" height="70" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+                    <path d="M30,43 L38,43 C38,47 37,50 40,54 C44,60 45,66 42,71 L26,71 C23,66 24,60 28,54 C31,50 30,47 30,43 Z" fill="#ffffff"/>
+                  </svg>
+                </td>
+                <td style="padding:6px;">
+                  <svg viewBox="0 0 68 82" width="60" height="72" style="display:block;margin:0 auto;" role="img" aria-label="เงาด้านข้างตัวเลือก 4">
+                    <line x1="34" y1="6" x2="34" y2="76" stroke="#1e293b" stroke-width="4.2"/>
+                  </svg>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>`,
+      s2_q14_svg: `
+        <div class="img-frame">
+          <svg viewBox="0 0 360 190" width="360" height="190" style="max-width:100%;height:auto;display:block;margin:0 auto;" role="img" aria-label="เครื่องดนตรีคาลิมบา แสดงซี่โลหะและกล่องไม้">
+            <!-- กล่องไม้คาลิมบา -->
+            <polygon points="118,22 252,70 156,168 38,108" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+            <polygon points="38,108 156,168 156,184 38,124" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.8"/>
+            <polygon points="156,168 252,70 252,86 156,184" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.8"/>
+            <!-- โพรงอากาศ (รูกลม) -->
+            <ellipse cx="166" cy="96" rx="18" ry="14" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+            <!-- สะพานยึดซี่โลหะ -->
+            <line x1="94" y1="54" x2="176" y2="86" stroke="#475569" stroke-width="4"/>
+            <line x1="104" y1="42" x2="186" y2="74" stroke="#94a3b8" stroke-width="2.5"/>
+            <!-- ซี่โลหะ (Tines: ตรงกลางยาวสุด) -->
+            <g stroke="#0f172a" stroke-width="2.2" stroke-linecap="round">
+              <line x1="112" y1="46" x2="88" y2="74"/>
+              <line x1="120" y1="49" x2="90" y2="84"/>
+              <line x1="128" y1="52" x2="92" y2="94"/>
+              <line x1="136" y1="55" x2="94" y2="104"/>
+              <line x1="144" y1="58" x2="100" y2="112"/>
+              <line x1="152" y1="61" x2="112" y2="112"/>
+              <line x1="160" y1="64" x2="126" y2="108"/>
+              <line x1="168" y1="67" x2="140" y2="100"/>
+              <line x1="176" y1="70" x2="152" y2="94"/>
+            </g>
+            <!-- ลูกศรชี้ซี่โลหะและกล่องไม้ -->
+            <line x1="252" y1="32" x2="162" y2="54" stroke="#0f172a" stroke-width="2"/>
+            <polygon points="154,56 164,49 166,58" fill="#0f172a"/>
+            <text x="260" y="36" font-size="14" font-weight="700" fill="#0f172a">ซี่โลหะ</text>
+            <line x1="254" y1="104" x2="191" y2="98" stroke="#0f172a" stroke-width="2"/>
+            <polygon points="183,97 193,93 192,102" fill="#0f172a"/>
+            <text x="262" y="109" font-size="14" font-weight="700" fill="#0f172a">กล่องไม้</text>
+          </svg>
+        </div>`,
+      s2_q16_svg: `
+        <div class="img-frame">
+          <svg viewBox="0 0 460 212" width="460" height="212" style="max-width:100%;height:auto;display:block;margin:0 auto;" role="img" aria-label="วงจรไฟฟ้าที่มีหลอดไฟ 5 ดวง ถ่านไฟฉาย 2 ก้อน และสวิตช์ A ถึง F">
+            <!-- สายไฟโครงสร้างหลัก -->
+            <g fill="none" stroke="#1e293b" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter">
+              <!-- รางบน -->
+              <polyline points="44,115 44,80 148,80"/>
+              <line x1="178" y1="80" x2="272" y2="80"/>
+              <polyline points="302,80 400,80 400,88"/>
+              <!-- รางล่าง -->
+              <polyline points="44,145 44,180 340,180"/>
+              <polyline points="370,180 400,180 400,164"/>
+              <!-- เส้นแนวตั้ง E -->
+              <line x1="128" y1="80" x2="128" y2="115"/>
+              <line x1="128" y1="145" x2="128" y2="180"/>
+              <!-- เส้นแนวตั้ง C -->
+              <line x1="252" y1="80" x2="252" y2="115"/>
+              <line x1="252" y1="145" x2="252" y2="180"/>
+            </g>
+
+            <!-- จุดต่อสายไฟ -->
+            <g fill="#1e293b">
+              <circle cx="128" cy="80" r="3"/>
+              <circle cx="128" cy="180" r="3"/>
+              <circle cx="252" cy="80" r="3"/>
+              <circle cx="252" cy="180" r="3"/>
+            </g>
+
+            <!-- หลอดไฟแถวบน (L1, L2, L3) -->
+            <g>
+              <!-- L1 (cx=86, y=80) -->
+              <circle cx="86" cy="44" r="15" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+              <path d="M81,55 L83,42 L86,46 L89,42 L91,55" fill="none" stroke="#64748b" stroke-width="1.3"/>
+              <rect x="78" y="57" width="16" height="6" fill="#f8fafc" stroke="#1e293b" stroke-width="1.2"/>
+              <rect x="78" y="63" width="16" height="16" rx="2" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.6"/>
+              <line x1="78" y1="68" x2="94" y2="68" stroke="#475569" stroke-width="1.2"/>
+              <line x1="78" y1="73" x2="94" y2="73" stroke="#475569" stroke-width="1.2"/>
+              <path d="M81,79 Q86,84 91,79 Z" fill="#475569"/>
+              <!-- L2 (cx=212, y=80) -->
+              <circle cx="212" cy="44" r="15" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+              <path d="M207,55 L209,42 L212,46 L215,42 L217,55" fill="none" stroke="#64748b" stroke-width="1.3"/>
+              <rect x="204" y="57" width="16" height="6" fill="#f8fafc" stroke="#1e293b" stroke-width="1.2"/>
+              <rect x="204" y="63" width="16" height="16" rx="2" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.6"/>
+              <line x1="204" y1="68" x2="220" y2="68" stroke="#475569" stroke-width="1.2"/>
+              <line x1="204" y1="73" x2="220" y2="73" stroke="#475569" stroke-width="1.2"/>
+              <path d="M207,79 Q212,84 217,79 Z" fill="#475569"/>
+              <!-- L3 (cx=342, y=80) -->
+              <circle cx="342" cy="44" r="15" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+              <path d="M337,55 L339,42 L342,46 L345,42 L347,55" fill="none" stroke="#64748b" stroke-width="1.3"/>
+              <rect x="334" y="57" width="16" height="6" fill="#f8fafc" stroke="#1e293b" stroke-width="1.2"/>
+              <rect x="334" y="63" width="16" height="16" rx="2" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.6"/>
+              <line x1="334" y1="68" x2="350" y2="68" stroke="#475569" stroke-width="1.2"/>
+              <line x1="334" y1="73" x2="350" y2="73" stroke="#475569" stroke-width="1.2"/>
+              <path d="M337,79 Q342,84 347,79 Z" fill="#475569"/>
+            </g>
+
+            <!-- หลอดไฟแถวล่าง (L4, L5) -->
+            <g>
+              <!-- L4 (cx=188, y=180) -->
+              <circle cx="188" cy="144" r="15" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+              <path d="M183,155 L185,142 L188,146 L191,142 L193,155" fill="none" stroke="#64748b" stroke-width="1.3"/>
+              <rect x="180" y="157" width="16" height="6" fill="#f8fafc" stroke="#1e293b" stroke-width="1.2"/>
+              <rect x="180" y="163" width="16" height="16" rx="2" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.6"/>
+              <line x1="180" y1="168" x2="196" y2="168" stroke="#475569" stroke-width="1.2"/>
+              <line x1="180" y1="173" x2="196" y2="173" stroke="#475569" stroke-width="1.2"/>
+              <path d="M183,179 Q188,184 193,179 Z" fill="#475569"/>
+              <!-- L5 (cx=302, y=180) -->
+              <circle cx="302" cy="144" r="15" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+              <path d="M297,155 L299,142 L302,146 L305,142 L307,155" fill="none" stroke="#64748b" stroke-width="1.3"/>
+              <rect x="294" y="157" width="16" height="6" fill="#f8fafc" stroke="#1e293b" stroke-width="1.2"/>
+              <rect x="294" y="163" width="16" height="16" rx="2" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.6"/>
+              <line x1="294" y1="168" x2="310" y2="168" stroke="#475569" stroke-width="1.2"/>
+              <line x1="294" y1="173" x2="310" y2="173" stroke="#475569" stroke-width="1.2"/>
+              <path d="M297,179 Q302,184 307,179 Z" fill="#475569"/>
+            </g>
+
+            <!-- ถ่านไฟฉาย 2 ก้อน -->
+            <g>
+              <rect x="394" y="88" width="12" height="5" fill="#94a3b8" stroke="#1e293b" stroke-width="1.4"/>
+              <rect x="386" y="93" width="28" height="33" rx="3" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.8"/>
+              <text x="400" y="105" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">+</text>
+              <text x="400" y="123" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">−</text>
+
+              <rect x="394" y="126" width="12" height="5" fill="#94a3b8" stroke="#1e293b" stroke-width="1.4"/>
+              <rect x="386" y="131" width="28" height="33" rx="3" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.8"/>
+              <text x="400" y="143" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">+</text>
+              <text x="400" y="161" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">−</text>
+            </g>
+
+            <!-- สวิตช์ทั้งหมด (เปิดอยู่) -->
+            <g stroke="#1e293b" stroke-width="2" stroke-linecap="round">
+              <!-- สวิตช์ F -->
+              <line x1="44" y1="145" x2="32" y2="119"/>
+              <circle cx="44" cy="115" r="3" fill="#ffffff"/>
+              <circle cx="44" cy="145" r="3" fill="#ffffff"/>
+              <!-- สวิตช์ E -->
+              <line x1="128" y1="145" x2="116" y2="119"/>
+              <circle cx="128" cy="115" r="3" fill="#ffffff"/>
+              <circle cx="128" cy="145" r="3" fill="#ffffff"/>
+              <!-- สวิตช์ C -->
+              <line x1="252" y1="145" x2="240" y2="119"/>
+              <circle cx="252" cy="115" r="3" fill="#ffffff"/>
+              <circle cx="252" cy="145" r="3" fill="#ffffff"/>
+              <!-- สวิตช์ D -->
+              <line x1="148" y1="80" x2="174" y2="66"/>
+              <circle cx="148" cy="80" r="3" fill="#ffffff"/>
+              <circle cx="178" cy="80" r="3" fill="#ffffff"/>
+              <!-- สวิตช์ B -->
+              <line x1="272" y1="80" x2="298" y2="66"/>
+              <circle cx="272" cy="80" r="3" fill="#ffffff"/>
+              <circle cx="302" cy="80" r="3" fill="#ffffff"/>
+              <!-- สวิตช์ A -->
+              <line x1="340" y1="180" x2="366" y2="166"/>
+              <circle cx="340" cy="180" r="3" fill="#ffffff"/>
+              <circle cx="370" cy="180" r="3" fill="#ffffff"/>
+            </g>
+
+            <!-- ป้ายชื่อสวิตช์ -->
+            <g font-size="14" font-weight="700" fill="#0f172a">
+              <text x="24" y="136" text-anchor="end">F</text>
+              <text x="108" y="136" text-anchor="end">E</text>
+              <text x="263" y="136" text-anchor="start">C</text>
+              <text x="163" y="100" text-anchor="middle">D</text>
+              <text x="287" y="100" text-anchor="middle">B</text>
+              <text x="355" y="200" text-anchor="middle">A</text>
+            </g>
+          </svg>
+
+          <!-- ตารางตัวเลือก 1-4 -->
+          <table class="exam-table" style="margin-top:14px;">
+            <thead>
+              <tr>
+                <th>ตัวเลือก</th>
+                <th>สวิตช์ A</th>
+                <th>สวิตช์ B</th>
+                <th>สวิตช์ C</th>
+                <th>สวิตช์ D</th>
+                <th>สวิตช์ E</th>
+                <th>สวิตช์ F</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-weight:700;">1)</td>
+                <td>ON</td><td>ON</td><td>ON</td><td>ON</td><td>ON</td><td>OFF</td>
+              </tr>
+              <tr>
+                <td style="font-weight:700;">2)</td>
+                <td>ON</td><td>ON</td><td>OFF</td><td>ON</td><td>OFF</td><td>ON</td>
+              </tr>
+              <tr>
+                <td style="font-weight:700;">3)</td>
+                <td>ON</td><td>ON</td><td>ON</td><td>OFF</td><td>OFF</td><td>ON</td>
+              </tr>
+              <tr>
+                <td style="font-weight:700;">4)</td>
+                <td>ON</td><td>ON</td><td>ON</td><td>ON</td><td>ON</td><td>ON</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>`,
+      s2_q19_svg: `
+        <div class="img-frame">
+          <svg viewBox="0 0 500 162" width="500" height="162" style="max-width:100%;height:auto;display:block;margin:0 auto;" role="img" aria-label="แผนภาพน้องเนยใช้มือวัดระยะเชิงมุมของดาวจากเส้นขอบฟ้า">
+            <!-- เส้นขอบฟ้า -->
+            <line x1="20" y1="132" x2="326" y2="132" stroke="#1e293b" stroke-width="1.6"/>
+            <text x="334" y="136" font-size="14.5" font-weight="700" fill="#0f172a">เส้นขอบฟ้า (Horizon)</text>
+
+            <!-- เส้นประแนวสายตา -->
+            <g stroke="#334155" stroke-width="1.3" stroke-dasharray="4 3">
+              <line x1="101" y1="75" x2="286" y2="29"/>
+              <line x1="101" y1="76" x2="296" y2="76"/>
+              <line x1="101" y1="77" x2="296" y2="132"/>
+            </g>
+
+            <!-- ดาว 5 แฉก -->
+            <polygon points="296,14 299.1,21.8 307.4,22.3 301,27.6 303.1,35.7 296,31.2 288.9,35.7 291,27.6 284.6,22.3 292.9,21.8" fill="#fde047" stroke="#1e293b" stroke-width="1.5"/>
+
+            <!-- หางม้าและยางรัดผม -->
+            <path d="M 63 59 C 47 45, 34 54, 34 70 C 34 81, 41 87, 38 99 C 37 106, 42 111, 49 110 C 56 109, 60 101, 60 93 C 60 85, 57 79, 60 72 Z" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.6"/>
+            <ellipse cx="61" cy="65" rx="3" ry="5" transform="rotate(-20 61 65)" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.3"/>
+
+            <!-- โครงหน้าและลำคอ -->
+            <path d="M 62 60 C 63 44, 78 36, 93 40 C 103 43, 106 51, 104 59 C 103 63, 104 68, 105 71 C 106 73, 109 76, 109 79 C 109 82, 105 83, 104 85 C 105 89, 103 93, 100 95 C 100 100, 96 104, 90 105 L 90 115 L 74 115 L 74 96 C 65 93, 60 83, 62 72 Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+
+            <!-- ทรงผมด้านบน -->
+            <path d="M 62 60 C 63 44, 78 36, 93 40 C 103 43, 106 51, 104 59 C 101 56, 96 56, 93 61 C 89 55, 83 56, 80 63 C 77 69, 76 77, 74 86 C 67 84, 62 76, 62 66 Z" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.5"/>
+
+            <!-- ใบหูและดวงตา -->
+            <path d="M 74 74 C 69 74, 68 83, 74 84" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+            <circle cx="97" cy="75" r="1.7" fill="#1e293b"/>
+
+            <!-- ลำตัวเสื้อ -->
+            <path d="M 68 132 L 68 113 Q 71 105 82 105 Q 92 105 95 113 L 95 132" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+
+            <!-- แขนซ้าย (ด้านบน: ท่ากางนิ้วก้อยกับนิ้วชี้) -->
+            <path d="M 106 101 L 158 68 C 160 66, 164 60, 167 57.5 C 169.5 56, 172.5 58, 171 61 L 167 66 C 168 67.5, 169 69, 169 71 C 172 70, 176 69.5, 184 69.5 C 187.5 69.5, 188 73.5, 184.5 74.5 L 168 75.5 L 111 109 Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.55"/>
+            <path d="M 164 67 C 166 66, 168 67, 167 70" fill="none" stroke="#1e293b" stroke-width="1.1"/>
+            <path d="M 164 70 C 167 69, 169 71, 167 73.5" fill="none" stroke="#1e293b" stroke-width="1.1"/>
+
+            <!-- แขนขวา (ด้านล่าง: ท่ากำปั้น) -->
+            <path d="M 114 106 L 168 81 C 171 77.5, 178 76, 184 77 C 188 78, 190 81, 190 85 C 191 88, 190 92, 188 95 C 186 99, 180 100.5, 175 99 C 172 98, 170 96, 169 94 L 119 117 Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+            <g fill="none" stroke="#1e293b" stroke-width="1.2">
+              <path d="M 183 78 C 181 80, 181 83, 184 83.5 L 189 83.5"/>
+              <path d="M 184 83.5 C 181 85, 181 88, 184 89 L 189.5 89"/>
+              <path d="M 184 89 C 181 90.5, 181 93.5, 184 94.5 L 188 94.5"/>
+              <path d="M 183.5 94.5 C 181 96, 181 98.5, 184 99"/>
+            </g>
+
+            <!-- แขนเสื้อและคอเสื้อ -->
+            <path d="M 92 106 L 116 97 L 122 112 L 95 123 Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+            <path d="M 74 107 Q 82 114 91 107" fill="none" stroke="#1e293b" stroke-width="1.4"/>
+          </svg>
+          <div style="font-weight:700;text-align:left;max-width:620px;margin:10px auto 0;color:#0f172a;">
+            ข้อใดระบุมุมทิศและมุมเงยของดาวที่น้องเนยเห็นได้ถูกต้อง
+          </div>
+        </div>`,
+      s2_q20_svg: `
+        <div class="img-frame">
+          <svg viewBox="0 0 260 210" width="260" height="210" style="max-width:100%;height:auto;display:block;margin:0 auto;" role="img" aria-label="ภาพก้อนหยาดน้ำฟ้าสีขาวขุ่นขนาดใหญ่ 2 ก้อนวางบนฝ่ามือ">
+            <!-- พื้นหลัง -->
+            <rect x="8" y="6" width="244" height="198" rx="8" fill="#cfc9bd" stroke="#94a3b8" stroke-width="1.2"/>
+
+            <!-- ฝ่ามือและนิ้วมือ -->
+            <path d="M 34 204 L 68 118 C 72 104, 78 86, 86 64 C 91 50, 99 30, 108 26 C 115 23, 121 30, 118 42 C 124 22, 132 10, 141 11 C 149 12, 152 24, 148 40 C 154 20, 165 8, 173 10 C 181 12, 182 26, 177 44 C 186 24, 196 14, 204 18 C 211 22, 209 36, 202 54 L 184 102 C 180 120, 174 140, 166 158 C 158 176, 148 192, 138 204 Z" fill="#e8b4a6" stroke="#b57d70" stroke-width="1.2"/>
+            <g fill="none" stroke="#c98e80" stroke-width="1.2">
+              <path d="M 118 42 L 108 82"/>
+              <path d="M 148 40 L 138 82"/>
+              <path d="M 177 44 L 164 88"/>
+            </g>
+            <!-- แหวนที่นิ้วนาง -->
+            <path d="M 164 102 Q 174 106 182 103" fill="none" stroke="#cbd5e1" stroke-width="2.6"/>
+            <path d="M 164 102 Q 174 106 182 103" fill="none" stroke="#64748b" stroke-width="0.7"/>
+
+            <!-- เงาใต้ก้อนหยาดน้ำฟ้า -->
+            <ellipse cx="134" cy="62" rx="39" ry="36" fill="#9c6d63" opacity="0.28"/>
+            <ellipse cx="120" cy="140" rx="38" ry="35" fill="#9c6d63" opacity="0.28"/>
+
+            <!-- ก้อนบน -->
+            <g>
+              <path d="M 96 36 C 102 22, 114 14, 130 16 C 138 14, 149 18, 156 26 C 166 32, 173 45, 170 59 C 169 72, 162 84, 152 90 C 142 96, 126 98, 112 91 C 100 84, 91 72, 91 58 C 88 49, 91 41, 96 36 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+              <path d="M 158 34 C 166 44, 168 62, 158 76 C 148 88, 130 94, 114 88 C 128 88, 146 78, 152 62 C 156 50, 156 41, 158 34 Z" fill="#e2e8f0" opacity="0.65"/>
+              <g fill="none" stroke="#cbd5e1" stroke-width="1.1" opacity="0.65" stroke-linecap="round">
+                <path d="M 104 42 Q 124 30 144 38"/>
+                <path d="M 106 60 Q 128 50 150 62"/>
+                <path d="M 114 76 Q 132 70 146 74"/>
+              </g>
+              <ellipse cx="116" cy="36" rx="16" ry="8" transform="rotate(-24 116 36)" fill="#ffffff" opacity="0.9"/>
+            </g>
+
+            <!-- ก้อนล่าง -->
+            <g>
+              <path d="M 84 116 C 92 100, 110 93, 128 97 C 142 99, 154 110, 158 124 C 162 138, 156 154, 144 166 C 132 176, 114 179, 98 172 C 84 164, 76 148, 78 132 C 77 125, 80 120, 84 116 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+              <path d="M 148 114 C 156 126, 156 144, 146 158 C 134 170, 116 175, 100 170 C 118 168, 134 158, 142 142 C 147 131, 147 121, 148 114 Z" fill="#e2e8f0" opacity="0.65"/>
+              <g fill="none" stroke="#cbd5e1" stroke-width="1.1" opacity="0.65" stroke-linecap="round">
+                <path d="M 92 124 Q 112 112 134 120"/>
+                <path d="M 90 142 Q 114 134 138 144"/>
+                <path d="M 102 158 Q 118 153 132 156"/>
+              </g>
+              <ellipse cx="104" cy="116" rx="16" ry="8" transform="rotate(-22 104 116)" fill="#ffffff" opacity="0.9"/>
+            </g>
+
+            <!-- ขอบแขนเสื้อไหมพรม -->
+            <path d="M 30 204 C 34 186, 40 166, 48 156 C 64 166, 86 184, 96 204 Z" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1.2"/>
+            <g stroke="#94a3b8" stroke-width="0.9" opacity="0.6">
+              <line x1="42" y1="202" x2="54" y2="166"/>
+              <line x1="52" y1="202" x2="62" y2="172"/>
+              <line x1="62" y1="202" x2="70" y2="178"/>
+              <line x1="72" y1="202" x2="78" y2="184"/>
+              <line x1="82" y1="202" x2="86" y2="190"/>
+            </g>
+          </svg>
+        </div>`,
+      s2_q21_svg: `
+        <div class="img-frame">
+          <!-- ภาพสุริยุปราคาเต็มดวง -->
+          <svg viewBox="0 0 260 156" width="260" height="156" style="max-width:100%;height:auto;display:block;margin:0 auto;border-radius:4px;" role="img" aria-label="ภาพปรากฏการณ์สุริยุปราคาเต็มดวงและแสงโคโรนา">
+            <defs>
+              <radialGradient id="q21_corona" gradientUnits="userSpaceOnUse" cx="130" cy="78" r="76">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="47%" stop-color="#ffffff"/>
+                <stop offset="56%" stop-color="#e5e7eb"/>
+                <stop offset="68%" stop-color="#9ca3af"/>
+                <stop offset="82%" stop-color="#4b5058"/>
+                <stop offset="100%" stop-color="#282a2f"/>
+              </radialGradient>
+              <radialGradient id="q21_plume" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#f8fafc" stop-opacity="0.62"/>
+                <stop offset="45%" stop-color="#cbd5e1" stop-opacity="0.24"/>
+                <stop offset="100%" stop-color="#282a2f" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <!-- พื้นหลังอวกาศและวงแสงโคโรนา -->
+            <rect x="0" y="0" width="260" height="156" fill="#282a2f"/>
+            <rect x="0" y="0" width="260" height="156" fill="url(#q21_corona)"/>
+
+            <!-- ลำแสงโคโรนาฟุ้งเฉียง -->
+            <ellipse cx="145" cy="48" rx="18" ry="48" transform="rotate(24 145 48)" fill="url(#q21_plume)"/>
+            <ellipse cx="164" cy="96" rx="58" ry="20" transform="rotate(28 164 96)" fill="url(#q21_plume)"/>
+            <ellipse cx="95" cy="93" rx="54" ry="22" transform="rotate(-38 95 93)" fill="url(#q21_plume)"/>
+
+            <!-- เงาดำของดวงจันทร์บดบังดวงอาทิตย์ -->
+            <circle cx="130" cy="78" r="35" fill="#17181b"/>
+            <circle cx="130" cy="78" r="35.6" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="0.65"/>
+          </svg>
+
+          <!-- คำอธิบายสัญลักษณ์ -->
+          <div style="text-align:left;max-width:520px;margin:12px auto 6px;font-weight:600;color:#0f172a;">
+            กำหนดสัญลักษณ์ ดังนี้
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;max-width:520px;margin:0 auto 10px;color:#0f172a;font-size:0.95rem;">
+            <span style="display:inline-flex;align-items:center;margin-right:22px;margin-bottom:6px;">
+              <svg viewBox="0 0 36 36" width="28" height="28" style="flex-shrink:0;margin-right:6px;" aria-hidden="true">
+                <g stroke="#1e293b" stroke-width="1.5" stroke-linecap="round">
+                  <line x1="18" y1="2" x2="18" y2="7"/>
+                  <line x1="18" y1="29" x2="18" y2="34"/>
+                  <line x1="2" y1="18" x2="7" y2="18"/>
+                  <line x1="29" y1="18" x2="34" y2="18"/>
+                  <line x1="6.7" y1="6.7" x2="10.2" y2="10.2"/>
+                  <line x1="25.8" y1="25.8" x2="29.3" y2="29.3"/>
+                  <line x1="29.3" y1="6.7" x2="25.8" y2="10.2"/>
+                  <line x1="10.2" y1="25.8" x2="6.7" y2="29.3"/>
+                </g>
+                <circle cx="18" cy="18" r="8" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+              </svg>
+              <span>แทน ดวงอาทิตย์</span>
+            </span>
+            <span style="display:inline-flex;align-items:center;margin-right:22px;margin-bottom:6px;">
+              <svg viewBox="0 0 32 32" width="25" height="25" style="flex-shrink:0;margin-right:6px;" aria-hidden="true">
+                <defs>
+                  <clipPath id="q21_ec_leg"><circle cx="16" cy="16" r="11.5"/></clipPath>
+                </defs>
+                <circle cx="16" cy="16" r="11.5" fill="#ffffff"/>
+                <g clip-path="url(#q21_ec_leg)" fill="#1e293b">
+                  <path d="M4,8 C7,5 12,4 16,6 C19,7 22,5 25,8 C27,10 25,13 22,12 C20,12 18,14 17,17 C16,19 14,19 13,16 C12,13 9,12 7,15 C5,17 4,14 4,8 Z"/>
+                  <path d="M18,21 C20,19 24,20 26,23 C27,26 24,28 21,27 C18,26 17,23 18,21 Z"/>
+                  <path d="M6,20 C8,19 10,21 9,23 C8,25 6,24 6,22 Z"/>
+                </g>
+                <circle cx="16" cy="16" r="11.5" fill="none" stroke="#1e293b" stroke-width="1.7"/>
+              </svg>
+              <span>แทน โลก</span>
+            </span>
+            <span style="display:inline-flex;align-items:center;margin-bottom:6px;">
+              <svg viewBox="0 0 26 26" width="20" height="20" style="flex-shrink:0;margin-right:6px;" aria-hidden="true">
+                <circle cx="13" cy="13" r="9.5" fill="#f8fafc" stroke="#1e293b" stroke-width="1.4"/>
+                <circle cx="9.8" cy="10.2" r="2.2" fill="none" stroke="#475569" stroke-width="1"/>
+                <circle cx="15.8" cy="12" r="1.4" fill="#94a3b8"/>
+                <circle cx="12.2" cy="16.4" r="1.8" fill="none" stroke="#475569" stroke-width="0.9"/>
+                <circle cx="16.6" cy="16.5" r="1" fill="#64748b"/>
+                <circle cx="13.8" cy="8.2" r="0.9" fill="#64748b"/>
+              </svg>
+              <span>แทน ดวงจันทร์</span>
+            </span>
+          </div>
+
+          <!-- คำถามย่อย -->
+          <div style="font-weight:700;text-align:left;max-width:520px;margin:6px auto 10px;color:#0f172a;">
+            แผนภาพใดแสดงตำแหน่งสัมพัทธ์ของ ดวงอาทิตย์ โลก และ ดวงจันทร์ ในขณะเกิดเหตุการณ์ดังกล่าวได้ถูกต้อง
+          </div>
+
+          <!-- ตัวเลือก 1-4 แบบ 2x2 -->
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:520px;margin:0 auto;">
+            <!-- ข้อ 1 -->
+            <div style="border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;background:#ffffff;">
+              <div style="font-weight:700;font-size:0.95rem;color:#0f172a;text-align:left;">1)</div>
+              <svg viewBox="0 0 210 90" width="210" height="90" style="max-width:100%;height:auto;display:block;margin:0 auto;" role="img" aria-label="ตัวเลือก 1: ดวงจันทร์ ดวงอาทิตย์ โลก">
+                <g transform="translate(32,45)">
+                  <circle cx="0" cy="0" r="8.5" fill="#f8fafc" stroke="#1e293b" stroke-width="1.4"/>
+                  <circle cx="-2.8" cy="-2.4" r="1.9" fill="none" stroke="#475569" stroke-width="0.9"/>
+                  <circle cx="2.6" cy="-1.2" r="1.2" fill="#94a3b8"/>
+                  <circle cx="-0.8" cy="3.2" r="1.5" fill="none" stroke="#475569" stroke-width="0.8"/>
+                  <circle cx="3.3" cy="3.3" r="0.9" fill="#64748b"/>
+                </g>
+                <g transform="translate(101,45)">
+                  <g stroke="#1e293b" stroke-width="1.8" stroke-linecap="round">
+                    <line x1="0" y1="-34" x2="0" y2="-22"/>
+                    <line x1="0" y1="22" x2="0" y2="34"/>
+                    <line x1="-34" y1="0" x2="-22" y2="0"/>
+                    <line x1="22" y1="0" x2="34" y2="0"/>
+                    <line x1="-24" y1="-24" x2="-15.5" y2="-15.5"/>
+                    <line x1="15.5" y1="15.5" x2="24" y2="24"/>
+                    <line x1="24" y1="-24" x2="15.5" y2="-15.5"/>
+                    <line x1="-15.5" y1="15.5" x2="-24" y2="24"/>
+                  </g>
+                  <circle cx="0" cy="0" r="16.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.9"/>
+                </g>
+                <g transform="translate(174,45)">
+                  <defs><clipPath id="q21_ec1"><circle cx="0" cy="0" r="13.5"/></clipPath></defs>
+                  <circle cx="0" cy="0" r="13.5" fill="#ffffff"/>
+                  <g clip-path="url(#q21_ec1)" fill="#1e293b">
+                    <path d="M-13,-9 C-9,-12 -4,-13 1,-11 C4,-10 7,-12 10,-9 C12,-7 10,-3 7,-4 C4,-5 2,-2 1,1 C0,4 -2,4 -3,0 C-4,-3 -7,-4 -10,-1 C-12,1 -13,-2 -13,-9 Z"/>
+                    <path d="M3,6 C6,4 10,5 12,8 C13,11 10,13 6,12 C3,11 2,8 3,6 Z"/>
+                    <path d="M-11,5 C-9,4 -7,6 -8,9 C-9,11 -11,10 -11,7 Z"/>
+                  </g>
+                  <circle cx="0" cy="0" r="13.5" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+                </g>
+              </svg>
+            </div>
+
+            <!-- ข้อ 2 -->
+            <div style="border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;background:#ffffff;">
+              <div style="font-weight:700;font-size:0.95rem;color:#0f172a;text-align:left;">2)</div>
+              <svg viewBox="0 0 210 90" width="210" height="90" style="max-width:100%;height:auto;display:block;margin:0 auto;" role="img" aria-label="ตัวเลือก 2: ดวงจันทร์ โลก ดวงอาทิตย์">
+                <g transform="translate(36,45)">
+                  <circle cx="0" cy="0" r="8.5" fill="#f8fafc" stroke="#1e293b" stroke-width="1.4"/>
+                  <circle cx="-2.8" cy="-2.4" r="1.9" fill="none" stroke="#475569" stroke-width="0.9"/>
+                  <circle cx="2.6" cy="-1.2" r="1.2" fill="#94a3b8"/>
+                  <circle cx="-0.8" cy="3.2" r="1.5" fill="none" stroke="#475569" stroke-width="0.8"/>
+                  <circle cx="3.3" cy="3.3" r="0.9" fill="#64748b"/>
+                </g>
+                <g transform="translate(70,45)">
+                  <defs><clipPath id="q21_ec2"><circle cx="0" cy="0" r="13.5"/></clipPath></defs>
+                  <circle cx="0" cy="0" r="13.5" fill="#ffffff"/>
+                  <g clip-path="url(#q21_ec2)" fill="#1e293b">
+                    <path d="M-13,-9 C-9,-12 -4,-13 1,-11 C4,-10 7,-12 10,-9 C12,-7 10,-3 7,-4 C4,-5 2,-2 1,1 C0,4 -2,4 -3,0 C-4,-3 -7,-4 -10,-1 C-12,1 -13,-2 -13,-9 Z"/>
+                    <path d="M3,6 C6,4 10,5 12,8 C13,11 10,13 6,12 C3,11 2,8 3,6 Z"/>
+                    <path d="M-11,5 C-9,4 -7,6 -8,9 C-9,11 -11,10 -11,7 Z"/>
+                  </g>
+                  <circle cx="0" cy="0" r="13.5" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+                </g>
+                <g transform="translate(154,45)">
+                  <g stroke="#1e293b" stroke-width="1.8" stroke-linecap="round">
+                    <line x1="0" y1="-34" x2="0" y2="-22"/>
+                    <line x1="0" y1="22" x2="0" y2="34"/>
+                    <line x1="-34" y1="0" x2="-22" y2="0"/>
+                    <line x1="22" y1="0" x2="34" y2="0"/>
+                    <line x1="-24" y1="-24" x2="-15.5" y2="-15.5"/>
+                    <line x1="15.5" y1="15.5" x2="24" y2="24"/>
+                    <line x1="24" y1="-24" x2="15.5" y2="-15.5"/>
+                    <line x1="-15.5" y1="15.5" x2="-24" y2="24"/>
+                  </g>
+                  <circle cx="0" cy="0" r="16.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.9"/>
+                </g>
+              </svg>
+            </div>
+
+            <!-- ข้อ 3 -->
+            <div style="border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;background:#ffffff;">
+              <div style="font-weight:700;font-size:0.95rem;color:#0f172a;text-align:left;">3)</div>
+              <svg viewBox="0 0 210 90" width="210" height="90" style="max-width:100%;height:auto;display:block;margin:0 auto;" role="img" aria-label="ตัวเลือก 3: โลก ดวงจันทร์ ดวงอาทิตย์">
+                <g transform="translate(42,45)">
+                  <defs><clipPath id="q21_ec3"><circle cx="0" cy="0" r="13.5"/></clipPath></defs>
+                  <circle cx="0" cy="0" r="13.5" fill="#ffffff"/>
+                  <g clip-path="url(#q21_ec3)" fill="#1e293b">
+                    <path d="M-13,-9 C-9,-12 -4,-13 1,-11 C4,-10 7,-12 10,-9 C12,-7 10,-3 7,-4 C4,-5 2,-2 1,1 C0,4 -2,4 -3,0 C-4,-3 -7,-4 -10,-1 C-12,1 -13,-2 -13,-9 Z"/>
+                    <path d="M3,6 C6,4 10,5 12,8 C13,11 10,13 6,12 C3,11 2,8 3,6 Z"/>
+                    <path d="M-11,5 C-9,4 -7,6 -8,9 C-9,11 -11,10 -11,7 Z"/>
+                  </g>
+                  <circle cx="0" cy="0" r="13.5" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+                </g>
+                <g transform="translate(76,45)">
+                  <circle cx="0" cy="0" r="8.5" fill="#f8fafc" stroke="#1e293b" stroke-width="1.4"/>
+                  <circle cx="-2.8" cy="-2.4" r="1.9" fill="none" stroke="#475569" stroke-width="0.9"/>
+                  <circle cx="2.6" cy="-1.2" r="1.2" fill="#94a3b8"/>
+                  <circle cx="-0.8" cy="3.2" r="1.5" fill="none" stroke="#475569" stroke-width="0.8"/>
+                  <circle cx="3.3" cy="3.3" r="0.9" fill="#64748b"/>
+                </g>
+                <g transform="translate(154,45)">
+                  <g stroke="#1e293b" stroke-width="1.8" stroke-linecap="round">
+                    <line x1="0" y1="-34" x2="0" y2="-22"/>
+                    <line x1="0" y1="22" x2="0" y2="34"/>
+                    <line x1="-34" y1="0" x2="-22" y2="0"/>
+                    <line x1="22" y1="0" x2="34" y2="0"/>
+                    <line x1="-24" y1="-24" x2="-15.5" y2="-15.5"/>
+                    <line x1="15.5" y1="15.5" x2="24" y2="24"/>
+                    <line x1="24" y1="-24" x2="15.5" y2="-15.5"/>
+                    <line x1="-15.5" y1="15.5" x2="-24" y2="24"/>
+                  </g>
+                  <circle cx="0" cy="0" r="16.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.9"/>
+                </g>
+              </svg>
+            </div>
+
+            <!-- ข้อ 4 -->
+            <div style="border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;background:#ffffff;">
+              <div style="font-weight:700;font-size:0.95rem;color:#0f172a;text-align:left;">4)</div>
+              <svg viewBox="0 0 210 92" width="210" height="92" style="max-width:100%;height:auto;display:block;margin:0 auto;" role="img" aria-label="ตัวเลือก 4: โลก ดวงอาทิตย์ และดวงจันทร์อยู่ด้านล่างโลก">
+                <g transform="translate(56,34)">
+                  <defs><clipPath id="q21_ec4"><circle cx="0" cy="0" r="13.5"/></clipPath></defs>
+                  <circle cx="0" cy="0" r="13.5" fill="#ffffff"/>
+                  <g clip-path="url(#q21_ec4)" fill="#1e293b">
+                    <path d="M-13,-9 C-9,-12 -4,-13 1,-11 C4,-10 7,-12 10,-9 C12,-7 10,-3 7,-4 C4,-5 2,-2 1,1 C0,4 -2,4 -3,0 C-4,-3 -7,-4 -10,-1 C-12,1 -13,-2 -13,-9 Z"/>
+                    <path d="M3,6 C6,4 10,5 12,8 C13,11 10,13 6,12 C3,11 2,8 3,6 Z"/>
+                    <path d="M-11,5 C-9,4 -7,6 -8,9 C-9,11 -11,10 -11,7 Z"/>
+                  </g>
+                  <circle cx="0" cy="0" r="13.5" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+                </g>
+                <g transform="translate(56,74)">
+                  <circle cx="0" cy="0" r="8.5" fill="#f8fafc" stroke="#1e293b" stroke-width="1.4"/>
+                  <circle cx="-2.8" cy="-2.4" r="1.9" fill="none" stroke="#475569" stroke-width="0.9"/>
+                  <circle cx="2.6" cy="-1.2" r="1.2" fill="#94a3b8"/>
+                  <circle cx="-0.8" cy="3.2" r="1.5" fill="none" stroke="#475569" stroke-width="0.8"/>
+                  <circle cx="3.3" cy="3.3" r="0.9" fill="#64748b"/>
+                </g>
+                <g transform="translate(148,42)">
+                  <g stroke="#1e293b" stroke-width="1.8" stroke-linecap="round">
+                    <line x1="0" y1="-34" x2="0" y2="-22"/>
+                    <line x1="0" y1="22" x2="0" y2="34"/>
+                    <line x1="-34" y1="0" x2="-22" y2="0"/>
+                    <line x1="22" y1="0" x2="34" y2="0"/>
+                    <line x1="-24" y1="-24" x2="-15.5" y2="-15.5"/>
+                    <line x1="15.5" y1="15.5" x2="24" y2="24"/>
+                    <line x1="24" y1="-24" x2="15.5" y2="-15.5"/>
+                    <line x1="-15.5" y1="15.5" x2="-24" y2="24"/>
+                  </g>
+                  <circle cx="0" cy="0" r="16.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.9"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>`,
+      s2_q23_svg: `
+        <div class="img-frame">
+          <svg viewBox="0 0 600 190" width="600" height="190" style="max-width:100%;height:auto;display:block;margin:0 auto;" role="img" aria-label="แผนภาพกระบวนการเกิดหินตะกอน จากการผุพัง พัดพา ทับถม แรงกดทับ จนเป็นหินตะกอน">
+            <!-- 1. ภูเขา/หน้าผาหินผุพัง และเศษตะกอนร่วงลงแม่น้ำ -->
+            <g stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <!-- โครงสร้างหน้าผา -->
+              <path d="M22,22 L70,18 L108,42 L126,104 L118,150 L24,148 L22,22 Z" fill="#f8fafc"/>
+              <path d="M22,22 L56,42 L68,78 L52,148" fill="none"/>
+              <path d="M70,18 L86,58 L78,108 L92,149" fill="none"/>
+              <path d="M56,42 L86,58 M68,78 L108,42 M62,112 L84,104 L114,116" fill="none" stroke-width="1.2"/>
+              <!-- เงาหน้าผา (ลายเส้นแรเงา) -->
+              <g stroke="#475569" stroke-width="0.9">
+                <line x1="28" y1="62" x2="36" y2="108"/>
+                <line x1="35" y1="68" x2="43" y2="118"/>
+                <line x1="42" y1="74" x2="48" y2="128"/>
+                <line x1="88" y1="68" x2="96" y2="106"/>
+                <line x1="95" y1="72" x2="104" y2="112"/>
+              </g>
+              <!-- เศษหินร่วงลงมา -->
+              <polygon points="116,46 121,44 123,49 118,51" fill="#e2e8f0"/>
+              <polygon points="124,62 131,60 133,66 126,68" fill="#e2e8f0"/>
+              <polygon points="119,78 124,77 125,82 120,83" fill="#e2e8f0"/>
+              <polygon points="131,84 136,83 137,88 132,89" fill="#e2e8f0"/>
+              <polygon points="104,132 122,126 130,142 110,146" fill="#e2e8f0"/>
+              <polygon points="80,140 94,135 99,146 82,148" fill="#e2e8f0"/>
+            </g>
+
+            <!-- แม่น้ำคดเคี้ยว -->
+            <g fill="none" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round">
+              <path d="M126,158 C148,136 168,126 168,108 C168,90 198,66 238,60"/>
+              <path d="M168,162 C192,138 206,126 208,106 C210,88 232,74 250,68"/>
+              <!-- เศษตะกอนในลำน้ำ -->
+              <circle cx="174" cy="128" r="2.2" fill="#cbd5e1"/>
+              <circle cx="192" cy="116" r="1.8" fill="#cbd5e1"/>
+              <circle cx="186" cy="96" r="2" fill="#cbd5e1"/>
+              <circle cx="212" cy="82" r="1.7" fill="#cbd5e1"/>
+            </g>
+
+            <!-- ลูกศร 1: จากหน้าผาลงลำน้ำ -->
+            <path d="M142,88 L156,102 L159,98 L161,108 L151,106 L154,102 L140,89 Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+
+            <!-- ลูกศร 2: ไปยังแหล่งน้ำทับถม -->
+            <path d="M226,118 L244,118 L244,113 L254,121 L244,129 L244,124 L226,124 Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+
+            <!-- 2. ก้อนแหล่งน้ำและการทับถมตะกอน -->
+            <g transform="translate(260,64)" stroke="#1e293b" stroke-width="1.4" stroke-linejoin="round">
+              <!-- ผิวน้ำด้านบน -->
+              <polygon points="0,16 32,0 88,0 56,16" fill="#e0f2fe" opacity="0.65"/>
+              <path d="M12,11 Q20,8 28,11 T44,11 M38,5 Q48,2 58,5 T76,5" fill="none" stroke="#64748b" stroke-width="1"/>
+              <!-- กล่องน้ำใส -->
+              <rect x="0" y="16" width="56" height="32" fill="#f0f9ff" opacity="0.45"/>
+              <polygon points="56,16 88,0 88,32 56,48" fill="#e0f2fe" opacity="0.4"/>
+              <!-- ชั้นตะกอน -->
+              <polygon points="0,48 32,32 88,32 56,48" fill="#f1f5f9"/>
+              <rect x="0" y="48" width="56" height="10" fill="#e2e8f0"/>
+              <polygon points="56,48 88,32 88,42 56,58" fill="#cbd5e1"/>
+              <rect x="0" y="58" width="56" height="12" fill="#f8fafc"/>
+              <polygon points="56,58 88,42 88,54 56,70" fill="#e2e8f0"/>
+              <rect x="0" y="70" width="56" height="11" fill="#cbd5e1"/>
+              <polygon points="56,70 88,54 88,65 56,81" fill="#94a3b8"/>
+              <rect x="0" y="81" width="56" height="11" fill="#e2e8f0"/>
+              <polygon points="56,81 88,65 88,76 56,92" fill="#cbd5e1"/>
+              <!-- เส้นขอบนอกและลายชั้นหิน -->
+              <g fill="#475569" stroke="none">
+                <circle cx="10" cy="53" r="1"/><circle cx="22" cy="52" r="1"/><circle cx="38" cy="54" r="1"/><circle cx="48" cy="52" r="1"/>
+                <circle cx="14" cy="75" r="1.2"/><circle cx="28" cy="76" r="1"/><circle cx="44" cy="74" r="1.1"/>
+              </g>
+              <line x1="0" y1="64" x2="56" y2="64" stroke="#64748b" stroke-width="0.9"/>
+              <line x1="0" y1="86" x2="56" y2="86" stroke="#64748b" stroke-width="0.9"/>
+            </g>
+
+            <!-- ลูกศร 3: ไปยังแรงกดทับ -->
+            <path d="M356,118 L374,118 L374,113 L384,121 L374,129 L374,124 L356,124 Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+
+            <!-- 3. แรงกดทับ -->
+            <text x="434" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">แรงกดทับ</text>
+            <path d="M428,44 L440,44 L440,70 L446,70 L434,84 L422,70 L428,70 Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/>
+
+            <g transform="translate(390,82)" stroke="#1e293b" stroke-width="1.4" stroke-linejoin="round">
+              <polygon points="0,16 32,0 88,0 56,16" fill="#f8fafc"/>
+              <rect x="0" y="16" width="56" height="10" fill="#e2e8f0"/>
+              <polygon points="56,16 88,0 88,10 56,26" fill="#cbd5e1"/>
+              <rect x="0" y="26" width="56" height="10" fill="#f8fafc"/>
+              <polygon points="56,26 88,10 88,20 56,36" fill="#e2e8f0"/>
+              <rect x="0" y="36" width="56" height="11" fill="#cbd5e1"/>
+              <polygon points="56,36 88,20 88,31 56,47" fill="#94a3b8"/>
+              <rect x="0" y="47" width="56" height="12" fill="#f1f5f9"/>
+              <polygon points="56,47 88,31 88,43 56,59" fill="#cbd5e1"/>
+              <rect x="0" y="59" width="56" height="15" fill="#e2e8f0"/>
+              <polygon points="56,59 88,43 88,58 56,74" fill="#cbd5e1"/>
+              <g fill="#475569" stroke="none">
+                <circle cx="12" cy="21" r="1"/><circle cx="28" cy="21" r="1"/><circle cx="44" cy="21" r="1"/>
+                <circle cx="10" cy="41" r="1.1"/><circle cx="26" cy="42" r="1.1"/><circle cx="42" cy="41" r="1.1"/>
+                <circle cx="16" cy="67" r="1"/><circle cx="32" cy="66" r="1"/><circle cx="48" cy="67" r="1"/>
+              </g>
+            </g>
+
+            <!-- ลูกศร 4: ไปยังหินตะกอน -->
+            <path d="M484,118 L500,118 L500,113 L510,121 L500,129 L500,124 L484,124 Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+
+            <!-- 4. หินตะกอนเป็นชั้น -->
+            <g transform="translate(508,92)" stroke="#1e293b" stroke-width="1.4" stroke-linejoin="round">
+              <polygon points="0,16 32,0 82,0 50,16" fill="#f8fafc"/>
+              <rect x="0" y="16" width="50" height="10" fill="#e2e8f0"/>
+              <polygon points="50,16 82,0 82,10 50,26" fill="#cbd5e1"/>
+              <rect x="0" y="26" width="50" height="10" fill="#cbd5e1"/>
+              <polygon points="50,26 82,10 82,20 50,36" fill="#94a3b8"/>
+              <rect x="0" y="36" width="50" height="12" fill="#f8fafc"/>
+              <polygon points="50,36 82,20 82,32 50,48" fill="#e2e8f0"/>
+              <rect x="0" y="48" width="50" height="16" fill="#cbd5e1"/>
+              <polygon points="50,48 82,32 82,48 50,64" fill="#94a3b8"/>
+              <g fill="#334155" stroke="none">
+                <circle cx="8" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><circle cx="34" cy="21" r="1"/>
+                <circle cx="12" cy="42" r="1.2"/><circle cx="26" cy="42" r="1.2"/><circle cx="40" cy="41" r="1.2"/>
+                <circle cx="10" cy="56" r="1.1"/><circle cx="22" cy="55" r="1.1"/><circle cx="36" cy="57" r="1.1"/>
+              </g>
+            </g>
+          </svg>
+        </div>`,
+    s2_q25_svg: `
+        <div class="img-frame">
+          <!-- บล็อกคำสั่ง Scratch -->
+          <svg viewBox="0 0 360 325" width="320" height="289" style="max-width:100%;height:auto;display:block;margin:0 auto;" role="img" aria-label="บล็อกคำสั่ง Scratch วาดรูปหกเหลี่ยมโดยเพิ่มขนาดปากกาทีละ 1 ในแต่ละรอบ">
+            <!-- เมื่อคลิกธง -->
+            <path d="M24,20 C24,10 66,10 78,20 L108,20 L108,42 L58,42 L52,47 L38,47 L32,42 L24,42 Z" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+            <text x="34" y="36" font-size="13" font-weight="700" fill="#0f172a">เมื่อคลิก</text>
+            <g transform="translate(86,26)">
+              <line x1="0" y1="0" x2="0" y2="12" stroke="#1e293b" stroke-width="1.6"/>
+              <path d="M0,1 C4,-1 7,3 11,1 L11,7 C7,9 4,5 0,7 Z" fill="#334155"/>
+            </g>
+
+            <!-- ไปที่ x: 0 y: 0 -->
+            <path d="M24,42 L32,42 L38,47 L52,47 L58,42 L170,42 L170,68 L58,68 L52,73 L38,73 L32,68 L24,68 Z" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+            <text x="34" y="60" font-size="13" font-weight="600" fill="#0f172a">ไปที่  x:</text>
+            <rect x="82" y="48" width="28" height="15" rx="7.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.2"/>
+            <text x="96" y="60" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">0</text>
+            <text x="118" y="60" font-size="13" font-weight="600" fill="#0f172a">y:</text>
+            <rect x="133" y="48" width="28" height="15" rx="7.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.2"/>
+            <text x="147" y="60" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">0</text>
+
+            <!-- ลบทั้งหมด -->
+            <path d="M24,68 L32,68 L38,73 L52,73 L58,68 L146,68 L146,94 L58,94 L52,99 L38,99 L32,94 L24,94 Z" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+            <g transform="translate(34,74)">
+              <path d="M0,12 L10,2 L13,5 L3,15 L0,15 Z" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.1"/>
+              <line x1="18" y1="0" x2="18" y2="16" stroke="#94a3b8" stroke-width="1"/>
+            </g>
+            <text x="60" y="86" font-size="13" font-weight="600" fill="#0f172a">ลบทั้งหมด</text>
+
+            <!-- หันในทิศทาง 90 -->
+            <path d="M24,94 L32,94 L38,99 L52,99 L58,94 L152,94 L152,120 L58,120 L52,125 L38,125 L32,120 L24,120 Z" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+            <text x="34" y="112" font-size="13" font-weight="600" fill="#0f172a">หันในทิศทาง</text>
+            <rect x="112" y="100" width="32" height="15" rx="7.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.2"/>
+            <text x="128" y="112" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">90</text>
+
+            <!-- จรดปากกา -->
+            <path d="M24,120 L32,120 L38,125 L52,125 L58,120 L146,120 L146,146 L58,146 L52,151 L38,151 L32,146 L24,146 Z" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+            <g transform="translate(34,126)">
+              <path d="M0,12 L10,2 L13,5 L3,15 L0,15 Z" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.1"/>
+              <line x1="18" y1="0" x2="18" y2="16" stroke="#94a3b8" stroke-width="1"/>
+            </g>
+            <text x="60" y="138" font-size="13" font-weight="600" fill="#0f172a">จรดปากกา</text>
+
+            <!-- ตั้งขนาดปากกาเป็น 1 -->
+            <path d="M24,146 L32,146 L38,151 L52,151 L58,146 L224,146 L224,172 L58,172 L52,177 L38,177 L32,172 L24,172 Z" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+            <g transform="translate(34,152)">
+              <path d="M0,12 L10,2 L13,5 L3,15 L0,15 Z" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.1"/>
+              <line x1="18" y1="0" x2="18" y2="16" stroke="#94a3b8" stroke-width="1"/>
+            </g>
+            <text x="60" y="164" font-size="13" font-weight="600" fill="#0f172a">ตั้งขนาดปากกาเป็น</text>
+            <rect x="184" y="152" width="30" height="15" rx="7.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.2"/>
+            <text x="199" y="164" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">1</text>
+
+            <!-- ทำซ้ำ 6 (C-block) -->
+            <path d="M24,172 L32,172 L38,177 L52,177 L58,172 L156,172 L156,198 L72,198 L66,203 L52,203 L46,198 L40,198 L40,276 L156,276 L156,294 L58,294 L52,299 L38,299 L32,294 L24,294 Z" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.6"/>
+            <text x="34" y="190" font-size="13" font-weight="700" fill="#0f172a">ทำซ้ำ</text>
+            <rect x="78" y="178" width="28" height="15" rx="7.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.2"/>
+            <text x="92" y="190" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">6</text>
+            <!-- ลูกศรวนซ้ำ -->
+            <path d="M138,288 L143,288 L143,283 L147,283 L141,278 L135,283 L139,283 L139,286 Z" fill="#475569"/>
+
+            <!-- เคลื่อนที่ 100 ก้าว -->
+            <path d="M40,198 L48,198 L54,203 L68,203 L74,198 L176,198 L176,224 L74,224 L68,229 L54,229 L48,224 L40,224 Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+            <text x="48" y="216" font-size="12.5" font-weight="600" fill="#0f172a">เคลื่อนที่</text>
+            <rect x="102" y="204" width="34" height="15" rx="7.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.2"/>
+            <text x="119" y="216" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">100</text>
+            <text x="143" y="216" font-size="12.5" font-weight="600" fill="#0f172a">ก้าว</text>
+
+            <!-- หันตามเข็ม 60 องศา -->
+            <path d="M40,224 L48,224 L54,229 L68,229 L74,224 L182,224 L182,250 L74,250 L68,255 L54,255 L48,250 L40,250 Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+            <text x="48" y="242" font-size="12.5" font-weight="600" fill="#0f172a">หัน</text>
+            <path d="M74,242 A5.5,5.5 0 1,1 83,240" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+            <polygon points="84,237 86,242 80,242" fill="#1e293b"/>
+            <rect x="94" y="230" width="30" height="15" rx="7.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.2"/>
+            <text x="109" y="242" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">60</text>
+            <text x="131" y="242" font-size="12.5" font-weight="600" fill="#0f172a">องศา</text>
+
+            <!-- เปลี่ยนขนาดปากกาทีละ 1 -->
+            <path d="M40,250 L48,250 L54,255 L68,255 L74,250 L256,250 L256,276 L74,276 L68,281 L54,281 L48,276 L40,276 Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+            <g transform="translate(49,256)">
+              <path d="M0,12 L10,2 L13,5 L3,15 L0,15 Z" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.1"/>
+              <line x1="18" y1="0" x2="18" y2="16" stroke="#94a3b8" stroke-width="1"/>
+            </g>
+            <text x="74" y="268" font-size="12.5" font-weight="600" fill="#0f172a">เปลี่ยนขนาดปากกาทีละ</text>
+            <rect x="214" y="256" width="30" height="15" rx="7.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.2"/>
+            <text x="229" y="268" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">1</text>
+
+            <!-- ยกปากกาขึ้น -->
+            <path d="M24,294 L32,294 L38,299 L52,299 L58,294 L148,294 L148,318 L24,318 Z" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+            <g transform="translate(34,299)">
+              <path d="M0,12 L10,2 L13,5 L3,15 L0,15 Z" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.1"/>
+              <line x1="18" y1="0" x2="18" y2="16" stroke="#94a3b8" stroke-width="1"/>
+            </g>
+            <text x="60" y="311" font-size="13" font-weight="600" fill="#0f172a">ยกปากกาขึ้น</text>
+          </svg>
+
+          <!-- คำถามย่อย -->
+          <div style="font-weight:700;text-align:left;max-width:520px;margin:12px auto 10px;color:#0f172a;">
+            ข้อใดอธิบายลักษณะของรูปภาพที่ปรากฏบนหน้าจอได้ถูกต้องที่สุด กำหนดให้ จุด A คือ จุด (0,0)
+          </div>
+
+          <!-- ตัวเลือก 1-4 แบบ 2x2 -->
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:520px;margin:0 auto;">
+            <!-- ข้อ 1: หกเหลี่ยมเส้นบางเท่ากันทุกด้าน -->
+            <div style="border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;background:#ffffff;">
+              <div style="font-weight:700;font-size:0.95rem;color:#0f172a;text-align:left;">1)</div>
+              <svg viewBox="0 0 180 120" width="180" height="120" style="max-width:100%;height:auto;display:block;margin:0 auto;" role="img" aria-label="ตัวเลือก 1: หกเหลี่ยมเส้นบางเท่ากันทุกด้าน">
+                <polygon points="64,24 116,24 142,66 116,108 64,108 38,66" fill="none" stroke="#1e293b" stroke-width="1.2"/>
+                <circle cx="64" cy="24" r="2.2" fill="#0f172a"/>
+                <text x="58" y="16" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">A</text>
+              </svg>
+            </div>
+
+            <!-- ข้อ 2: หกเหลี่ยมเริ่มจาก A เส้นหนาขึ้นเรื่อยๆ ตามเข็มนาฬิกา (เฉลย) -->
+            <div style="border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;background:#ffffff;">
+              <div style="font-weight:700;font-size:0.95rem;color:#0f172a;text-align:left;">2)</div>
+              <svg viewBox="0 0 180 120" width="180" height="120" style="max-width:100%;height:auto;display:block;margin:0 auto;" role="img" aria-label="ตัวเลือก 2: หกเหลี่ยมเริ่มจากจุด A เส้นหนาขึ้นเรื่อยๆ ตามเข็มนาฬิกา">
+                <g fill="none" stroke="#1e293b" stroke-linecap="round">
+                  <line x1="64" y1="24" x2="116" y2="24" stroke-width="1"/>
+                  <line x1="116" y1="24" x2="142" y2="66" stroke-width="1.9"/>
+                  <line x1="142" y1="66" x2="116" y2="108" stroke-width="2.8"/>
+                  <line x1="116" y1="108" x2="64" y2="108" stroke-width="3.7"/>
+                  <line x1="64" y1="108" x2="38" y2="66" stroke-width="4.6"/>
+                  <line x1="38" y1="66" x2="64" y2="24" stroke-width="5.5"/>
+                </g>
+                <circle cx="64" cy="24" r="2.2" fill="#0f172a"/>
+                <text x="58" y="16" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">A</text>
+              </svg>
+            </div>
+
+            <!-- ข้อ 3: วาดไม่ครบ (5 ด้าน) -->
+            <div style="border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;background:#ffffff;">
+              <div style="font-weight:700;font-size:0.95rem;color:#0f172a;text-align:left;">3)</div>
+              <svg viewBox="0 0 180 120" width="180" height="120" style="max-width:100%;height:auto;display:block;margin:0 auto;" role="img" aria-label="ตัวเลือก 3: รูปห้าเหลี่ยมเปิด 5 ด้าน">
+                <polyline points="64,24 116,24 142,66 116,108 64,108 38,66" fill="none" stroke="#1e293b" stroke-width="1.3" stroke-linecap="round"/>
+                <circle cx="64" cy="24" r="2.2" fill="#0f172a"/>
+                <text x="58" y="16" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">A</text>
+              </svg>
+            </div>
+
+            <!-- ข้อ 4: จุด A อยู่ด้านล่างซ้าย -->
+            <div style="border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;background:#ffffff;">
+              <div style="font-weight:700;font-size:0.95rem;color:#0f172a;text-align:left;">4)</div>
+              <svg viewBox="0 0 180 120" width="180" height="120" style="max-width:100%;height:auto;display:block;margin:0 auto;" role="img" aria-label="ตัวเลือก 4: หกเหลี่ยมมีจุด A อยู่ด้านล่างซ้าย">
+                <g fill="none" stroke="#1e293b" stroke-linecap="round">
+                  <line x1="64" y1="24" x2="116" y2="24" stroke-width="1.2"/>
+                  <line x1="116" y1="24" x2="142" y2="66" stroke-width="2"/>
+                  <line x1="142" y1="66" x2="116" y2="108" stroke-width="2.9"/>
+                  <line x1="116" y1="108" x2="64" y2="108" stroke-width="3.7"/>
+                  <line x1="64" y1="108" x2="38" y2="66" stroke-width="4.6"/>
+                  <line x1="38" y1="66" x2="64" y2="24" stroke-width="5.5"/>
+                </g>
+                <text x="72" y="102" font-size="13" font-weight="700" fill="#0f172a">A</text>
+              </svg>
+            </div>
+          </div>
+        </div>`,
+      s2_q47_timeline: `
+        <div class="img-frame" style="text-align:left;max-width:440px;margin:0 auto;padding:12px 16px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;">
+          <div style="font-weight:700;font-size:1.05rem;margin-bottom:8px;text-align:center;">Lisa's Morning</div>
+          <div style="line-height:1.65;font-size:0.93rem;">
+            <div><strong>6:30 AM.</strong> Lisa woke up. She had a quick breakfast: toast and orange juice.</div>
+            <div><strong>7:00 AM.</strong> → Went for a 30-minute jog around the park. On her way back, she saw a lost puppy near the street.</div>
+            <div><strong>7:45 AM.</strong> Helped the puppy find its owner.</div>
+            <div><strong>8:00 AM.</strong> ← Took a shower and got ready for work.</div>
+          </div>
+        </div>`,
+      s2_q48_table: `
+        <div class="img-frame">
+          <div style="font-weight:700;margin-bottom:6px;">Read this schedule and choose the best answer.</div>
+          <table class="exam-table">
+            <thead>
+              <tr><th></th><th>START</th><th>FINISH</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>The Jazz concert</td><td>7.30 pm.</td><td>10.30 pm.</td></tr>
+              <tr><td>The basketball match</td><td>3.30 pm.</td><td>5.00 pm.</td></tr>
+              <tr><th></th><th>OPEN</th><th>CLOSE</th></tr>
+              <tr><td>The bookstore</td><td>8.00 am.</td><td>6.00 pm.</td></tr>
+              <tr><td>The supermarket</td><td>7.00 am.</td><td>9.00 pm.</td></tr>
+              <tr><th></th><th>LEAVE</th><th>ARRIVE</th></tr>
+              <tr><td>The minibus</td><td>7.45 am.</td><td>8.40 am.</td></tr>
+              <tr><td>The train</td><td>4.40 pm.</td><td>5.20 pm.</td></tr>
+            </tbody>
+          </table>
+        </div>`,
+      s2_q49_card: `
+        <div class="img-frame" style="text-align:left;max-width:480px;margin:0 auto;padding:16px 20px;background:#fffdf7;border:2px solid #94a3b8;border-radius:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+            <strong style="font-size:1rem;">Hey Jessica!</strong>
+            <span style="border:1.5px dashed #64748b;padding:4px 8px;font-size:0.72rem;color:#334155;font-weight:700;">NETHERLANDS</span>
+          </div>
+          <div style="line-height:1.65;font-size:0.93rem;">
+            Greetings from Amsterdam, in the summer!<br>
+            I walk around the city and along the canals. The weather is warm, and the sun is very bright. I take many photos and enjoy the beautiful places. I wish you were here to explore Amsterdam with me!<br>
+            See you soon.<br>
+            <strong>Anna</strong>
+          </div>
+          <div style="text-align:right;font-size:0.82rem;color:#475569;margin-top:8px;">From: Netherlands</div>
+        </div>`,
+      s2_q50_svg: `
+        <div class="img-frame">
+          <svg viewBox="0 0 360 440" width="320" height="391" style="max-width:100%;height:auto;display:block;margin:0 auto;" role="img" aria-label="บัตรเชิญงาน Valentine's Day Cocktail Party">
+            <!-- กรอบการ์ดเชิญพร้อมโบว์ด้านล่าง -->
+            <path d="M56,20 L304,20 C318,20 326,28 326,42 L326,386 C326,400 318,408 304,408 L194,408 M166,408 L56,408 C42,408 34,400 34,386 L34,42 C34,28 42,20 56,20" fill="#ffffff" stroke="#334155" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- โบว์ตรงกลางด้านล่าง -->
+            <g fill="none" stroke="#334155" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M180,404 C162,374 134,376 142,396 C148,406 168,408 180,404 Z"/>
+              <path d="M180,404 C198,374 226,376 218,396 C212,406 192,408 180,404 Z"/>
+              <path d="M180,404 L154,430"/>
+              <path d="M180,404 L206,430"/>
+            </g>
+
+            <!-- หัวข้อบน -->
+            <text x="180" y="56" text-anchor="middle" font-size="17.5" font-weight="800" fill="#1e293b" letter-spacing="0.5">JOIN US TO CELEBRATE</text>
+
+            <!-- ภาพวาดกลุ่มแก้วค็อกเทล -->
+            <g stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+              <!-- แผ่นรองแก้ว -->
+              <polygon points="108,162 152,158 158,174 114,178" fill="#f8fafc"/>
+              <polygon points="146,196 198,192 204,208 152,212" fill="#f8fafc"/>
+              <polygon points="196,154 238,150 244,164 202,168" fill="#f8fafc"/>
+
+              <!-- แก้วทรงสูงด้านหลัง -->
+              <rect x="164" y="74" width="34" height="68" rx="4" fill="#f1f5f9"/>
+              <line x1="164" y1="88" x2="198" y2="88" stroke="#475569" stroke-width="1.3"/>
+              <!-- ชิ้นมะนาวประดับขอบแก้วสูง -->
+              <circle cx="164" cy="78" r="9.5" fill="#e2e8f0"/>
+              <path d="M164,78 L164,69 M164,78 L171,84 M164,78 L157,84" stroke="#64748b" stroke-width="1"/>
+
+              <!-- แก้วเตี้ยด้านขวา -->
+              <rect x="200" y="106" width="38" height="42" rx="5" fill="#e2e8f0"/>
+              <ellipse cx="219" cy="106" rx="19" ry="5" fill="#f8fafc"/>
+              <circle cx="219" cy="127" r="9" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+
+              <!-- แก้วมาร์ตินีซ้าย -->
+              <polygon points="116,102 170,102 143,130" fill="#e2e8f0"/>
+              <ellipse cx="143" cy="102" rx="27" ry="6" fill="#f8fafc"/>
+              <line x1="143" y1="130" x2="143" y2="165" stroke-width="2.2"/>
+              <ellipse cx="143" cy="165" rx="15" ry="3.5" fill="#cbd5e1"/>
+
+              <!-- แก้วค็อกเทลหน้า -->
+              <path d="M150,128 C150,152 172,158 172,158 C172,158 194,152 194,128 Z" fill="#f1f5f9"/>
+              <ellipse cx="172" cy="128" rx="22" ry="5.5" fill="#ffffff"/>
+              <line x1="172" y1="158" x2="172" y2="198" stroke-width="2.2"/>
+              <ellipse cx="172" cy="198" rx="16" ry="3.8" fill="#cbd5e1"/>
+              <!-- ก้านเชอร์รี/มะกอก -->
+              <line x1="164" y1="134" x2="158" y2="116" stroke="#334155" stroke-width="1.3"/>
+              <circle cx="164" cy="134" r="3" fill="#475569"/>
+            </g>
+
+            <!-- ข้อความ Valentine's Day -->
+            <text x="180" y="250" text-anchor="middle" font-size="33" font-style="italic" font-weight="700" font-family="Georgia, 'Times New Roman', serif" fill="#1e293b">Valentine's Day</text>
+            <text x="180" y="278" text-anchor="middle" font-size="20" font-weight="500" fill="#1e293b" letter-spacing="1.2">COCKTAIL PARTY</text>
+
+            <!-- วันที่และเวลา -->
+            <text x="180" y="310" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1e293b" letter-spacing="0.4">FEBRUARY 14 | STARTS AT 7 PM</text>
+
+            <!-- สถานที่ -->
+            <text x="180" y="340" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">Grand Ballroom, Mandarin Oriental, Bangkok</text>
+
+            <!-- ข้อความปิดท้าย -->
+            <text x="180" y="370" text-anchor="middle" font-size="12" font-weight="600" font-style="italic" fill="#334155">We look forward to celebrating with you.</text>
+          </svg>
+        </div>`,
+    };
+
+    // =========================================================================
+    // 2. คลังข้อสอบชุดที่ 2 ฉบับเต็มไม่ตัดทอน (ข้อ 1–50)
+    // =========================================================================
+    const QUESTIONS = [
+      // ===================== วิชาวิทยาศาสตร์ (ข้อ 1–25) =====================
+      {//***1***//
+        orig: 1,
+        cat: "วิทยาศาสตร์ • ส่วนประกอบของพืช",
+        text: "เด็กชายขุนพลได้ศึกษาส่วนประกอบของพืชชนิดหนึ่ง มีลักษณะดังนี้\n“มีขนาดกลาง เป็นแผ่นบาง มีสีเขียว พบปากใบ ไม่มีกลิ่นหอม และไม่พบข้อ ปล้องและตา”\nข้อใดถูกต้องเกี่ยวกับส่วนประกอบของพืชชนิดนี้",
+        choices: [
+          "หากนำส่วนนี้ไปทดสอบหาแป้งจะเปลี่ยนสีของสารละลายไอโอดีนเป็นสีน้ำเงิน",
+          "โครงสร้างส่วนนี้ประกอบด้วยสารสีชนิดแคโรทีนอยด์เป็นส่วนใหญ่ ส่งผลให้มีสีเขียว",
+          "โครงสร้างส่วนนี้สามารถสร้างแก๊สคาร์บอนไดออกไซด์จากปฏิกิริยาการสังเคราะห์ด้วยแสง",
+          "โครงสร้างส่วนนี้ประกอบด้วยท่อลำเลียงน้ำและท่อลำเลียงอาหารเรียงตัวเป็นแนวรัศมี และมีการสร้างเปลือกอยู่ด้านนอก"
+        ],
+        answer: 0,
+        explanationHtml: "โครงสร้างดังกล่าวคือ “ใบ” ซึ่งสร้างอาหาร (แป้ง) ด้วยการสังเคราะห์ด้วยแสง เมื่อนำมาทดสอบด้วยสารละลายไอโอดีนจึงเปลี่ยนเป็นสีน้ำเงินเข้ม"
+      },
+      {//***2***//
+        orig: 2,
+        cat: "วิทยาศาสตร์ • ระบบย่อยอาหาร",
+        text: "ข้อใดไม่ถูกต้อง",
+        choices: [
+          "ปาก เป็นบริเวณแรกที่เกิดการย่อยเชิงเคมีจากเอนไซม์อะไมเลส",
+          "กระเพาะอาหาร ไม่สามารถย่อยอาหารประเภทลิพิดและคาร์โบไฮเดรตได้",
+          "ลำไส้เล็ก สามารถผลิตเอนไซม์สำหรับย่อยอาหารได้ทุกชนิด และเป็นบริเวณที่มีการดูดซึมสารอาหารเข้าสู่ร่างกายมากที่สุด",
+          "ตับ ไม่จัดเป็นทางเดินอาหาร แต่สามารถสร้างเอนไซม์ที่เกี่ยวข้องกับการย่อยโปรตีน คาร์โบไฮเดรตและลิพิดได้หลายชนิด"
+        ],
+        answer: 3,
+        explanationHtml: "ตับสร้าง “น้ำดี” เพื่อทำให้ไขมันแตกตัวเป็นหยดเล็ก ๆ ไม่ได้สร้างเอนไซม์ย่อยโปรตีน คาร์โบไฮเดรต และลิพิด"
+      },
+      {//***3***//
+        orig: 3,
+        cat: "วิทยาศาสตร์ • สมบัติของวัสดุ",
+        text: "ในการปูกระเบื้องห้องน้ำ ช่างนิยมใช้หัวตัดเพชร ในการตัดแผ่นกระเบื้องเซรามิกเพราะเหตุผลใดเป็นสำคัญ",
+        choices: [
+          "เพราะเพชรมีความเหนียว จึงไม่แตกหักง่ายเมื่อกดทับ",
+          "เพราะเพชรมีความแข็ง จึงสามารถขูดขีดเนื้อกระเบื้องให้แยกออกได้",
+          "เพราะเพชรทนความร้อนได้ดี จึงไม่หลอมเหลวเมื่อเกิดแรงเสียดทาน",
+          "เพราะเพชรไม่ทำปฏิกิริยากับอากาศ จึงไม่เป็นสนิมเหมือนใบมีดเหล็ก"
+        ],
+        answer: 1,
+        explanationHtml: "เพชรเป็นวัสดุที่มีความแข็งมากที่สุด จึงสามารถขูดขีดและกรีดผิวกระเบื้องเซรามิกให้แตกตามแนวที่ต้องการได้"
+      },
+      {//***4***//
+        orig: 4,
+        cat: "วิทยาศาสตร์ • พันธุกรรม",
+        text: "พิจารณาข้อมูลต่อไปนี้\n“ฟ้าใส มีตาชั้นเดียว มีผมตรงสีดำ มีติ่งหู มีเล็บยาว มีหน้าผากแหลม ไม่มีลักยิ้ม ห่อลิ้นไม่ได้ มีผิวคล้ำจากการเล่นกีฬากลางแจ้ง และมีรอยแผลเป็นที่ขาข้างขวา”\nลักษณะทางพันธุกรรมใดบ้างที่ฟ้าใสได้รับการถ่ายทอดจากครอบครัว",
+        choices: [
+          "มีติ่งหูและมีผิวคล้ำจากแม่",
+          "มีตาชั้นเดียวและมีผมตรงจากพ่อ",
+          "มีเล็บยาวและรอยแผลเป็นจากคุณย่า",
+          "ห่อลิ้นไม่ได้และมีหน้าผากแหลมจากป้าสะใภ้"
+        ],
+        answer: 1,
+        explanationHtml: "ตาชั้นเดียวและผมตรงเป็นลักษณะทางพันธุกรรมที่ถ่ายทอดจากพ่อแม่ (ผิวคล้ำจากการเล่นกีฬา เล็บยาว และรอยแผลเป็นไม่ถ่ายทอดทางพันธุกรรม ส่วนป้าสะใภ้ไม่ใช่ญาติทางสายเลือด)"
+      },
+      {//***5***//
+        orig: 5,
+        cat: "วิทยาศาสตร์ • การจำแนกสิ่งมีชีวิต",
+        text: "เด็กหญิงชมพูและเด็กหญิงน้ำตาล ได้จำแนกกลุ่มสิ่งมีชีวิตที่สำรวจออกเป็น 2 กลุ่ม\nเกณฑ์ที่เด็กหญิงชมพูและเด็กหญิงน้ำตาลใช้ในการจำแนกกลุ่มสิ่งมีชีวิตคือข้อใด ตามลำดับ",
+        diagram: "s2_q5_tables",
+        choices: [
+          "การสร้างอาหาร และ แหล่งที่อยู่อาศัย",
+          "การสร้างอาหาร และ การมีกระดูกสันหลัง",
+          "แหล่งที่อยู่อาศัย และ ลักษณะการเคลื่อนที่",
+          "แหล่งที่อยู่อาศัย และ การมีกระดูกสันหลัง"
+        ],
+        answer: 1,
+        explanationHtml: "ชมพู: กลุ่ม 1 เป็นพืช (สร้างอาหารเองได้) กลุ่ม 2 เป็นเห็ด/รา/สัตว์ (สร้างอาหารเองไม่ได้) | น้ำตาล: กลุ่ม 1 เป็นสัตว์ไม่มีกระดูกสันหลัง กลุ่ม 2 เป็นสัตว์มีกระดูกสันหลัง"
+      },
+      {//***6***//
+        orig: 6,
+        cat: "วิทยาศาสตร์ • การเปลี่ยนสถานะของสาร",
+        text: "นำน้ำแข็งมาให้ความร้อน บันทึกกราฟระหว่างเวลาและอุณหภูมิได้ดังภาพ ข้อใดกล่าวผิด",
+        diagram: "s2_q6_svg",
+        choices: [
+          "จุด A เรียกว่าจุดเยือกแข็ง จุด C คือจุดเดือด",
+          "ช่วง A-B เป็นช่วงที่น้ำมีปริมาตร และมวลคงที่ แต่รูปร่างไม่คงที่",
+          "ช่วง B-C เป็นช่วงที่เกิดการเปลี่ยนสถานะจากของเหลวเป็นแก๊ส",
+          "น้ำแข็งที่นำมาให้ความร้อน ตอนเริ่มต้นมีอุณหภูมิต่ำกว่าจุดเยือกแข็ง"
+        ],
+        answer: 2,
+        explanationHtml: "ช่วง B–C (0°C ถึง 100°C) เป็นช่วงที่น้ำในสถานะของเหลวได้รับความร้อนและมีอุณหภูมิสูงขึ้น ยังไม่เปลี่ยนสถานะเป็นแก๊ส (การเปลี่ยนเป็นแก๊สเกิดขึ้นที่ช่วง C–D)"
+      },
+      {//***7***//
+        orig: 7,
+        cat: "วิทยาศาสตร์ • สารละลาย",
+        text: "พิจารณาผลการทดลอง ดังตาราง\nข้อใดสรุปได้ถูกต้อง",
+        diagram: "s2_q7_table",
+        choices: [
+          "น้ำและเอทานอลเป็นตัวทำละลายที่เหมาะสมสำหรับสารทุกชนิด",
+          "พิมเสนและดีเกลือละลายกลายเป็นสารละลายได้ดีที่สุดที่อุณหภูมิห้อง",
+          "อุณหภูมิมีผลต่อความสามารถในการละลายของสารในตัวทำละลายชนิดต่าง ๆ",
+          "ชนิดของตัวละลายและตัวทำละลายมีผลต่อความสามารถในการละลายของสาร"
+        ],
+        answer: 3,
+        explanationHtml: "การทดลองควบคุมอุณหภูมิไว้คงที่ที่ 25°C และเปลี่ยนชนิดของตัวละลาย (พิมเสน/ดีเกลือ) กับตัวทำละลาย (น้ำ/เอทานอล) พบว่าดีเกลือละลายในน้ำได้ดี แต่พิมเสนละลายในเอทานอลได้ดี"
+      },
+      {//***8***//
+        orig: 8,
+        cat: "วิทยาศาสตร์ • การเปลี่ยนแปลงของสาร",
+        text: "กำหนดแผนภาพแสดงองค์ประกอบของสาร A และสาร B ดังภาพ\nถ้าสาร C ได้จากการทดลองนำสาร A และสาร B มาผสมกันที่อุณหภูมิห้อง ตัวเลือกใดระบุแผนภาพแสดงองค์ประกอบของสาร C และผลการสังเกตขณะทำการทดลองได้ไม่สอดคล้องกัน",
+        diagram: "s2_q8_svg",
+        choices: [
+          "แบบที่ 1 | ไม่เกิดการเปลี่ยนแปลง",
+          "แบบที่ 2 | มีอุณหภูมิสูงขึ้น",
+          "แบบที่ 3 | เกิดกลิ่นที่ไม่เหมือนเดิม",
+          "แบบที่ 4 | เกิดฟองแก๊สจำนวนมาก"
+        ],
+        answer: 3,
+        explanationHtml: "ตัวเลือกที่ 4 แผนภาพสาร C ยังประกอบด้วยอนุภาคแบบเดิม (○ เดี่ยว และคู่ ●-◇) แสดงว่าไม่เกิดปฏิกิริยาเคมี แต่ผลการสังเกตกลับระบุว่า “เกิดฟองแก๊สจำนวนมาก” ซึ่งเป็นลักษณะของการเกิดปฏิกิริยาเคมี จึงไม่สอดคล้องกัน (ส่วนข้อ 1 เป็นของผสมไม่เปลี่ยนแปลง, ข้อ 2 และข้อ 3 เกิดพันธะ/สารใหม่จริง)"
+      },
+      {//***9***//
+        orig: 9,
+        cat: "วิทยาศาสตร์ • การแยกสารผสม",
+        text: "พิจารณาข้อมูลต่อไปนี้",
+        diagram: "s2_q9_table",
+        choices: [
+          "1) การใช้แม่เหล็กดูด | การกรอง",
+          "2) การหยิบออก | การร่อน",
+          "3) การใช้แม่เหล็กดูด | การหยิบออก",
+          "4) การหยิบออก | การตกตะกอน"
+        ],
+        answer: 2,
+        explanationHtml: "A กับ B เป็นผงละเอียดที่ A ดูดแม่เหล็กได้แต่ B ไม่ดูด จึงใช้แม่เหล็กดูดแยก | C กับ D เป็นก้อนขนาดใหญ่ต่างกันชัดเจน (1.5 ซม. และ 0.5 ซม.) จึงใช้การหยิบออก"
+      },
+      {//***10***//
+        orig: 10,
+        cat: "วิทยาศาสตร์ • แรงเสียดทาน",
+        text: "รองเท้าในข้อใดต่อไปนี้ ควรมีแรงเสียดทานน้อยที่สุด เพราะเหตุใด",
+        choices: [
+          "รองเท้าสเก็ตน้ำแข็ง เพราะ นักสเก็ตจะเคลื่อนที่ได้ง่าย และลื่นไหลสวยงาม",
+          "รองเท้านักเรียน เพราะ นักเรียนจะได้เดินอย่างสะดวก ไม่สะดุดล้มง่าย ๆ",
+          "รองเท้านักบาสเก็ตบอล เพราะ นักบาสเก็ตบอลต้องเคลื่อนที่ได้เร็ว หนีคู่แข่งได้",
+          "รองเท้าแก้วของซินเดอเรลล่า เพราะ ซินเดอเรลล่าต้องวิ่งหนีเจ้าชายให้พ้น"
+        ],
+        answer: 0,
+        explanationHtml: "รองเท้าสเก็ตน้ำแข็งต้องลดแรงเสียดทานให้น้อยที่สุดเพื่อให้ใบมีดลื่นไถลบนผิวน้ำแข็งได้สะดวก"
+      },
+      {//***11***//
+        orig: 11,
+        cat: "วิทยาศาสตร์ • แรงลัพธ์และเครื่องชั่งสปริง",
+        text: "แขวนกล่องด้วยเครื่องชั่งสปริง 2 แบบ ดังรูป\nถ้ากล่องทุกใบเหมือนกันและในแบบที่ 1 เครื่องชั่งอ่านค่าได้ 6 นิวตันทั้ง 2 เครื่อง ข้อใดระบุขนาดของแรงที่โลกดึงดูดกล่อง 1 ใบและผลการอ่านค่าเครื่องชั่งสปริงในแบบที่ 2 ได้ถูกต้องทั้งหมด",
+        diagram: "s2_q11_svg",
+        choices: [
+          "12 นิวตัน | 8 นิวตันทั้ง 3 เครื่อง",
+          "12 นิวตัน | 4 นิวตันทั้ง 3 เครื่อง",
+          "6 นิวตัน | 8 นิวตันทั้ง 3 เครื่อง",
+          "6 นิวตัน | 4 นิวตันทั้ง 3 เครื่อง"
+        ],
+        answer: 0,
+        explanationHtml: "แบบที่ 1: กล่อง 1 ใบถูกพยุงด้วยเครื่องชั่ง 2 เครื่อง ๆ ละ 6 N → น้ำหนักกล่อง 1 ใบ = 6 + 6 = 12 N | แบบที่ 2: กล่อง 2 ใบหนักรวม 24 N แบ่งรับด้วยเครื่องชั่ง 3 เครื่องเท่า ๆ กัน = 24 ÷ 3 = 8 N ทั้ง 3 เครื่อง"
+      },
+      {//***12***//
+        orig: 12,
+        cat: "วิทยาศาสตร์ • แรงไฟฟ้าสถิต",
+        text: "พิจารณาภาพเหตุการณ์การทดลองต่อไปนี้",
+        diagram: "s2_q12_svg",
+        choices: [
+          "นำลูกโป่งทั้ง 2 ลูกมาถูกันเอง",
+          "นำลูกโป่งทั้ง 2 ลูกถูกับผ้าขนสัตว์",
+          "นำแม่เหล็กขั้วเหนือสัมผัสลูกโป่งทีละลูก แล้วนำแม่เหล็กออก",
+          "นำแม่เหล็กขั้วเหนือและใต้สัมผัสลูกโป่งขั้วละ 1 ลูก แล้วนำแม่เหล็กออก"
+        ],
+        answer: 1,
+        explanationHtml: "จากภาพภายหลังการทดลอง ลูกโป่งทั้ง 2 ลูกผลักออกจากกัน แสดงว่าลูกโป่งมีประจุไฟฟ้าชนิดเดียวกัน การนำลูกโป่งทั้ง 2 ลูกไปถูกับผ้าขนสัตว์จะทำให้เกิดประจุไฟฟ้าชนิดเดียวกันบนลูกโป่งทั้งคู่ จึงเกิดแรงผลักกัน (ส่วนลูกโป่งที่เป็นยางไม่ตอบสนองต่อแม่เหล็ก และถูกันเองมักไม่ทำให้เกิดประจุชนิดเดียวกัน)"
+      },
+      {//***13***//
+        orig: 13,
+        cat: "วิทยาศาสตร์ • แสงและเงา",
+        text: "โมเน่ทำงานศิลปะจากขยะส่งเข้าประกวดเนื่องในงานสิ่งแวดล้อมของโรงเรียน โดยนำวัสดุต่าง ๆ มาตัดและติดกันเป็นรูปแจกันดอกไม้ ดังภาพ",
+        diagram: "s2_q13_svg",
+        choices: [
+          "1) ด้านหน้า: แจกันเงามืด | ด้านข้าง: ไม่เกิดเงา",
+          "2) ด้านหน้า: แจกันใส พื้นเทา | ด้านข้าง: เงาแจกันดอกไม้",
+          "3) ด้านหน้า: แจกันใส พื้นเทา | ด้านข้าง: เงาเส้นตรงแนวตั้ง",
+          "4) ด้านหน้า: พื้นหลังดำทึบ | ด้านข้าง: เงาเส้นตรงแนวตั้ง"
+        ],
+        answer: 2,
+        explanationHtml: "เมื่อฉายแสงจากด้านหน้า กรอบรูปไม้ ก้านดอกเชือก และกลีบดอกผ้าเป็นวัตถุทึบแสงจึงเกิดเงามืด (สีเข้ม) พื้นหลังกระดาษไขเป็นวัตถุโปร่งแสงจึงเกิดเงามัว (สีเทา) และแจกันพลาสติกใสเป็นวัตถุโปร่งใสแสงผ่านได้จึงไม่เกิดเงา (สีขาว) ส่วนเมื่อฉายแสงจากด้านข้าง ขอบกรอบรูปซึ่งเป็นแผ่นแบนทึบแสงจะบังแสงเป็นเงาเส้นตรงแนวตั้ง จึงตรงกับตัวเลือกที่ 3"
+      },
+      {//***14***//
+        orig: 14,
+        cat: "วิทยาศาสตร์ • เสียงและการสั่นพ้อง",
+        text: "“คาลิมบา (Kalimba) คือ เครื่องดนตรีประเภทหนึ่งที่มีต้นกำเนิดจากแอฟริกา เมื่อเราใช้นิ้วดีด ซี่โลหะ (Tines) จะเกิดการสั่นสะเทือนขึ้นลงอย่างรวดเร็วและเกิดเสียงขึ้น แต่เนื่องจากซี่โลหะมีขนาดเล็กทำให้พลังงานที่ส่งไปในอากาศโดยตรงนั้นน้อยมาก จึงต้องมีตัวช่วยขยายเสียง เช่น คาลิมบาแบบกล่อง แรงสั่นสะเทือนจากซี่โลหะจะถูกส่งผ่านลงไปยังกล่องไม้ที่เป็นโพรงอากาศข้างในกล่องและเกิดการสั่นพ้อง (Resonance) จนส่งเสียงกังวานออกมา”\nข้อสรุปใดถูกต้องที่สุด",
+        diagram: "s2_q14_svg",
+        choices: [
+          "การถอดกล่องไม้ออกช่วยให้เสียงดังมากขึ้น",
+          "ความแรงในการดีดมีผลต่อระดับสูงต่ำของเสียง",
+          "ขนาดของซี่โลหะมีผลต่อระดับความดังของเสียง",
+          "ซี่โลหะบริเวณตรงกลางให้เสียงทุ้มกว่าซี่โลหะบริเวณขอบ"
+        ],
+        answer: 3,
+        explanationHtml: "ซี่โลหะบริเวณตรงกลางของคาลิมบามีความยาวมากที่สุด จึงสั่นด้วยความถี่ต่ำและให้เสียงทุ้มกว่าซี่โลหะสั้นบริเวณขอบ"
+      },
+      {//***15***//
+        orig: 15,
+        cat: "วิทยาศาสตร์ • ดวงจันทร์",
+        text: "จากข้อมูลต่อไปนี้\nก. สร้าง และส่งต่อพลังงานมายังโลก\nข. โคจรรอบโลก\nค. สามารถเปลี่ยนแปลงรูปร่างได้\nง. สะท้อนแสงจากดวงอาทิตย์มาโลก\nข้อใดกล่าวถึงดวงจันทร์",
+        choices: ["ก และ ข", "ข และ ค", "ข และ ง", "ค และ ง"],
+        answer: 2,
+        explanationHtml: "ดวงจันทร์ไม่มีแสงในตัวเอง แต่โคจรรอบโลก (ข) และสะท้อนแสงจากดวงอาทิตย์มายังโลก (ง)"
+      },
+      {//***16***//
+        orig: 16,
+        cat: "วิทยาศาสตร์ • วงจรไฟฟ้า",
+        text: "วงจรไฟฟ้าดังรูป หากต้องการให้หลอดไฟสว่างทุกดวง ต้องสับสวิตช์อย่างไรบ้าง",
+        diagram: "s2_q16_svg",
+        choices: [
+          "1) A:ON, B:ON, C:ON, D:ON, E:ON, F:OFF",
+          "2) A:ON, B:ON, C:OFF, D:ON, E:OFF, F:ON",
+          "3) A:ON, B:ON, C:ON, D:OFF, E:OFF, F:ON",
+          "4) A:ON, B:ON, C:ON, D:ON, E:ON, F:ON"
+        ],
+        answer: 1,
+        explanationHtml: "หากเปิดสวิตช์ C เป็น ON กระแสไฟฟ้าจะไหลลัดวงจรลงทาง C ทำให้หลอดไฟแถวบนกลาง ซ้าย และแถวล่างซ้ายดับ (สว่างแค่ 2 ดวง คือขวาบนและขวาล่าง) และหากเปิดสวิตช์ E เป็น ON จะลัดวงจรข้ามหลอดซ้ายบน ดังนั้นต้องสับสวิตช์ A, B, D, F เป็น ON และปิด C, E เป็น OFF กระแสไฟฟ้าจึงจะไหลผ่านหลอดไฟครบทั้ง 5 ดวง"
+      },
+      {//***17***//
+        orig: 17,
+        cat: "วิทยาศาสตร์ • โลกและระบบสุริยะ",
+        text: "ปัจจัยใดที่ทำให้มนุษย์สามารถอาศัยอยู่บนโลกได้",
+        choices: [
+          "โลกมีดวงจันทร์ 1 ดวงเป็นบริวาร",
+          "โลกเป็นสมาชิกสำคัญของระบบสุริยะ",
+          "โลกเป็นดาวเคราะห์หินที่ใหญ่ที่สุดของระบบสุริยะ",
+          "โลกอยู่ในระยะห่างที่เหมาะสมจากศูนย์กลางระบบสุริยะ และมีชั้นบรรยากาศ"
+        ],
+        answer: 3,
+        explanationHtml: "ระยะห่างที่เหมาะสมจากดวงอาทิตย์ทำให้อุณหภูมิพอเหมาะต่อน้ำในสถานะของเหลว และชั้นบรรยากาศช่วยปกป้องรังสีอันตรายและมีแก๊สที่จำเป็นต่อสิ่งมีชีวิต"
+      },
+      {//***18***//
+        orig: 18,
+        cat: "วิทยาศาสตร์ • วัฏจักรน้ำ",
+        text: "จากสถานการณ์ต่อไปนี้\n“ในช่วงฤดูร้อน พื้นที่หนึ่งมีอุณหภูมิสูงติดต่อกันหลายวัน ทำให้ระดับน้ำในบ่อน้ำและแหล่งน้ำตื้นลดลงอย่างเห็นได้ชัด แต่ปริมาณฝนในพื้นที่นั้นยังไม่เปลี่ยนแปลงจากปกติ”\nจากสถานการณ์ ข้อใดอธิบายวัฏจักรน้ำในพื้นที่นี้ได้ถูกต้องที่สุด",
+        choices: [
+          "น้ำมีการระเหยมากขึ้น ส่งผลให้ปริมาณน้ำระดับน้ำในบ่อ และแหล่งน้ำลดลง",
+          "น้ำซึมลงใต้ดินมากขึ้น ส่งผลให้ปริมาณน้ำระดับน้ำในบ่อ และแหล่งน้ำลดลง",
+          "การตกของหยาดน้ำฟ้าลดลง ส่งผลให้ปริมาณน้ำระดับน้ำในบ่อ และแหล่งน้ำลดลง",
+          "การควบแน่นของไอน้ำลดลง ส่งผลให้ปริมาณน้ำระดับน้ำในบ่อ และแหล่งน้ำลดลง"
+        ],
+        answer: 0,
+        explanationHtml: "อุณหภูมิสูงติดต่อกันหลายวันในฤดูร้อนทำให้อัตราการระเหยของน้ำจากผิวน้ำเพิ่มขึ้น จึงทำให้ระดับน้ำในบ่อลดลงแม้ฝนจะตกปกติ"
+      },
+      {//***19***//
+       orig: 19,
+        cat: "วิทยาศาสตร์ • ดาราศาสตร์ (มุมทิศและมุมเงย)",
+        text: "ในคืนหนึ่งที่แสงจันทร์มืดสนิท น้องเนยหันหน้าตรงไปทางทิศตะวันออกเฉียงใต้พบว่ามีดาวดวงหนึ่งสังเกตได้ชัดเจน โดยเมื่อลองใช้มือประมาณระยะเชิงมุมจากเส้นขอบฟ้าถึงดาว ดังภาพ พบว่านิ้วก้อยของมือซ้ายตรงกับตำแหน่งดาวพอดี",
+        diagram: "s2_q19_svg",
+        choices: [
+          "มุมทิศ 135 องศา มุมเงย 30 องศา",
+          "มุมทิศ 135 องศา มุมเงย 25 องศา",
+          "มุมทิศ 45 องศา มุมเงย 30 องศา",
+          "มุมทิศ 45 องศา มุมเงย 25 องศา"
+        ],
+        answer: 1,
+        explanationHtml: "ทิศตะวันออกเฉียงใต้วัดตามเข็มนาฬิกาจากทิศเหนือ (0°) ผ่านทิศตะวันออก (90°) ไปอีก 45° จึงมีมุมทิศ 135° ส่วนมุมเงยวัดจากเส้นขอบฟ้าขึ้นไป จากภาพมือขวาทำท่ากำปั้น (10°) ต่อด้วยมือซ้ายกางนิ้วชี้และนิ้วก้อย (15°) รวมได้มุมเงย 10° + 15° = 25° จึงตรงกับตัวเลือกที่ 2"
+      },
+      {//***20***//
+        orig: 20,
+        cat: "วิทยาศาสตร์ • ลมฟ้าอากาศ (หยาดน้ำฟ้า)",
+        text: "ปัจจัยในข้อใดมีความสำคัญต่อการเกิดหยาดน้ำฟ้าดังภาพน้อยที่สุด",
+        diagram: "s2_q20_svg",
+        choices: [
+          "กระแสอากาศที่ยกตัวแรงมาก (Strong updraft)",
+          "เมฆฝนฟ้าคะนองขนาดใหญ่ (Cumulonimbus)",
+          "อุณหภูมิในก้อนเมฆต่ำกว่าจุดเยือกแข็ง",
+          "อุณหภูมิผิวโลกต่ำกว่าจุดเยือกแข็ง"
+        ],
+        answer: 3,
+        explanationHtml: "ภาพแสดงลูกเห็บ (Hail) ซึ่งเกิดในเมฆฝนฟ้าคะนองขนาดใหญ่ (Cumulonimbus) เมื่อกระแสอากาศยกตัวแรงมากพัดหยดน้ำขึ้นไปสู่ยอดเมฆที่มีอุณหภูมิต่ำกว่าจุดเยือกแข็งจนแข็งตัวและพอกหนาเป็นก้อนน้ำแข็งแล้วตกลงมา ดังนั้นอุณหภูมิผิวโลกไม่จำเป็นต้องต่ำกว่าจุดเยือกแข็ง (ในไทยมักเกิดช่วงฤดูร้อน) ข้อ 4 จึงสำคัญน้อยที่สุด"
+      },
+      {//***21***//
+        orig: 21,
+        cat: "วิทยาศาสตร์ • ดาราศาสตร์ (สุริยุปราคา)",
+        text: "ในวันที่ 24 ตุลาคม 2538 เวลา 10.53 น ประชาชนที่อยู่ในจังหวัดนครสวรรค์ สังเกตเห็นดวงอาทิตย์ถูกบดบัง ดังรูป ทำให้เกิดเงามืดทอดลงมายังพื้นโลก ณ บริเวณนั้น ส่งผลให้ผู้สังเกตเห็นปรากฏการณ์สุริยุปราคาเต็มดวง (Total Solar Eclipse)",
+        diagram: "s2_q21_svg",
+        choices: [
+          "1) ดวงจันทร์ — ดวงอาทิตย์ — โลก",
+          "2) ดวงจันทร์ — โลก — ดวงอาทิตย์",
+          "3) โลก — ดวงจันทร์ — ดวงอาทิตย์",
+          "4) โลก — ดวงอาทิตย์ (ดวงจันทร์อยู่ด้านล่างโลก)"
+        ],
+        answer: 2,
+        explanationHtml: "ปรากฏการณ์สุริยุปราคาเต็มดวงเกิดขึ้นเมื่อดวงจันทร์โคจรมาอยู่ระหว่างโลกและดวงอาทิตย์ในแนวเส้นตรง ทำให้ดวงจันทร์บดบังแสงจากดวงอาทิตย์และทอดเงามืดลงบนผิวโลก จึงตรงกับแผนภาพตัวเลือกที่ 3 (โลก — ดวงจันทร์ — ดวงอาทิตย์) ส่วนตัวเลือกที่ 2 เป็นตำแหน่งของการเกิดจันทรุปราคา"
+      },
+      {//***22***//
+        orig: 22,
+        cat: "วิทยาศาสตร์ • ลมมรสุมและฝุ่น PM2.5",
+        text: "จากบทความ: ลมมรสุมเปลี่ยนทิศ ฝุ่น PM2.5 เพิ่มสูงในหลายพื้นที่\nช่วงต้นฤดูหนาว กรมควบคุมมลพิษรายงานว่าหลายจังหวัดในประเทศไทย โดยเฉพาะภาคเหนือและภาคกลางตอนบน มีค่าฝุ่นละอองขนาดเล็ก PM2.5 สูงเกินมาตรฐานต่อเนื่องหลายวัน ผู้เชี่ยวชาญระบุว่าสาเหตุหนึ่งมาจากอิทธิพลของ ลมมรสุมตะวันออกเฉียงเหนือ ที่พัดปกคลุมประเทศไทย\nลมมรสุมตะวันออกเฉียงเหนือ ทำให้อากาศแห้งและมีฝนตกน้อย เมื่อไม่มีฝนช่วยชะล้างฝุ่นละออง ฝุ่น PM2.5 จึงสะสมอยู่ในอากาศได้นานขึ้น นอกจากนี้ ในบางช่วงที่ลมพัดอ่อน หรืออากาศนิ่ง ฝุ่นละอองที่เกิดจากการเผาในที่โล่ง การคมนาคม และกิจกรรมของมนุษย์ จึงไม่กระจายตัวออกไป ส่งผลให้คุณภาพอากาศแย่ลง\nในทางตรงกันข้าม ช่วงฤดูฝนที่ได้รับอิทธิพลจาก ลมมรสุมตะวันตกเฉียงใต้ ซึ่งพัดไอน้ำจากทะเลเข้าสู่แผ่นดิน มักมีฝนตกชุก ฝนช่วยพาฝุ่นละอองตกลงสู่พื้น ทำให้ค่าฝุ่น PM2.5 ลดลงอย่างเห็นได้ชัด ผู้เชี่ยวชาญจึงแนะนำให้ประชาชนติดตามข่าวพยากรณ์อากาศและปรับพฤติกรรมให้เหมาะสมกับช่วงเวลาที่มีฝุ่นสูง\nข้อใดถูกต้อง",
+        choices: [
+          "ลมมรสุมตะวันออกเฉียงเหนือพัดพาฝุ่นละออกมา จึงทำให้ประเทศไทยมีค่าฝุ่นสูงเกินมาตรฐาน",
+          "การคมนาคม และกิจกรรมของมนุษย์ ในเดือนเมษายน ไม่สร้างฝุ่นละอองมากนัก จึงทำให้ไม่มีฝุ่ن PM2.5",
+          "ในประเทศไทย ช่วงเดือนธันวาคม อากาศจะเย็น เนื่องจากฝุ่น PM 2.5 ไม่กระจายตัวและกักเก็บความเย็นเอาไว้",
+          "ในเดือนสิงหาคม จะมีฝนตกชุก เนื่องจากอิทธิพลของลมมรสุมตะวันตกเฉียงใต้ และฝนที่ตกมีส่วนช่วยลดค่าฝุ่ن PM2.5 ได้"
+        ],
+        answer: 3,
+        explanationHtml: "เดือนสิงหาคมอยู่ในฤดูฝนที่ได้รับอิทธิพลจากลมมรสุมตะวันตกเฉียงใต้ ซึ่งนำไอน้ำจากทะเลเข้ามาทำให้ฝนตกชุกและช่วยชะล้างฝุ่น PM2.5 ลงสู่พื้นดิน"
+      },
+      {//***23***//
+       orig: 23,
+        cat: "วิทยาศาสตร์ • หินและวัฏจักรหิน",
+        text: "หินชนิดใด ไม่สามารถ เกิดขึ้นได้จากกระบวนการที่แสดงในภาพ",
+        diagram: "s2_q23_svg",
+        choices: [
+          "หินทราย",
+          "หินปูน",
+          "หินกรวดมน",
+          "หินแกรนิต"
+        ],
+        answer: 3,
+        explanationHtml: "ภาพแสดงกระบวนการเกิดหินตะกอน (ผุพัง พัดพา ทับถมเป็นชั้น และถูกกดทับจนแข็งตัวเป็นหิน) หินทราย หินปูน และหินกรวดมน ล้วนเป็นหินตะกอน ส่วนหินแกรนิตเป็นหินอัคนีแทรกซอนที่เกิดจากการเย็นตัวและตกผลึกของแมกมาใต้เปลือกโลก จึงไม่สามารถเกิดจากกระบวนการในภาพได้"
+      },
+      {//***24***//
+        orig: 24,
+        cat: "วิทยาศาสตร์ • วิทยาการคำนวณและความน่าเชื่อถือ",
+        text: "หากต้องการค้นหาข้อมูลทำรายงานเรื่อง “สถานการณ์สู้รบตามแนวชายแดนระหว่างกัมพูชาและไทย” เพื่อความน่าเชื่อถือสูงสุด นักเรียนควรเลือกอ้างอิงข้อมูลจากเว็บไซต์ที่มีโดเมนลงท้ายด้วยอะไร",
+        choices: [".com", ".go.th", ".org", ".net"],
+        answer: 1,
+        explanationHtml: "โดเมน .go.th เป็นเว็บไซต์อย่างเป็นทางการของหน่วยงานรัฐบาลไทย จึงมีความน่าเชื่อถือสูงสุดสำหรับข้อมูลสถานการณ์ความมั่นคงและแนวชายแดน"
+      },
+      {//***25***//
+       orig: 25,
+        cat: "วิทยาการคำนวณ • อัลกอริทึมและ Scratch",
+        text: "จากอัลกอริทึมในภาพ โดยเริ่มต้นวาดจากจุด (0,0) ดังรูป",
+        diagram: "s2_q25_svg",
+        choices: [
+          "1) รูปหกเหลี่ยม เส้นมีความหนาเท่ากันทุกด้าน",
+          "2) รูปหกเหลี่ยม เริ่มจากจุด A (ด้านบนซ้าย) เส้นหนาขึ้นเรื่อย ๆ ตามเข็มนาฬิกา",
+          "3) รูปหกเหลี่ยมที่วาดไม่ครบ (มีเพียง 5 ด้าน)",
+          "4) รูปหกเหลี่ยม โดยจุด A อยู่ด้านล่างซ้าย"
+        ],
+        answer: 1,
+        explanationHtml: "อัลกอริทึมเริ่มต้นที่จุด A (0,0) หันไปทางขวา (90°) จรดปากกาขนาด 1 แล้วทำซ้ำ 6 รอบ โดยเดินหน้า 100 ก้าว หมุนตามเข็มนาฬิกา 60° (60° × 6 = 360° ได้รูปหกเหลี่ยมปิดพอดี) และเพิ่มขนาดปากกาทีละ 1 ในทุกรอบ ทำให้ความหนาของเส้นเพิ่มขึ้นเรื่อย ๆ จากด้านแรก (บนสุด) ไปจนหนาที่สุดในด้านสุดท้ายที่กลับมาบรรจบจุด A จึงตรงกับตัวเลือกที่ 2"
+      },
+
+      // ===================== วิชาภาษาอังกฤษ (ข้อ 26–50) =====================
+      {//***26***//
+        orig: 26,
+        cat: "ภาษาอังกฤษ • Conversation",
+        text: "Part I: Conversation\nInstructions: Choose the BEST answer. (Items 26-31)\n\nAt a shop\nShop assistant: This shirt is on promotion.\nCustomer: What is the discount?\nShop assistant: About 20% off.\nCustomer: Sounds good. How much is it?\nShop assistant: Price is 1,200 baht. Cash or credit card?\nCustomer: _________",
+        choices: [
+          "I'll pay by credit card, please.",
+          "I have paid with a credit card before.",
+          "Credit cards are convenient today.",
+          "Using a credit card is more useful."
+        ],
+        answer: 0,
+        explanationHtml: "พนักงานถามวิธีชำระเงิน “Cash or credit card?” คำตอบที่เหมาะสมที่สุดคือเลือกวิธีจ่ายด้วย “I'll pay by credit card, please.”"
+      },
+      {//***27***//
+        orig: 27,
+        cat: "ภาษาอังกฤษ • Conversation",
+        text: "At the bus stop\nEmily: Excuse me, is this the bus to the city center?\nSarah: Yes, but change at the market.\nEmily: I need to be there before nine.\nSarah: The next one is coming soon, but traffic is slow.\nEmily: _________",
+        choices: [
+          "Then I won't be late.",
+          "Traffic is always busy.",
+          "I usually change buses.",
+          "I'd better find a faster way."
+        ],
+        answer: 3,
+        explanationHtml: "Emily รีบต้องไปถึงก่อน 9 โมง เมื่อรู้ว่ารถติดจึงควรตอบว่า “I'd better find a faster way.” (ฉันควรหาวิธีที่เร็วกว่านี้ดีกว่า)"
+      },
+      {//***28***//
+        orig: 28,
+        cat: "ภาษาอังกฤษ • Conversation",
+        text: "On the phone\nNunew: I can't find my wallet anywhere. I'm really stressed.\nZee: _________",
+        choices: [
+          "Too bad. It's your fault.",
+          "It's okay. Please be careful.",
+          "Don't panic. Try rechecking your bag.",
+          "Call me back later when you have time."
+        ],
+        answer: 2,
+        explanationHtml: "เพื่อนกำลังเครียดเพราะหากระเป๋าสตางค์ไม่เจอ คำตอบที่แสดงความเห็นใจและช่วยแนะนำอย่างเหมาะสมคือ “Don't panic. Try rechecking your bag.”"
+      },
+      {//***29***//
+        orig: 29,
+        cat: "ภาษาอังกฤษ • Conversation",
+        text: "Situation: Two friends are talking about hobbies.\nPP: I don't see you playing video games anymore.\nBillkin: _________\nPP: That's a pity. I got a new game for us.",
+        choices: [
+          "You play more these days.",
+          "I prefer doing outdoor activities now.",
+          "Do you have a new hobby?",
+          "Who usually spends time with you?"
+        ],
+        answer: 1,
+        explanationHtml: "PP ตอบกลับว่า “That's a pity. I got a new game for us.” แสดงว่า Billkin บอกเหตุผลว่าเปลี่ยนความสนใจแล้ว (“I prefer doing outdoor activities now.”)"
+      },
+      {//***30***//
+        orig: 30,
+        cat: "ภาษาอังกฤษ • Conversation",
+        text: "Situation: Teacher and student are in front of the class.\nMr.George: Do you understand this English news?\nA student: _________\nMr.George: You don't have to apologize. Let me explain it again.\nA student: Thank you very much, sir.",
+        choices: [
+          "I get it very well.",
+          "I have no idea about it.",
+          "I'm very sorry. It is unclear.",
+          "I don't even take a look at it."
+        ],
+        answer: 2,
+        explanationHtml: "ครูตอบว่า “You don't have to apologize. Let me explain it again.” จึงสอดคล้องกับประโยคขอโทษและบอกว่ายังไม่ชัดเจนคือ “I'm very sorry. It is unclear.”"
+      },
+      {//***31***//
+        orig: 31,
+        cat: "ภาษาอังกฤษ • Conversation",
+        text: "In the hospital\nDoctor: What seems to be the problem?\nPatient: I have a high fever and a sore throat.\nDoctor: I see. _________ and check your temperature.",
+        choices: [
+          "Go to the pharmacy",
+          "Let me take a look",
+          "Please call the nurse",
+          "Take your medicine"
+        ],
+        answer: 1,
+        explanationHtml: "หลังฟังอาการ หมอต้องขอตรวจร่างกาย (“Let me take a look and check your temperature.”)"
+      },
+      {//***32***//
+        orig: 32,
+        cat: "ภาษาอังกฤษ • Vocabulary",
+        text: "Part II: Vocabulary\nInstructions: Choose the BEST answer. (Items 32-38)\n\nHelen felt a sharp pain in her _________ after sitting in the same position for too long.",
+        choices: ["spine", "calf", "nostril", "fingertip"],
+        answer: 0,
+        explanationHtml: "spine = กระดูกสันหลัง สอดคล้องกับการนั่งท่าเดิมนาน ๆ (calf = น่อง, nostril = รูจมูก, fingertip = ปลายนิ้ว)"
+      },
+      {//***33***//
+        orig: 33,
+        cat: "ภาษาอังกฤษ • Vocabulary",
+        text: "The magician made the coins disappear with a _________ movement of his hands.",
+        choices: ["clumsy", "careless", "graceful", "gloomy"],
+        answer: 2,
+        explanationHtml: "graceful = สง่างาม คล่องแคล่ว นุ่มนวล เหมาะกับลีลามือของนักมายากล (clumsy = ซุ่มซ่าม, careless = ประมาท, gloomy = หดหู่)"
+      },
+      {//***34***//
+        orig: 34,
+        cat: "ภาษาอังกฤษ • Vocabulary",
+        text: "The _________ of Hat Yai floodwater was so strong that it _________ several small bridges.",
+        choices: [
+          "smell / cleaned",
+          "stream / destroyed",
+          "surface / touched",
+          "color / painted"
+        ],
+        answer: 1,
+        explanationHtml: "stream (กระแสน้ำ) ของน้ำท่วมหาดใหญ่เชี่ยวแรงมากจน destroyed (ทำลาย) สะพานเล็ก ๆ หลายแห่ง"
+      },
+      {//***35***//
+        orig: 35,
+        cat: "ภาษาอังกฤษ • Vocabulary",
+        text: "Anna works with numbers every day. She writes down money, checks what is spent, and makes reports for companies. Her work helps companies know about their money. Anna is a/an _________.",
+        choices: ["clerk", "accountant", "office worker", "business manager"],
+        answer: 1,
+        explanationHtml: "accountant = นักบัญชี มีหน้าที่บันทึกบัญชีรายรับ-รายจ่าย และจัดทำรายงานทางการเงิน"
+      },
+      {//***36***//
+        orig: 36,
+        cat: "ภาษาอังกฤษ • Vocabulary",
+        text: "Many people want to stay healthy, so they try to _________ sugary drinks and junk food every day. They usually choose fruits and vegetables instead.",
+        choices: ["reduce", "increase", "consume", "prepare"],
+        answer: 0,
+        explanationHtml: "reduce = ลดปริมาณ สอดคล้องกับการเลือกกินผักผลไม้แทนเครื่องดื่มน้ำตาลสูงและอาหารขยะ"
+      },
+      {//***37***//
+        orig: 37,
+        cat: "ภาษาอังกฤษ • Vocabulary",
+        text: "The woman who is married to my father, but is not my biological mother, is my _________.",
+        choices: ["aunt", "godmother", "mother-in-law", "stepmother"],
+        answer: 3,
+        explanationHtml: "stepmother = แม่เลี้ยง (ผู้หญิงที่แต่งงานกับพ่อแต่ไม่ใช่แม่แท้ ๆ)"
+      },
+      {//***38***//
+        orig: 38,
+        cat: "ภาษาอังกฤษ • Vocabulary",
+        text: "Lilly is going to give a speech and present about her new project in front of 500 people. She feels quite _________.",
+        choices: ["annoyed", "jealous", "nervous", "peaceful"],
+        answer: 2,
+        explanationHtml: "nervous = ประหม่า ตื่นเต้นกังวล เหมาะกับสถานการณ์ต้องพูดต่อหน้าคน 500 คน"
+      },
+      {//***39***//
+        orig: 39,
+        cat: "ภาษาอังกฤษ • Grammar",
+        text: "Part III: Grammar\nInstructions: Choose the BEST answer. (Items 39-45)\n\nWhile the elephant is _________ than the cheetah, the blue whale is _________ animal of them.",
+        choices: [
+          "heavy / the heaviest",
+          "heavier / the heaviest",
+          "the heaviest / heavier",
+          "heavies / as heavy"
+        ],
+        answer: 1,
+        explanationHtml: "มี than ใช้ขั้นกว่า (heavier) และเปรียบเทียบทั้ง 3 ชนิด (of them) ใช้ขั้นสุด (the heaviest)"
+      },
+      {//***40***//
+        orig: 40,
+        cat: "ภาษาอังกฤษ • Grammar",
+        text: "Before _________ morning class, I borrowed _________ pencil from _________ friend who was sitting next to me.",
+        choices: [
+          "the / a / a",
+          "the / a / -",
+          "a / a / the",
+          "- / the / a"
+        ],
+        answer: 2,
+        explanationHtml: "“a morning class” (คาบเรียนเช้าคาบหนึ่ง), “a pencil” (ดินสอหนึ่งแท่ง ยังไม่เจาะจง) และ “the friend who was sitting next to me” ใช้ the เพราะมีส่วนขยาย who was sitting next to me เจาะจงตัวบุคคลชัดเจน"
+      },
+      {//***41***//
+        orig: 41,
+        cat: "ภาษาอังกฤษ • Grammar",
+        text: "You have to go _________ the kitchen to get to the back garden; the door is at the far end.",
+        choices: ["over", "among", "across", "through"],
+        answer: 3,
+        explanationHtml: "go through = เดินทะลุผ่านเข้าไปข้างในห้อง (the kitchen) เพื่อไปออกอีกด้าน"
+      },
+      {//***42***//
+        orig: 42,
+        cat: "ภาษาอังกฤษ • Grammar",
+        text: "The students listened _________ to the teacher's instructions before staring the science experiment.",
+        choices: ["care", "carefully", "careful", "carelessness"],
+        answer: 1,
+        explanationHtml: "ขยายกริยา listened ต้องใช้คำกริยาวิเศษณ์ (adverb) คือ carefully"
+      },
+      {//***43***//
+        orig: 43,
+        cat: "ภาษาอังกฤษ • Grammar",
+        text: "I can't make an omelet for breakfast because we have _________ eggs left.",
+        choices: ["few", "a few", "little", "a little"],
+        answer: 0,
+        explanationHtml: "eggs เป็นคำนามนับได้พหูพจน์ และบริบทเชิงปฏิเสธ (“can't make an omelet”) ใช้ few (มีน้อยมากจนไม่พอ)"
+      },
+      {//***44***//
+        orig: 44,
+        cat: "ภาษาอังกฤษ • Grammar",
+        text: "A: Did anyone repair the old building last year? I heard it was falling apart.\nB: Yes, it _________ by a team of workers.",
+        choices: ["repaired", "is repaired", "was repaired", "has been repaired"],
+        answer: 2,
+        explanationHtml: "กล่าวถึงเหตุการณ์อดีต (last year) และเป็นประโยคถูกกระทำ (Passive Voice: by a team of workers) จึงใช้ was repaired"
+      },
+      {//***45***//
+        orig: 45,
+        cat: "ภาษาอังกฤษ • Grammar",
+        text: "Yesterday morning, while I _________ to school, I saw dark clouds in the sky and felt the wind blowing harder. Suddenly, it _________ to rain hard, and I got wet before I could arrive at the school gate.",
+        choices: [
+          "walked / begin",
+          "walked / was beginning",
+          "was walking / began",
+          "was walking / was beginning"
+        ],
+        answer: 2,
+        explanationHtml: "เหตุการณ์ที่กำลังดำเนินอยู่หลัง while ใช้ Past Continuous (was walking) และเหตุการณ์แทรกที่เกิดฉับพลันหลัง Suddenly ใช้ Past Simple (began)"
+      },
+      {//***46***//
+        orig: 46,
+        cat: "ภาษาอังกฤษ • Reading",
+        text: "Part IV: Reading\nInstructions: Choose the BEST answer. (Items 46-50)\n\nFor item 46\nLast Sunday, Mia decided to visit her grandmother. She woke up early, packed some food, and took the bus to her grandmother's village. When she arrived, her grandmother was very happy to see her. They spent the whole day cooking, talking, and playing board games. Before returning home, Mia promised to visit again next weekend.\n\nWhy was Mia's grandmother happy when Mia arrived?",
+        choices: [
+          "She had not seen Mia for a long time.",
+          "Mia brought some food for them to share.",
+          "They spent several hours together in the kitchen.",
+          "Mia said she would visit her again next weekend."
+        ],
+        answer: 0,
+        explanationHtml: "คุณยายดีใจมากทันทีที่ได้เจอ Mia เมื่อมาถึง (“very happy to see her”) ตัวเลือกที่ 1 เป็นการอนุมานที่สมเหตุสมผลที่สุด (ข้อ 3 และ 4 เป็นเหตุการณ์ที่เกิดขึ้นภายหลัง)"
+      },
+      {//***47***//
+        orig: 47,
+        cat: "ภาษาอังกฤษ • Reading",
+        text: "For item 47\nWhat can we guess about Lisa from her morning?",
+        diagram: "s2_q47_timeline",
+        choices: [
+          "She only thinks about herself.",
+          "She is kind and helps the puppy.",
+          "She focuses on food and exercise.",
+          "She wastes her time and doesn't plan it."
+        ],
+        answer: 1,
+        explanationHtml: "จากตารางเวลาตอน 7:45 AM ลิซ่าช่วยลูกสุนัขหลงทางตามหาเจ้าของ แสดงให้เห็นว่าเธอเป็นคนใจดีและชอบช่วยเหลือ"
+      },
+      {//***48***//
+        orig: 48,
+        cat: "ภาษาอังกฤษ • Reading",
+        text: "For item 48\nWhere could you go if you finish shopping at six thirty in the evening?",
+        diagram: "s2_q48_table",
+        choices: [
+          "The bookstore",
+          "The railway station",
+          "The Jazz concert",
+          "The basketball match"
+        ],
+        answer: 2,
+        explanationHtml: "ช้อปปิ้งเสร็จเวลา 18:30 น. (6.30 pm.): ร้านหนังสือปิด 6.00 pm., รถไฟออก 4.40 pm., บาสเกตบอลจบ 5.00 pm. เหลือเฉพาะคอนเสิร์ตแจ๊สที่เริ่มเวลา 7.30 pm."
+      },
+      {//***49***//
+        orig: 49,
+        cat: "ภาษาอังกฤษ • Reading",
+        text: "For item 49\nWhat is the main purpose of the postcard?",
+        diagram: "s2_q49_card",
+        choices: [
+          "Sharing Anna's travel experiences",
+          "Reporting the weather in Amsterdam",
+          "Asking Jessica about her daily activities",
+          "Inviting Jessica to move to the Netherlands"
+        ],
+        answer: 0,
+        explanationHtml: "Anna เขียนโปสการ์ดเล่าประสบการณ์ท่องเที่ยวในอัมสเตอร์ดัม (เดินเล่นริมคลอง อากาศอุ่น ถ่ายรูป สถานที่สวยงาม) ให้ Jessica ฟัง"
+      },
+      {//***50***//
+        orig: 50,
+        cat: "ภาษาอังกฤษ • Reading (Invitation)",
+        text: "Which of the following is NOT mentioned in this invitation?",
+        diagram: "s2_q50_svg",
+        choices: [
+          "The event date",
+          "The celebration time",
+          "The party venue",
+          "The dress code"
+        ],
+        answer: 3,
+        explanationHtml: "จากบัตรเชิญมีการระบุวันที่ (FEBRUARY 14), เวลาเริ่มงาน (STARTS AT 7 PM), และสถานที่จัดงาน (Grand Ballroom, Mandarin Oriental, Bangkok) แต่ไม่มีการระบุข้อกำหนดเรื่องการแต่งกาย (The dress code) จึงตอบข้อ 4"
+      },
+    ];
+
+
+
+
+
+    
+    // =========================================================================
+    // 3. ระบบควบคุมเกม จับเวลา เสียงเอฟเฟกต์ และเสียงอ่านเฉลย (TTS)
+    // =========================================================================
+    const state = {
+      mode: "practice",
+      selectedCount: QUESTIONS.length,
+      shuffle: false,
+      tvMode: false,
+      ttsEnabled: true,
+      sfxEnabled: true,
+      sessionQuestions: [],
+      answers: [],
+      flags: [],
+      currentIndex: 0,
+      timerSeconds: 0,
+      timerId: null,
+      examTotalSeconds: 0,
+      startTimeMs: 0,
+      finished: false
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function renderCountPills() {
+      const n = QUESTIONS.length;
+      state.selectedCount = n;
+      $("headerSub").textContent = `แบบทดสอบ (${n} ข้อ)`;
+      $("examModeDesc").textContent = `จับเวลาถอยหลัง ${n * 2} นาที ไม่เฉลยระหว่างทำ กดส่งคำตอบเมื่อครบแล้วดูสรุปคะแนนทั้งหมด`;
+      const options = [n];
+      if (n >= 40) options.push(20, 10);
+      else if (n >= 20) options.push(10);
+      else if (n >= 4) options.push(Math.max(2, Math.floor(n / 2)));
+
+      const container = $("countPills");
+      container.innerHTML = "";
+      options.forEach((cnt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "count-pill" + (cnt === state.selectedCount ? " selected" : "");
+        btn.textContent = idx === 0 ? `ทั้งหมด ${cnt} ข้อ` : `สุ่ม ${cnt} ข้อ`;
+        btn.addEventListener("click", () => {
+          state.selectedCount = cnt;
+          container.querySelectorAll(".count-pill").forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    let audioCtx = null;
+    function playSfx(isCorrect) {
+      if (!state.sfxEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (isCorrect) {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.09);
+          osc.frequency.setValueAtTime(783.99, now + 0.18);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+          osc.start(now);
+          osc.stop(now + 0.43);
+        } else {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.setValueAtTime(185, now + 0.13);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        }
+      } catch (e) {}
+    }
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function cleanForSpeech(str) {
+      if (!str) return "";
+      return str
+        .replace(/<br\s*\/?>/gi, ", ")
+        .replace(/<[^>]+>/g, " ")
+        .replace(/•/g, ", ")
+        .replace(/\|/g, ", ")
+        .replace(/→/g, " ไป ")
+        .replace(/\(\+\s*,\s*\+\)/g, " ต่างฝ่ายต่างได้ประโยชน์ ")
+        .replace(/\(\+\s*,\s*0\)/g, " ฝ่ายหนึ่งได้ประโยชน์ อีกฝ่ายไม่ได้และไม่เสียประโยชน์ ")
+        .replace(/\(\+\s*,\s*-\)/g, " ฝ่ายหนึ่งได้ประโยชน์ อีกฝ่ายเสียประโยชน์ ")
+        .replace(/g\/cm³/g, " กรัมต่อลูกบาศก์เซนติเมตร ")
+        .replace(/°C/g, " องศาเซลเซียส ")
+        .replace(/ΣF/g, " แรงลัพธ์ ")
+        .replace(/</g, " น้อยกว่า ")
+        .replace(/\*/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) return;
+      stopSpeech();
+      const utter = new SpeechSynthesisUtterance(cleanForSpeech(text));
+      utter.lang = "th-TH";
+      utter.rate = 0.98;
+      const voices = window.speechSynthesis.getVoices();
+      const thVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes("th"));
+      if (thVoice) utter.voice = thVoice;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = String(Math.floor(s / 60)).padStart(2, "0");
+      const r = String(s % 60).padStart(2, "0");
+      return `${m}:${r}`;
+    }
+
+    function startTimer() {
+      stopTimer();
+      state.startTimeMs = Date.now();
+      if (state.mode === "exam") {
+        state.examTotalSeconds = state.sessionQuestions.length * 120;
+        state.timerSeconds = state.examTotalSeconds;
+        $("timerPill").textContent = `⏱️ ${formatTime(state.timerSeconds)}`;
+        state.timerId = setInterval(() => {
+          state.timerSeconds--;
+          $("timerPill").textContent = `⏱️ ${formatTime(state.timerSeconds)}`;
+          $("timerPill").classList.toggle("warn", state.timerSeconds <= 60);
+          if (state.timerSeconds <= 0) finishQuiz();
+        }, 1000);
+      } else {
+        state.timerSeconds = 0;
+        $("timerPill").classList.remove("warn");
+        $("timerPill").textContent = "⏱️ 00:00";
+        state.timerId = setInterval(() => {
+          state.timerSeconds++;
+          $("timerPill").textContent = `⏱️ ${formatTime(state.timerSeconds)}`;
+        }, 1000);
+      }
+    }
+
+    function stopTimer() {
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startQuiz() {
+      if (!QUESTIONS.length) {
+        alert("ยังไม่มีข้อสอบใน QUESTIONS กรุณาเพิ่มข้อสอบก่อนเริ่มทำครับ");
+        return;
+      }
+      stopSpeech();
+      let pool = [...QUESTIONS];
+      const count = state.selectedCount > 0 ? Math.min(state.selectedCount, pool.length) : pool.length;
+      if (state.shuffle || count < QUESTIONS.length) {
+        pool = shuffleArray(pool);
+      }
+      state.sessionQuestions = pool.slice(0, count).map((q, qIdx) => {
+        const rawChoices = q.choices || q.options || [];
+        const mapped = rawChoices.map((text, idx) => ({
+          text,
+          isCorrect: idx === q.answer
+        }));
+        const shuffled = shuffleArray(mapped);
+        const exp = q.explanationHtml ?? q.explanation ?? "";
+        return {
+          ...q,
+          orig: q.orig ?? (qIdx + 1),
+          cat: q.cat ?? "ทั่วไป",
+          diagram: q.diagram ?? q.media ?? "",
+          choices: shuffled.map(item => item.text),
+          answer: shuffled.findIndex(item => item.isCorrect),
+          explanationHtml: exp,
+          tts: q.tts ?? exp
+        };
+      });
+      state.answers = new Array(state.sessionQuestions.length).fill(null);
+      state.flags = new Array(state.sessionQuestions.length).fill(false);
+      state.currentIndex = 0;
+      state.finished = false;
+
+      $("startScreen").classList.add("hidden");
+      $("resultScreen").classList.add("hidden");
+      $("quizScreen").classList.remove("hidden");
+
+      $("modeChip").textContent = state.mode === "practice" ? "ฝึกฝน" : "สอบเสมือนจริง";
+      $("scorePill").classList.toggle("hidden", state.mode === "exam");
+
+      startTimer();
+      renderQuestion();
+    }
+
+    function countCorrect() {
+      return state.sessionQuestions.reduce((acc, q, i) => acc + (state.answers[i] === q.answer ? 1 : 0), 0);
+    }
+
+    function renderQuestion() {
+      const q = state.sessionQuestions[state.currentIndex];
+      const total = state.sessionQuestions.length;
+      const userAns = state.answers[state.currentIndex];
+      const isPracticeAnswered = state.mode === "practice" && userAns !== null;
+
+      $("progressLabel").textContent = `ข้อ ${state.currentIndex + 1} / ${total}`;
+      $("progressFill").style.width = `${((state.currentIndex + 1) / total) * 100}%`;
+      $("scorePill").textContent = `ถูก ${countCorrect()}`;
+
+      $("qOrigTag").textContent = `ข้อต้นฉบับ #${q.orig}`;
+      $("qCatTag").textContent = q.cat;
+
+      $("flagBtn").classList.toggle("flagged", state.flags[state.currentIndex]);
+      $("flagBtn").textContent = state.flags[state.currentIndex] ? "🚩 ปักหมุดแล้ว" : "🚩 ปักหมุด";
+
+      $("qText").textContent = q.text;
+      $("qDiagram").innerHTML = q.diagram ? (DIAGRAMS[q.diagram] || "") : "";
+
+      if (q.subprompt) {
+        $("qSubprompt").textContent = q.subprompt;
+        $("qSubprompt").classList.remove("hidden");
+      } else {
+        $("qSubprompt").classList.add("hidden");
+      }
+
+      const grid = $("choicesGrid");
+      grid.innerHTML = "";
+      q.choices.forEach((choiceText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-btn";
+
+        let mark = "";
+        if (state.mode === "practice" && isPracticeAnswered) {
+          btn.disabled = true;
+          if (idx === q.answer) {
+            btn.classList.add("correct");
+            mark = "✅";
+          } else if (idx === userAns && userAns !== q.answer) {
+            btn.classList.add("wrong");
+            mark = "✖";
+          } else {
+            btn.classList.add("dimmed");
+          }
+        } else if (state.mode === "exam" && userAns === idx) {
+          btn.classList.add("selected");
+        }
+
+        btn.innerHTML = `
+          <span class="choice-num">${idx + 1}</span>
+          <span class="choice-text">${choiceText}</span>
+          <span class="choice-mark">${mark}</span>
+        `;
+
+        btn.addEventListener("click", () => selectChoice(idx));
+        grid.appendChild(btn);
+      });
+
+      const fb = $("feedbackBox");
+      if (isPracticeAnswered) {
+        const isCorrect = userAns === q.answer;
+        fb.classList.remove("hidden");
+        fb.classList.toggle("is-wrong", !isCorrect);
+        $("feedbackTitle").textContent = isCorrect
+          ? "🎉 เก่งมาก คุณตอบถูก!"
+          : `💡 รอบหน้าค่อยตอบใหม่ รอบนี้ผิด คำตอบที่ถูกคือข้อ ${q.answer + 1} (${q.choices[q.answer]})`;
+        $("feedbackBody").innerHTML = q.explanationHtml;
+      } else {
+        fb.classList.add("hidden");
+      }
+
+      $("prevBtn").disabled = state.currentIndex === 0;
+      $("nextBtn").textContent = state.currentIndex === total - 1 ? "สรุปผลคะแนน 🏁" : "ข้อถัดไป →";
+    }
+
+    function selectChoice(idx) {
+      const q = state.sessionQuestions[state.currentIndex];
+      if (state.mode === "practice") {
+        if (state.answers[state.currentIndex] !== null) return;
+        state.answers[state.currentIndex] = idx;
+        const isCorrect = idx === q.answer;
+        playSfx(isCorrect);
+        renderQuestion();
+        if (state.ttsEnabled) {
+          const prefix = isCorrect ? "เก่งมาก คุณตอบถูก! " : "รอบนี้ยังผิดครับ ";
+          speakText(prefix + q.tts);
+        }
+      } else {
+        state.answers[state.currentIndex] = idx;
+        renderQuestion();
+      }
+    }
+
+    function requestFinish() {
+      const total = state.sessionQuestions.length;
+      const unanswered = state.answers.filter(a => a === null).length;
+      const answered = total - unanswered;
+      $("confirmDesc").textContent = unanswered > 0
+        ? `คุณตอบแล้ว ${answered} จาก ${total} ข้อ (เหลือยังไม่ได้ตอบ ${unanswered} ข้อ) ต้องการส่งคำตอบเลยหรือไม่?`
+        : `ตอบครบทั้ง ${total} ข้อแล้ว! พร้อมดูคะแนนและเฉลยละเอียดไหม?`;
+      $("confirmModal").classList.remove("hidden");
+    }
+
+    let currentRevFilter = "all";
+
+    function renderReviewCards() {
+      const reviewList = $("reviewList");
+      reviewList.innerHTML = "";
+      const items = state.sessionQuestions.map((q, i) => ({ q, i })).filter(({ q, i }) => {
+        const ua = state.answers[i];
+        if (currentRevFilter === "correct") return ua === q.answer;
+        if (currentRevFilter === "wrong") return ua !== q.answer;
+        if (currentRevFilter === "flagged") return Boolean(state.flags[i]);
+        return true;
+      });
+      if (!items.length) {
+        reviewList.innerHTML = '<div class="rev-card" style="text-align:center;color:#64748b;font-weight:600;">ไม่มีข้อสอบในหมวดตัวกรองนี้</div>';
+        return;
+      }
+      items.forEach(({ q, i }) => {
+        const ua = state.answers[i];
+        const isCorrect = ua === q.answer;
+        const isSkip = ua === null;
+        const card = document.createElement("div");
+        card.className = "rev-card " + (isCorrect ? "ok" : isSkip ? "" : "bad");
+        const statusBadge = isCorrect
+          ? '<span class="rev-badge ok">✅ ตอบถูก</span>'
+          : isSkip
+          ? '<span class="rev-badge skip">⚪ ไม่ได้ตอบ</span>'
+          : '<span class="rev-badge bad">❌ ตอบผิด</span>';
+        const optsHtml = q.choices.map((txt, oi) => {
+          let cls = "rev-opt", tag = "";
+          if (oi === q.answer) { cls += " ans"; tag = '<span class="rev-tag">เฉลยที่ถูก ✓</span>'; }
+          else if (oi === ua) { cls += " picked-bad"; tag = '<span class="rev-tag">ที่เลือก</span>'; }
+          return `<div class="${cls}"><strong>${oi + 1}.</strong><span style="flex:1;">${txt}</span>${tag}</div>`;
+        }).join("");
+        card.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <strong style="color:#4338ca;">ข้อ ${i + 1}</strong>
+              <span class="rev-badge cat">${q.cat}</span>
+              ${state.flags[i] ? '<span>🚩</span>' : ''}
+            </div>
+            ${statusBadge}
+          </div>
+          <div style="font-weight:700;font-size:15.5px;margin-bottom:10px;color:#0f172a;">${q.text.replace(/\n/g, "<br>")}</div>
+          ${q.diagram && DIAGRAMS[q.diagram] ? `<div class="q-media" style="margin-bottom:10px;">${DIAGRAMS[q.diagram]}</div>` : ''}
+          ${q.subprompt ? `<div style="font-weight:600;font-size:14.5px;margin-bottom:8px;color:#334155;">${q.subprompt}</div>` : ''}
+          <div style="margin-bottom:8px;">${optsHtml}</div>
+          <div class="rev-exp">
+            <div class="rev-exp-head">
+              <span>💡 เหตุผลและคำอธิบาย</span>
+              <button type="button" class="tts-btn review-tts" style="background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:4px 10px;font-size:12.5px;cursor:pointer;">🔊 ฟังเฉลย</button>
+            </div>
+            <div>${q.explanationHtml}</div>
+          </div>
+        `;
+        card.querySelector(".review-tts").addEventListener("click", () => speakText(q.tts));
+        reviewList.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll(".rev-filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentRevFilter = btn.dataset.filter;
+        document.querySelectorAll(".rev-filter-btn").forEach(b => b.classList.toggle("active", b === btn));
+        renderReviewCards();
+      });
+    });
+
+    function finishQuiz() {
+      $("confirmModal").classList.add("hidden");
+      stopTimer();
+      stopSpeech();
+      state.finished = true;
+      const total = state.sessionQuestions.length;
+      const elapsedSec = Math.round((Date.now() - state.startTimeMs) / 1000);
+      let correct = 0, wrong = 0, skip = 0;
+      state.sessionQuestions.forEach((q, i) => {
+        const ua = state.answers[i];
+        if (ua === null) skip++;
+        else if (ua === q.answer) correct++;
+        else wrong++;
+      });
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+      let emoji = "🌟", title = "ยอดเยี่ยมมาก!", sub = "ความเข้าใจแน่นมาก พร้อมลุยสนามสอบจริงแล้ว!";
+      if (pct >= 85) { emoji = "🏆"; title = "สุดยอดเกียรตินิยม!"; sub = "ทำคะแนนได้สูงมาก เก่งจริง ๆ เลย!"; }
+      else if (pct >= 70) { emoji = "🎉"; title = "เก่งมาก! ผ่านเกณฑ์สบาย ๆ"; sub = "ทบทวนข้อที่พลาดอีกนิดเดียว เต็มแน่นอน!"; }
+      else if (pct >= 50) { emoji = "💪"; title = "ดีแล้ว! มาฝึกเพิ่มกันอีกนิด"; sub = "ลองอ่านเฉลยข้อที่ผิดด้านล่าง จะเข้าใจเร็วขึ้นมากเลย"; }
+      else { emoji = "🌱"; title = "เริ่มต้นได้ดี สู้ ๆ นะ!"; sub = "ลองดูเฉลยทีละข้อแล้วกลับมาเล่นรอบใหม่ได้เลย"; }
+      $("resultEmoji").textContent = emoji;
+      $("resultTitle").textContent = title;
+      $("resultMsg").textContent = sub;
+      $("resScoreNum").textContent = correct;
+      $("resScoreDen").textContent = `/ ${total}`;
+      $("resScorePct").textContent = `${pct}%`;
+      $("resCorrect").textContent = correct;
+      $("resWrong").textContent = wrong;
+      $("resSkip").textContent = skip;
+      $("resTime").textContent = formatTime(elapsedSec);
+      if ($("retryWrongBtn")) $("retryWrongBtn").classList.toggle("hidden", wrong + skip === 0);
+      currentRevFilter = "all";
+      document.querySelectorAll(".rev-filter-btn").forEach(b => b.classList.toggle("active", b.dataset.filter === "all"));
+      renderReviewCards();
+      $("quizScreen").classList.add("hidden");
+      $("resultScreen").classList.remove("hidden");
+    }
+
+    function openMap() {
+      const grid = $("mapGrid");
+      grid.innerHTML = "";
+      state.sessionQuestions.forEach((q, i) => {
+        const cell = document.createElement("button");
+        cell.type = "button";
+        cell.className = "map-cell";
+        cell.textContent = i + 1;
+        if (i === state.currentIndex) cell.classList.add("current");
+        if (state.flags[i]) cell.classList.add("flagged");
+        const ua = state.answers[i];
+        if (ua !== null) {
+          if (state.mode === "practice") cell.classList.add(ua === q.answer ? "ok" : "bad");
+          else cell.classList.add("ans");
+        }
+        cell.addEventListener("click", () => {
+          stopSpeech();
+          state.currentIndex = i;
+          $("mapModal").classList.add("hidden");
+          renderQuestion();
+        });
+        grid.appendChild(cell);
+      });
+      $("mapModal").classList.remove("hidden");
+    }
+
+    // Event Bindings
+    document.querySelectorAll(".mode-card").forEach(card => {
+      card.addEventListener("click", () => {
+        state.mode = card.dataset.mode;
+        document.querySelectorAll(".mode-card").forEach(c => c.classList.remove("selected"));
+        card.classList.add("selected");
+      });
+    });
+
+    $("shuffleCheck").addEventListener("change", (e) => { state.shuffle = e.target.checked; });
+
+    $("tvModeBtn").addEventListener("click", () => {
+      state.tvMode = !state.tvMode;
+      document.body.classList.toggle("tv-mode", state.tvMode);
+      $("tvModeBtn").classList.toggle("tv-active-btn", state.tvMode);
+      $("tvModeBtn").textContent = `🖥️ โหมดจอทีวี: ${state.tvMode ? "เปิด" : "ปิด"}`;
+    });
+
+    $("ttsToggleBtn").addEventListener("click", () => {
+      state.ttsEnabled = !state.ttsEnabled;
+      $("ttsToggleBtn").classList.toggle("active-off", !state.ttsEnabled);
+      $("ttsToggleBtn").textContent = `🗣️ อ่านเฉลย: ${state.ttsEnabled ? "เปิด" : "ปิด"}`;
+      if (!state.ttsEnabled) stopSpeech();
+    });
+
+    $("sfxToggleBtn").addEventListener("click", () => {
+      state.sfxEnabled = !state.sfxEnabled;
+      $("sfxToggleBtn").classList.toggle("active-off", !state.sfxEnabled);
+      $("sfxToggleBtn").textContent = state.sfxEnabled ? "🔊 เปิดเสียง" : "🔇 ปิดเสียง";
+    });
+
+    $("startBtn").addEventListener("click", startQuiz);
+    $("flagBtn").addEventListener("click", () => {
+      state.flags[state.currentIndex] = !state.flags[state.currentIndex];
+      renderQuestion();
+    });
+    $("prevBtn").addEventListener("click", () => {
+      if (state.currentIndex > 0) {
+        stopSpeech();
+        state.currentIndex--;
+        renderQuestion();
+      }
+    });
+    $("nextBtn").addEventListener("click", () => {
+      stopSpeech();
+      if (state.currentIndex < state.sessionQuestions.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+      } else {
+        requestFinish();
+      }
+    });
+    $("finishBtn").addEventListener("click", requestFinish);
+    $("cancelSubmitBtn").addEventListener("click", () => $("confirmModal").classList.add("hidden"));
+    $("confirmSubmitBtn").addEventListener("click", finishQuiz);
+
+    $("playTtsBtn").addEventListener("click", () => {
+      speakText(state.sessionQuestions[state.currentIndex].tts);
+    });
+    $("stopTtsBtn").addEventListener("click", stopSpeech);
+
+    $("mapBtn").addEventListener("click", openMap);
+    $("closeMapBtn").addEventListener("click", () => $("mapModal").classList.add("hidden"));
+    $("mapModal").addEventListener("click", (e) => { if (e.target === $("mapModal")) $("mapModal").classList.add("hidden"); });
+
+    $("retryBtn").addEventListener("click", startQuiz);
+    $("retryWrongBtn").addEventListener("click", () => {
+      const wrongPool = state.sessionQuestions.filter((q, i) => state.answers[i] !== q.answer);
+      if (!wrongPool.length) return;
+      stopSpeech();
+      state.mode = "practice";
+      state.sessionQuestions = wrongPool;
+      state.answers = new Array(wrongPool.length).fill(null);
+      state.flags = new Array(wrongPool.length).fill(false);
+      state.currentIndex = 0;
+      state.finished = false;
+      $("startScreen").classList.add("hidden");
+      $("resultScreen").classList.add("hidden");
+      $("quizScreen").classList.remove("hidden");
+      $("modeChip").textContent = "ฝึกฝน (แก้ข้อผิด)";
+      $("scorePill").classList.remove("hidden");
+      startTimer();
+      renderQuestion();
+    });
+    $("backStartBtn").addEventListener("click", () => {
+      stopTimer();
+      stopSpeech();
+      $("resultScreen").classList.add("hidden");
+      $("quizScreen").classList.add("hidden");
+      $("startScreen").classList.remove("hidden");
+    });
+
+    // Keyboard shortcuts: 1-4 select, Enter next, ArrowLeft/Right navigate
+    document.addEventListener("keydown", (e) => {
+      if ($("quizScreen").classList.contains("hidden")) return;
+      if (!$("mapModal").classList.contains("hidden") || !$("confirmModal").classList.contains("hidden")) return;
+      if (e.key >= "1" && e.key <= "4") {
+        selectChoice(parseInt(e.key, 10) - 1);
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        $("nextBtn").click();
+      } else if (e.key === "ArrowLeft") {
+        $("prevBtn").click();
+      } else if (e.key === "ArrowRight") {
+        $("nextBtn").click();
+      }
+    });
+
+    // Init
+    if ("speechSynthesis" in window) window.speechSynthesis.getVoices();
+    renderCountPills();
+
+    /* ===== แถบเลือกข้อแบบปุ่มตัวเลข ===== */
+    (function() {
+      var STYLE_ID = 'qbar-style';
+      var BAR_ID = 'qbar-strip';
+      var isBuilding = false;
+      var obsTimer = null;
+
+      function injectStyle() {
+        if (document.getElementById(STYLE_ID)) return;
+        var style = document.createElement('style');
+        style.id = STYLE_ID;
+        style.textContent =
+          '#qp-fab { display: none !important; }' +
+          '#' + BAR_ID + ' { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:10px 4px 14px; margin:8px 0 12px; border-bottom:1px solid #e2e8f0; }' +
+          '.qbar-btn { min-width:42px; height:36px; padding:0 10px; border-radius:10px; border:1.5px solid #cbd5e1; background:#ffffff; color:#1e293b; font-family:inherit; font-size:14px; font-weight:700; cursor:pointer; line-height:1; }' +
+          '.qbar-btn:hover { border-color:#6366f1; background:#f8fafc; }' +
+          '.qbar-btn:focus { outline:3px solid #4f46e5; outline-offset:2px; }' +
+          '.qbar-btn.is-current { border-color:#4f46e5; box-shadow:0 0 0 3px rgba(79,70,229,.14); color:#3730a3; }' +
+          '.qbar-btn.is-correct { border-color:#16a34a; background:#f0fdf4; color:#15803d; }' +
+          '.qbar-btn.is-wrong { border-color:#ef4444; background:#fef2f2; color:#dc2626; }' +
+          '.qbar-btn.is-answered { border-color:#818cf8; background:#eef2ff; color:#3730a3; }' +
+          '.qbar-btn.is-flagged::after { content:"•"; color:#dc2626; margin-left:3px; }';
+        document.head.appendChild(style);
+      }
+
+      function jumpToIndex(targetIdx) {
+        if (!state.sessionQuestions || !state.sessionQuestions.length) return;
+        if (targetIdx < 0 || targetIdx >= state.sessionQuestions.length) return;
+        stopSpeech();
+        state.currentIndex = targetIdx;
+        renderQuestion();
+        syncCurrent();
+      }
+
+      function syncCurrent() {
+        var bar = document.getElementById(BAR_ID);
+        if (!bar || !state.sessionQuestions) return;
+        var btns = bar.querySelectorAll('.qbar-btn');
+        for (var i = 0; i < btns.length; i++) {
+          var b = btns[i];
+          var idx = parseInt(b.getAttribute('data-idx'), 10);
+          var q = state.sessionQuestions[idx];
+          var ua = state.answers[idx];
+
+          b.classList.toggle('is-current', idx === state.currentIndex);
+          b.classList.remove('is-correct', 'is-wrong', 'is-answered');
+          if (ua !== null && ua !== undefined) {
+            if (state.mode === 'practice') {
+              b.classList.add(ua === q.answer ? 'is-correct' : 'is-wrong');
+            } else {
+              b.classList.add('is-answered');
+            }
+          }
+          b.classList.toggle('is-flagged', Boolean(state.flags[idx]));
+        }
+      }
+
+      function buildBar() {
+        if (isBuilding) return;
+        isBuilding = true;
+        try {
+          var quizScreen = document.getElementById('quizScreen');
+          if (!quizScreen || quizScreen.classList.contains('hidden')) return;
+          if (!state.sessionQuestions || !state.sessionQuestions.length) return;
+
+          injectStyle();
+
+          var bar = document.getElementById(BAR_ID);
+          if (!bar) {
+            bar = document.createElement('div');
+            bar.id = BAR_ID;
+            bar.setAttribute('role', 'navigation');
+            bar.setAttribute('aria-label', 'เลือกข้อสอบ');
+            var anchor = quizScreen.querySelector('.status-bar') || quizScreen.firstElementChild;
+            if (anchor && anchor.parentNode) {
+              anchor.parentNode.insertBefore(bar, anchor);
+            } else {
+              quizScreen.insertBefore(bar, quizScreen.firstChild);
+            }
+          }
+
+          if (bar.childElementCount !== state.sessionQuestions.length) {
+            bar.innerHTML = '';
+            for (var i = 0; i < state.sessionQuestions.length; i++) {
+              (function(idx) {
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'qbar-btn';
+                btn.setAttribute('data-idx', String(idx));
+                btn.textContent = String(idx + 1);
+                btn.addEventListener('click', function() {
+                  jumpToIndex(idx);
+                });
+                bar.appendChild(btn);
+              })(i);
+            }
+          }
+          syncCurrent();
+        } finally {
+          isBuilding = false;
+        }
+      }
+
+      var quizScreen = document.getElementById('quizScreen');
+      if (quizScreen && typeof MutationObserver !== 'undefined') {
+        var obs = new MutationObserver(function() {
+          clearTimeout(obsTimer);
+          obsTimer = setTimeout(buildBar, 80);
+        });
+        obs.observe(quizScreen, { attributes: true, attributeFilter: ['class'] });
+      }
+
+      document.addEventListener('click', function(e) {
+        var el = e.target;
+        while (el && el !== document) {
+          if (el.id === 'nextBtn' || el.id === 'prevBtn' || el.id === 'flagBtn' || (el.classList && (el.classList.contains('choice-btn') || el.classList.contains('map-cell')))) {
+            setTimeout(syncCurrent, 40);
+            break;
+          }
+          el = el.parentNode;
+        }
+      }, false);
+
+      var startBtn = document.getElementById('startBtn');
+      if (startBtn) {
+        startBtn.addEventListener('click', function() {
+          setTimeout(buildBar, 60);
+        });
+      }
+
+      setTimeout(buildBar, 120);
+    })();
+  </script>
+</body>
+</html>

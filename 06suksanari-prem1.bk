@@ -1,0 +1,3027 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>แบบทดสอบออนไลน์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-a: #f4f6ff;
+      --bg-b: #f9f5ff;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --border-soft: #e0e7ff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #5b4cf5;
+      --primary-2: #7c3aed;
+      --primary-soft: #eef2ff;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --bad-bg: #fef2f2;
+      --bad-border: #ef4444;
+      --bad-text: #991b1b;
+      --warn-bg: #fff7ed;
+      --warn-border: #fb923c;
+      --warn-text: #9a3412;
+      --shadow: 0 10px 30px rgba(79, 70, 229, 0.08);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, var(--bg-a), var(--bg-b));
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    .app {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* Top Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #4f46e5, #8b5cf6);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      box-shadow: 0 6px 16px rgba(91, 76, 245, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-title { font-size: 1.05rem; font-weight: 700; color: #0f172a; line-height: 1.25; }
+    .brand-sub { font-size: 0.78rem; color: var(--muted); }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .pill-btn:hover { border-color: #c7d2fe; transform: translateY(-1px); }
+    .pill-btn.active-off { color: var(--muted); background: #f8fafc; }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Start Screen */
+    .start-hero { text-align: center; padding: 8px 0 20px; }
+
+    .eyebrow {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: #4338ca;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .start-hero h1 {
+      font-size: clamp(1.6rem, 4vw, 2.3rem);
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .start-hero h1 span { color: var(--primary); }
+    .start-hero p { color: var(--muted); font-size: 0.92rem; max-width: 640px; margin: 0 auto; }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 18px 0;
+    }
+
+    .mode-card {
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      cursor: pointer;
+      background: #fff;
+      transition: all 0.15s ease;
+      position: relative;
+      text-align: left;
+    }
+
+    .mode-card:hover { border-color: #a5b4fc; }
+    .mode-card.selected { border-color: var(--primary); background: #f8f9ff; }
+
+    .mode-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      display: none;
+    }
+
+    .mode-card.selected .mode-badge { display: inline-block; }
+    .mode-icon { font-size: 1.35rem; margin-bottom: 6px; }
+    .mode-title { font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
+    .mode-desc { font-size: 0.82rem; color: var(--muted); }
+
+    .options-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .count-label { font-size: 0.82rem; font-weight: 600; margin-bottom: 6px; color: #334155; }
+    .count-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .count-pill {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .count-pill.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .toggle-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-check input { width: 16px; height: 16px; accent-color: var(--primary); }
+
+    .info-note {
+      background: #fefce8;
+      border: 1px solid #fde68a;
+      color: #713f12;
+      font-size: 0.84rem;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .primary-cta {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 20px;
+      background: linear-gradient(90deg, var(--primary), var(--primary-2));
+      color: #fff;
+      font-family: inherit;
+      font-size: 1.02rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(91, 76, 245, 0.3);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .primary-cta:hover { filter: brightness(1.05); transform: translateY(-1px); }
+
+    /* Quiz Header Status */
+    .status-bar {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .status-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .status-left, .status-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mode-chip {
+      background: var(--primary-soft);
+      color: #4338ca;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .progress-label { font-weight: 700; font-size: 0.96rem; }
+
+    .stat-pill {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .stat-pill.green { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+    .stat-pill.warn { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--primary-2));
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* Question Card */
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tag-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+    }
+    .tag.cat { background: #f3e8ff; color: #6d28d9; }
+
+    .flag-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #475569;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .flag-btn.flagged {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #92400e;
+    }
+
+    .q-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: #0f172a;
+      white-space: pre-line;
+      overflow-wrap: break-word;
+    }
+
+    .q-subprompt {
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin: 14px 0 12px;
+      color: #0f172a;
+      overflow-wrap: break-word;
+    }
+
+    .img-frame {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 14px;
+      margin: 12px 0;
+      text-align: center;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    .img-frame svg, .img-frame img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .exam-table {
+      width: 100%;
+      max-width: 620px;
+      margin: 12px auto 0;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: #fff;
+    }
+
+    .exam-table th, .exam-table td {
+      border: 1px solid #64748b;
+      padding: 8px 10px;
+      text-align: center;
+    }
+
+    .exam-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* Choices */
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .choice-btn {
+      width: 100%;
+      border: 2px solid var(--border);
+      background: #fff;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.14s ease;
+      position: relative;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: #a5b4fc;
+      background: #f8f9ff;
+    }
+
+    .choice-btn:disabled { cursor: default; }
+
+    .choice-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .choice-text { flex: 1; line-height: 1.4; overflow-wrap: break-word; }
+    .choice-mark { font-size: 1.1rem; font-weight: 700; flex-shrink: 0; display: none; }
+
+    .choice-btn.selected {
+      border-color: var(--primary);
+      background: #eef2ff;
+    }
+    .choice-btn.selected .choice-num { background: var(--primary); color: #fff; }
+
+    .choice-btn.correct {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      font-weight: 600;
+    }
+    .choice-btn.correct .choice-num { background: var(--ok-border); color: #fff; }
+    .choice-btn.correct .choice-mark { display: inline-block; color: #059669; }
+
+    .choice-btn.wrong {
+      border-color: var(--bad-border);
+      background: var(--bad-bg);
+      color: var(--bad-text);
+      font-weight: 600;
+    }
+    .choice-btn.wrong .choice-num { background: var(--bad-border); color: #fff; }
+    .choice-btn.wrong .choice-mark { display: inline-block; color: #dc2626; }
+
+    .choice-btn.dimmed { opacity: 0.55; }
+
+    /* Feedback Box */
+    .feedback-box {
+      border-radius: 16px;
+      padding: 16px;
+      margin: 14px 0 18px;
+      border: 1px solid var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .feedback-box.is-wrong {
+      border-color: #fdba74;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .feedback-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .feedback-title { font-weight: 700; font-size: 0.98rem; }
+    .tts-controls { display: flex; gap: 6px; }
+
+    .tts-btn {
+      border: 1px solid rgba(15, 23, 42, 0.16);
+      background: #fff;
+      color: #0f172a;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .tts-btn:hover { background: #f8fafc; }
+    .feedback-body { font-size: 0.9rem; line-height: 1.6; color: #1e293b; overflow-wrap: break-word; }
+    .feedback-body ul { margin: 6px 0 0 18px; }
+    .feedback-body li { margin-bottom: 3px; }
+
+    /* Footer Nav */
+    .q-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .nav-right { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .btn-ghost {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #334155;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .btn-ghost:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-finish {
+      border: 1px solid #fecdd3;
+      background: #fff1f2;
+      color: #e11d48;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .btn-next {
+      border: none;
+      background: linear-gradient(90deg, var(--primary), var(--primary-2));
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .kb-tip {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    /* Result Screen */
+    .res-hero {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 22px;
+      padding: 28px 20px;
+      text-align: center;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+    }
+    .res-emoji { font-size: 52px; line-height: 1.1; margin-bottom: 8px; }
+    .res-title { font-size: 26px; font-weight: 800; color: #0f172a; margin: 0 0 6px; }
+    .res-sub { font-size: 14.5px; color: #64748b; margin: 0 0 18px; }
+    .res-score-box {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 10px 24px;
+      margin-bottom: 20px;
+    }
+    .res-score-big { font-size: 38px; font-weight: 800; color: #4f46e5; line-height: 1; }
+    .res-score-total { font-size: 18px; font-weight: 700; color: #64748b; }
+    .res-pct-badge {
+      background: #4f46e5;
+      color: #fff;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-left: 4px;
+    }
+    .res-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      max-width: 620px;
+      margin: 0 auto 22px;
+    }
+    .res-stat-card { border-radius: 14px; padding: 12px 10px; border: 1px solid #e2e8f0; }
+    .res-stat-card.ok { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+    .res-stat-card.bad { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+    .res-stat-card.skip { background: #f8fafc; border-color: #e2e8f0; color: #334155; }
+    .res-stat-card.time { background: #eef2ff; border-color: #c7d2fe; color: #3730a3; }
+    .res-stat-label { font-size: 12.5px; font-weight: 600; margin-bottom: 4px; }
+    .res-stat-val { font-size: 22px; font-weight: 800; line-height: 1.1; }
+    .res-btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .res-btn {
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+    }
+    .res-btn-warn { background: #f59e0b; color: #fff; }
+    .res-btn-primary { background: #4f46e5; color: #fff; }
+    .res-btn-ghost { background: #fff; color: #1e293b; border: 1px solid #cbd5e1; }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin: 18px 0 14px;
+    }
+    .filter-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+    .rev-filter-btn {
+      padding: 6px 14px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .rev-filter-btn.active { background: #4f46e5; color: #fff; border-color: #4f46e5; }
+    .rev-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-left: 5px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      overflow-wrap: break-word;
+    }
+    .rev-card.ok { border-left-color: #10b981; }
+    .rev-card.bad { border-left-color: #ef4444; }
+    .rev-opt {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 6px;
+      font-size: 14.5px;
+    }
+    .rev-opt.ans { background: #ecfdf5; border-color: #10b981; color: #065f46; font-weight: 600; }
+    .rev-opt.picked-bad { background: #fef2f2; border-color: #ef4444; color: #991b1b; }
+    .rev-tag { margin-left: auto; font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .rev-exp {
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      font-size: 14px;
+      color: #1e293b;
+    }
+    .rev-exp-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-weight: 700;
+      color: #3730a3;
+    }
+    .rev-badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .rev-badge.ok { background: #dcfce7; color: #166534; }
+    .rev-badge.bad { background: #fee2e2; color: #991b1b; }
+    .rev-badge.skip { background: #f1f5f9; color: #475569; }
+    .rev-badge.cat { background: #ede9fe; color: #6d28d9; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(15, 23, 42, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+      overflow-y: auto;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 22px;
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      margin: auto;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .map-cell {
+      height: 44px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+    }
+    .map-cell.current { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(91, 76, 245, 0.2); }
+    .map-cell.ans { background: #eef2ff; border-color: #818cf8; color: #3730a3; }
+    .map-cell.ok { background: #ecfdf5; border-color: var(--ok-border); color: #065f46; }
+    .map-cell.bad { background: #fef2f2; border-color: var(--bad-border); color: #991b1b; }
+    .map-cell.flagged::after {
+      content: "🚩";
+      font-size: 10px;
+      position: absolute;
+      top: 1px;
+      right: 2px;
+    }
+
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* TV Mode */
+    body.tv-mode { font-size: 18px; }
+    body.tv-mode .app { max-width: 1220px; }
+    body.tv-mode .tv-active-btn {
+      background: #e0f2fe;
+      border-color: #0284c7;
+      color: #0369a1;
+      font-weight: 700;
+    }
+    body.tv-mode .q-text, body.tv-mode .q-subprompt { font-size: 1.3rem; }
+    body.tv-mode .choice-btn { font-size: 1.12rem; padding: 16px 18px; }
+    body.tv-mode .feedback-body { font-size: 1.05rem; }
+
+    @media (max-width: 680px) {
+      .mode-grid, .choices-grid { grid-template-columns: 1fr; }
+      .card { padding: 16px; }
+    }
+    @media (max-width: 600px) {
+      .res-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  
+    *:not(code):not(pre),
+svg text,
+svg tspan {
+  font-family: "Sarabun", "TH Sarabun New", "TH SarabunPSK", sans-serif !important;
+}
+
+body {
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">📘</div>
+        <div>
+          <div class="brand-title">แบบทดสอบออนไลน์</div>
+          <div class="brand-sub" id="headerSub">แบบทดสอบ (0 ข้อ)</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="index.html" class="pill-btn">📚 เลือกชุดสอบ</a>
+        <button type="button" class="pill-btn" id="tvModeBtn">🖥️ โหมดจอทีวี: ปิด</button>
+        <button type="button" class="pill-btn" id="ttsToggleBtn">🗣️ อ่านเฉลย: เปิด</button>
+        <button type="button" class="pill-btn" id="sfxToggleBtn">🔊 เปิดเสียง</button>
+      </div>
+    </header>
+
+    <!-- Start Screen -->
+    <section class="card" id="startScreen">
+      <div class="start-hero">
+        <div class="eyebrow" id="startEyebrow">แบบทดสอบออนไลน์ • พร้อมใช้งานทุกอุปกรณ์</div>
+        <h1>แบบทดสอบ<span>ออนไลน์</span><br>ชื่อชุดข้อสอบ</h1>
+        <p>คำอธิบายสั้น ๆ เกี่ยวกับชุดข้อสอบนี้</p>
+      </div>
+
+      <div class="mode-grid">
+        <button type="button" class="mode-card selected" data-mode="practice" id="modePractice">
+          <span class="mode-badge">เลือกอยู่</span>
+          <div class="mode-icon">🎮</div>
+          <div class="mode-title">โหมดฝึกฝน (เฉลยทันที)</div>
+          <div class="mode-desc">ตอบปุ๊บรู้ผลปั๊บ! แสดงสีเขียว/แดง พร้อมคำอธิบายเหตุผลและเสียงบรรยายทันทีหลังตอบทุกข้อ</div>
+        </button>
+        <button type="button" class="mode-card" data-mode="exam" id="modeExam">
+          <span class="mode-badge">เลือกอยู่</span>
+          <div class="mode-icon">📝</div>
+          <div class="mode-title">โหมดสอบเสมือนจริง</div>
+          <div class="mode-desc" id="examModeDesc">จับเวลาถอยหลัง ไม่เฉลยระหว่างทำ กดส่งคำตอบเมื่อครบแล้วดูสรุปคะแนนทั้งหมด</div>
+        </button>
+      </div>
+
+      <div class="options-bar">
+        <div>
+          <div class="count-label">จำนวนข้อที่ต้องการเล่น</div>
+          <div class="count-pills" id="countPills"></div>
+        </div>
+        <label class="toggle-check">
+          <input type="checkbox" id="shuffleCheck">
+          <span>สลับลำดับข้อสอบ</span>
+        </label>
+      </div>
+
+      <div class="info-note">
+        <span>✅</span>
+        <div id="infoText">รองรับการใช้งานทั้งบนคอมพิวเตอร์ มือถือ และสมาร์ตทีวี เพิ่มข้อสอบใหม่ได้ที่ตัวแปร QUESTIONS และรูปภาพหรือตารางที่ตัวแปร DIAGRAMS</div>
+      </div>
+
+      <button type="button" class="primary-cta" id="startBtn">🚀 เริ่มทำแบบทดสอบ</button>
+    </section>
+
+    <!-- Quiz Screen -->
+    <section class="hidden" id="quizScreen">
+      <div class="status-bar">
+        <div class="status-top">
+          <div class="status-left">
+            <span class="mode-chip" id="modeChip">ฝึกฝน</span>
+            <span class="progress-label" id="progressLabel">ข้อ 1 / 1</span>
+          </div>
+          <div class="status-right">
+            <span class="stat-pill green" id="scorePill">ถูก 0</span>
+            <span class="stat-pill" id="timerPill">⏱️ 00:00</span>
+            <button type="button" class="pill-btn" id="mapBtn">🗺️ แผนที่ข้อ</button>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="q-meta">
+          <div class="tag-group">
+            <span class="tag" id="qOrigTag">ข้อต้นฉบับ #1</span>
+            <span class="tag cat" id="qCatTag">หมวดวิชา</span>
+          </div>
+          <button type="button" class="flag-btn" id="flagBtn">🚩 ปักหมุด</button>
+        </div>
+
+        <div class="q-text" id="qText"></div>
+        <div id="qDiagram"></div>
+        <div class="q-subprompt hidden" id="qSubprompt"></div>
+
+        <div class="choices-grid" id="choicesGrid"></div>
+
+        <div class="feedback-box hidden" id="feedbackBox">
+          <div class="feedback-head">
+            <div class="feedback-title" id="feedbackTitle"></div>
+            <div class="tts-controls">
+              <button type="button" class="tts-btn" id="playTtsBtn">🔊 ฟังคำอธิบาย</button>
+              <button type="button" class="tts-btn" id="stopTtsBtn">⏹️ หยุด</button>
+            </div>
+          </div>
+          <div class="feedback-body" id="feedbackBody"></div>
+        </div>
+
+        <div class="q-footer">
+          <button type="button" class="btn-ghost" id="prevBtn">← ก่อนหน้า</button>
+          <div class="nav-right">
+            <button type="button" class="btn-finish" id="finishBtn">ส่งคำตอบ</button>
+            <button type="button" class="btn-next" id="nextBtn">ข้อถัดไป →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="kb-tip">เคล็ดลับ: กดปุ่มตัวเลข 1–4 เพื่อเลือกคำตอบ และกด Enter เพื่อไปข้อถัดไป</div>
+    </section>
+
+    <!-- Result Screen -->
+    <section class="card hidden" id="resultScreen">
+      <div class="res-hero">
+        <div id="resultEmoji" class="res-emoji">🌱</div>
+        <h2 id="resultTitle" class="res-title">เริ่มต้นได้ดี สู้ ๆ นะ!</h2>
+        <p id="resultMsg" class="res-sub">ลองดูเฉลยทีละข้อแล้วกลับมาเล่นรอบใหม่ได้เลย</p>
+        <div class="res-score-box">
+          <span id="resScoreNum" class="res-score-big">0</span>
+          <span id="resScoreDen" class="res-score-total">/ 0</span>
+          <span id="resScorePct" class="res-pct-badge">0%</span>
+        </div>
+        <div class="res-stats-grid">
+          <div class="res-stat-card ok">
+            <div class="res-stat-label">ตอบถูก</div>
+            <div id="resCorrect" class="res-stat-val">0</div>
+          </div>
+          <div class="res-stat-card bad">
+            <div class="res-stat-label">ตอบผิด</div>
+            <div id="resWrong" class="res-stat-val">0</div>
+          </div>
+          <div class="res-stat-card skip">
+            <div class="res-stat-label">ไม่ได้ตอบ</div>
+            <div id="resSkip" class="res-stat-val">0</div>
+          </div>
+          <div class="res-stat-card time">
+            <div class="res-stat-label">เวลาที่ใช้</div>
+            <div id="resTime" class="res-stat-val">00:00</div>
+          </div>
+        </div>
+        <div class="res-btn-row">
+          <button type="button" id="retryWrongBtn" class="res-btn res-btn-warn hidden">🔁 ฝึกเฉพาะข้อที่ผิด/ข้าม</button>
+          <button type="button" id="retryBtn" class="res-btn res-btn-primary">🔄 ทำใหม่อีกครั้ง</button>
+          <button type="button" id="backStartBtn" class="res-btn res-btn-ghost">🏠 กลับหน้าแรก</button>
+        </div>
+      </div>
+      <div class="filter-bar">
+        <strong style="font-size:15px;color:#0f172a;">เฉลยและคำอธิบายทีละข้อ</strong>
+        <div class="filter-btns">
+          <button type="button" class="rev-filter-btn active" data-filter="all">ทั้งหมด</button>
+          <button type="button" class="rev-filter-btn" data-filter="wrong">เฉพาะข้อที่ผิด</button>
+          <button type="button" class="rev-filter-btn" data-filter="correct">เฉพาะข้อที่ถูก</button>
+          <button type="button" class="rev-filter-btn" data-filter="flagged">ที่ปักหมุด</button>
+        </div>
+      </div>
+      <div id="reviewList"></div>
+    </section>
+  </div>
+
+  <!-- Question Map Modal -->
+  <div class="modal-backdrop hidden" id="mapModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong>🗺️ แผนที่ข้อสอบ</strong>
+        <button type="button" class="btn-ghost" id="closeMapBtn" style="padding:6px 12px;">ปิด</button>
+      </div>
+      <div class="map-grid" id="mapGrid"></div>
+      <div class="map-legend">
+        <span>⬜ ยังไม่ตอบ</span>
+        <span>🟦 ตอบแล้ว (โหมดสอบ)</span>
+        <span>🟩 ถูก</span>
+        <span>🟥 ผิด</span>
+        <span>🚩 ปักหมุด</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Submit Modal -->
+  <div class="modal-backdrop hidden" id="confirmModal">
+    <div class="modal-card" style="text-align:center;">
+      <div style="font-size:2rem;margin-bottom:8px;">📋</div>
+      <strong style="font-size:1.1rem;display:block;margin-bottom:6px;">ยืนยันการส่งคำตอบ?</strong>
+      <p id="confirmDesc" style="color:var(--muted);font-size:0.9rem;margin-bottom:16px;"></p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button type="button" class="btn-ghost" id="cancelSubmitBtn" style="margin-right:10px;">กลับไปทำต่อ</button>
+        <button type="button" class="btn-next" id="confirmSubmitBtn">ส่งคำตอบเลย</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+
+
+
+
+
+// =========================================================================
+    // 1. แผนภาพ SVG รูปภาพ และตาราง (สร้างใหม่ครบตามเอกสารชุดที่ 1)
+    // =========================================================================
+    const DIAGRAMS = {
+      s1_q04_svg: `
+        <div class="img-frame" style="border:none;background:transparent;padding:4px 0;">
+          <div style="display:flex;align-items:center;justify-content:center;gap:10px;color:#0f172a;font-size:1.1rem;">
+            <span>ค่าของ</span>
+            <span style="display:inline-flex;flex-direction:column;align-items:center;line-height:1.1;font-weight:600;">
+              <span style="padding:0 10px 2px;border-bottom:1.6px solid #0f172a;">X</span>
+              <span style="padding-top:2px;">a + b + c</span>
+            </span>
+            <span>ตรงกับข้อใด</span>
+          </div>
+        </div>`,
+      q06_frac_svg: `
+        <div class="img-frame" style="border:none;background:transparent;padding:4px 0;">
+          <div style="text-align:center;color:#0f172a;font-size:1.08rem;line-height:1.9;">
+            ถ้า a = 3, b = 4 และ c = 5 แล้ว ค่าของ
+            <span style="display:inline-flex;align-items:center;gap:6px;margin:0 4px;vertical-align:middle;">
+              <span>a</span>
+              <span style="display:inline-flex;flex-direction:column;align-items:center;line-height:1.05;font-size:0.92rem;">
+                <span style="padding:0 4px 1px;border-bottom:1.4px solid #0f172a;">b</span>
+                <span style="padding-top:1px;">c</span>
+              </span>
+            </span>
+            +
+            <span style="display:inline-flex;align-items:center;gap:6px;margin:0 4px;vertical-align:middle;">
+              <span>b</span>
+              <span style="display:inline-flex;flex-direction:column;align-items:center;line-height:1.05;font-size:0.92rem;">
+                <span style="padding:0 4px 1px;border-bottom:1.4px solid #0f172a;">a</span>
+                <span style="padding-top:1px;">c</span>
+              </span>
+            </span>
+            +
+            <span style="display:inline-flex;align-items:center;gap:6px;margin:0 4px;vertical-align:middle;">
+              <span>c</span>
+              <span style="display:inline-flex;flex-direction:column;align-items:center;line-height:1.05;font-size:0.92rem;">
+                <span style="padding:0 4px 1px;border-bottom:1.4px solid #0f172a;">a</span>
+                <span style="padding-top:1px;">b</span>
+              </span>
+            </span>
+            ตรงกับข้อใด
+          </div>
+        </div>`,
+      s1_q07_svg: `
+        <div class="img-frame">
+          <svg viewBox="0 0 640 130" width="640" height="130" style="max-width:100%;height:auto;display:block;margin:0 auto;" role="img" aria-label="โจทย์คณิตศาสตร์ข้อ 7">
+            <g fill="#0f172a" font-size="18" font-family="sans-serif">
+              <text x="20" y="54">ถ้า  A =</text>
+              <g transform="translate(96,24)">
+                <text x="12" y="16" text-anchor="middle" font-size="15">3</text>
+                <line x1="0" y1="23" x2="24" y2="23" stroke="#0f172a" stroke-width="1.5"/>
+                <text x="12" y="42" text-anchor="middle" font-size="15">5</text>
+              </g>
+              <text x="130" y="54">+</text>
+              <g transform="translate(152,24)">
+                <text x="14" y="16" text-anchor="middle" font-size="15">2</text>
+                <line x1="0" y1="23" x2="28" y2="23" stroke="#0f172a" stroke-width="1.5"/>
+                <text x="14" y="42" text-anchor="middle" font-size="15">10</text>
+              </g>
+              <text x="190" y="54">−</text>
+              <g transform="translate(212,24)">
+                <text x="14" y="16" text-anchor="middle" font-size="15">1</text>
+                <line x1="0" y1="23" x2="28" y2="23" stroke="#0f172a" stroke-width="1.5"/>
+                <text x="14" y="42" text-anchor="middle" font-size="15">20</text>
+              </g>
+              <text x="250" y="54">และ  B = (0.075 − 0.05) ÷ (0.26 + 0.24)</text>
+              <text x="48" y="98">แล้วค่าของ  2A + 3B  ตรงกับข้อใด</text>
+            </g>
+          </svg>
+        </div>`,
+        s1_q8_table: `
+        <div class="img-frame">
+          <table class="exam-table">
+            <thead>
+              <tr><th>สินค้า</th><th>ราคากิโลกรัมละ (บาท)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>ผักกาดขาว</td><td>20</td></tr>
+              <tr><td>ผักบุ้ง</td><td>40</td></tr>
+              <tr><td>ต้นหอม</td><td>30</td></tr>
+            </tbody>
+          </table>
+        </div>`,
+      s1_q15_svg: `
+        <div class="img-frame">
+          <svg viewBox="0 0 400 220" width="400" height="220" style="max-width:100%;height:auto;display:block;margin:0 auto;" role="img" aria-label="เส้นขนาน PQ และ RS มีเส้นตัด XY">
+            <defs>
+              <marker id="arr15" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 9 5 L 0 9" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+              </marker>
+            </defs>
+            <!-- เส้นขนาน PQ และ RS -->
+            <line x1="76.8" y1="194.8" x2="148.6" y2="40.8" stroke="#0f172a" stroke-width="2" marker-start="url(#arr15)" marker-end="url(#arr15)"/>
+            <line x1="261.8" y1="194.8" x2="333.6" y2="40.8" stroke="#0f172a" stroke-width="2" marker-start="url(#arr15)" marker-end="url(#arr15)"/>
+            <!-- เส้นตัด XY -->
+            <line x1="30" y1="145" x2="365" y2="145" stroke="#0f172a" stroke-width="2" marker-start="url(#arr15)" marker-end="url(#arr15)"/>
+            <!-- รูปสามเหลี่ยมด้านบนเส้นตัด -->
+            <line x1="100" y1="145" x2="200.6" y2="60.6" stroke="#0f172a" stroke-width="2"/>
+            <line x1="200.6" y1="60.6" x2="285" y2="145" stroke="#0f172a" stroke-width="2"/>
+            <!-- ส่วนโค้งมุม -->
+            <path d="M 127.6 121.9 A 36 36 0 0 0 115.2 112.4" fill="none" stroke="#0f172a" stroke-width="1.4"/>
+            <path d="M 132.0 145.0 A 32 32 0 0 0 124.5 124.4" fill="none" stroke="#0f172a" stroke-width="1.4"/>
+            <path d="M 262.4 122.4 A 32 32 0 0 0 253.0 145.0" fill="none" stroke="#0f172a" stroke-width="1.4"/>
+            <path d="M 299.4 114.2 A 34 34 0 0 0 261.0 121.0" fill="none" stroke="#0f172a" stroke-width="1.4"/>
+            <path d="M 182.2 76.0 A 24 24 0 0 0 217.6 77.6" fill="none" stroke="#0f172a" stroke-width="1.4"/>
+            <!-- ป้ายชื่อจุดและมุม -->
+            <text x="155" y="34" font-size="15" font-weight="700" fill="#0f172a">P</text>
+            <text x="58" y="202" font-size="15" font-weight="700" fill="#0f172a">Q</text>
+            <text x="340" y="34" font-size="15" font-weight="700" fill="#0f172a">R</text>
+            <text x="242" y="202" font-size="15" font-weight="700" fill="#0f172a">S</text>
+            <text x="28" y="135" font-size="15" font-weight="700" fill="#0f172a">X</text>
+            <text x="291" y="165" font-size="15" font-weight="700" fill="#0f172a">Y</text>
+            <text x="128" y="106" font-size="15" font-weight="700" fill="#0f172a">a</text>
+            <text x="199" y="103" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">b</text>
+            <text x="275" y="99" font-size="15" font-weight="700" fill="#0f172a">c</text>
+            <text x="140" y="135" font-size="13" font-weight="600" fill="#0f172a">40°</text>
+            <text x="234" y="135" font-size="13" font-weight="600" fill="#0f172a">45°</text>
+          </svg>
+        </div>`,
+      s1_q17_svg: `
+        <div class="img-frame">
+          <svg viewBox="0 0 470 250" width="470" height="250" style="max-width:100%;height:auto;display:block;margin:0 auto;" role="img" aria-label="แผนผังระยะทางสถานีตำรวจ สวนสาธารณะ โรงเรียน และห้างสรรพสินค้า">
+            <!-- เส้นเชื่อมต่อ -->
+            <line x1="78" y1="74" x2="78" y2="150" stroke="#0f172a" stroke-width="2"/>
+            <line x1="112" y1="184" x2="212" y2="184" stroke="#0f172a" stroke-width="2"/>
+            <line x1="268" y1="184" x2="378" y2="184" stroke="#0f172a" stroke-width="2"/>
+            <!-- สถานีตำรวจ -->
+            <g transform="translate(48,18)">
+              <rect x="4" y="16" width="52" height="32" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+              <rect x="14" y="6" width="32" height="10" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.5"/>
+              <text x="30" y="14" text-anchor="middle" font-size="6.8" font-weight="700" fill="#0f172a">POLICE</text>
+              <rect x="11" y="23" width="8" height="8" fill="#cbd5e1" stroke="#0f172a" stroke-width="1"/>
+              <rect x="41" y="23" width="8" height="8" fill="#cbd5e1" stroke="#0f172a" stroke-width="1"/>
+              <rect x="24" y="30" width="12" height="18" fill="#94a3b8" stroke="#0f172a" stroke-width="1"/>
+              <text x="30" y="60" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">สถานีตำรวจ</text>
+            </g>
+            <!-- สวนสาธารณะ -->
+            <g transform="translate(46,152)">
+              <rect x="4" y="30" width="28" height="5" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.2"/>
+              <line x1="8" y1="35" x2="8" y2="45" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="28" y1="35" x2="28" y2="45" stroke="#0f172a" stroke-width="1.8"/>
+              <rect x="5" y="23" width="26" height="5" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.2"/>
+              <rect x="45" y="24" width="6" height="21" fill="#94a3b8" stroke="#0f172a" stroke-width="1.2"/>
+              <circle cx="48" cy="14" r="12" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.5"/>
+              <circle cx="40" cy="19" r="8" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.2"/>
+              <circle cx="56" cy="20" r="7" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.2"/>
+              <text x="32" y="59" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">สวนสาธารณะ</text>
+            </g>
+            <!-- โรงเรียน -->
+            <g transform="translate(210,148)">
+              <line x1="30" y1="2" x2="30" y2="16" stroke="#0f172a" stroke-width="1.5"/>
+              <polygon points="30,2 42,6 30,10" fill="#cbd5e1" stroke="#0f172a" stroke-width="1"/>
+              <polygon points="6,24 30,14 54,24" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.5"/>
+              <rect x="8" y="24" width="44" height="26" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="30" y="34" text-anchor="middle" font-size="6.8" font-weight="700" fill="#0f172a">SCHOOL</text>
+              <rect x="24" y="38" width="12" height="12" fill="#94a3b8" stroke="#0f172a" stroke-width="1"/>
+              <rect x="12" y="38" width="7" height="7" fill="#cbd5e1" stroke="#0f172a" stroke-width="1"/>
+              <rect x="41" y="38" width="7" height="7" fill="#cbd5e1" stroke="#0f172a" stroke-width="1"/>
+              <text x="30" y="63" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">โรงเรียน</text>
+            </g>
+            <!-- ห้างสรรพสินค้า -->
+            <g transform="translate(378,144)">
+              <rect x="6" y="18" width="24" height="36" rx="4" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+              <rect x="30" y="26" width="24" height="28" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.8"/>
+              <rect x="10" y="24" width="5" height="20" fill="#cbd5e1"/>
+              <rect x="19" y="24" width="5" height="20" fill="#cbd5e1"/>
+              <rect x="32" y="15" width="20" height="10" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.3"/>
+              <text x="42" y="22.5" text-anchor="middle" font-size="6.5" font-weight="700" fill="#0f172a">MALL</text>
+              <rect x="35" y="32" width="14" height="5" fill="#cbd5e1"/>
+              <rect x="35" y="40" width="14" height="5" fill="#cbd5e1"/>
+              <text x="30" y="67" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">ห้างสรรพสินค้า</text>
+            </g>
+            <!-- ระยะทางและมาตราส่วน -->
+            <text x="89" y="122" font-size="12.5" font-weight="600" fill="#0f172a">4 ซม.</text>
+            <text x="162" y="177" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0f172a">2 ซม.</text>
+            <text x="323" y="177" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0f172a">3 ซม.</text>
+            <text x="235" y="238" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">มาตราส่วน 1 เซนติเมตร : 500 เมตร</text>
+          </svg>
+        </div>`,
+      s1_q19_svg: `
+        <div class="img-frame">
+          <svg viewBox="0 0 380 200" width="380" height="200" style="max-width:100%;height:auto;display:block;margin:0 auto;" role="img" aria-label="ปริซึมทรงสี่เหลี่ยมมุมฉากด้าน x, y, 2x">
+            <!-- หน้าหลัง -->
+            <rect x="210" y="34" width="90" height="80" fill="none" stroke="#0f172a" stroke-width="2.4"/>
+            <!-- เส้นเชื่อมต่อด้านข้าง (2x) -->
+            <line x1="55" y1="88" x2="210" y2="34" stroke="#0f172a" stroke-width="1.3"/>
+            <line x1="145" y1="88" x2="300" y2="34" stroke="#0f172a" stroke-width="1.3"/>
+            <line x1="55" y1="168" x2="210" y2="114" stroke="#0f172a" stroke-width="1.3"/>
+            <line x1="145" y1="168" x2="300" y2="114" stroke="#0f172a" stroke-width="1.3"/>
+            <!-- หน้าหน้า -->
+            <rect x="55" y="88" width="90" height="80" fill="none" stroke="#0f172a" stroke-width="2.4"/>
+            <!-- ความยาวด้าน -->
+            <text x="100" y="106" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">x</text>
+            <text x="100" y="186" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">x</text>
+            <text x="41" y="132" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">y</text>
+            <text x="255" y="25" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">x</text>
+            <text x="313" y="79" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">y</text>
+            <text x="121" y="54" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">2x</text>
+            <text x="220" y="56" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">2x</text>
+            <text x="234" y="156" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">2x</text>
+          </svg>
+        </div>`,
+      s1_q22_svg: `
+        <div class="img-frame">
+          <svg viewBox="0 0 330 236" width="330" height="236" style="max-width:100%;height:auto;display:block;margin:0 auto;" role="img" aria-label="แผนภูมิวงกลมแสดงอาชีพในฝันของนักเรียน 200 คน">
+            <path d="M 165 118 L 192.8 203.6 A 90 90 0 0 1 137.2 203.6 Z" fill="#fef3c7" stroke="#0f172a" stroke-width="1.5"/>
+            <path d="M 165 118 L 137.2 203.6 A 90 90 0 0 1 181.9 29.6 Z" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.5"/>
+            <path d="M 165 118 L 181.9 29.6 A 90 90 0 0 1 222.4 48.7 Z" fill="#e0e7ff" stroke="#0f172a" stroke-width="1.5"/>
+            <path d="M 165 118 L 222.4 48.7 A 90 90 0 0 1 254.3 129.3 Z" fill="#fce7f3" stroke="#0f172a" stroke-width="1.5"/>
+            <path d="M 165 118 L 254.3 129.3 A 90 90 0 0 1 192.8 203.6 Z" fill="#dcfce7" stroke="#0f172a" stroke-width="1.5"/>
+            <circle cx="165" cy="118" r="90" fill="none" stroke="#0f172a" stroke-width="2"/>
+            <!-- เส้นโค้งมุม 36 องศา -->
+            <path d="M 173.7 144.6 A 28 28 0 0 1 156.3 144.6" fill="none" stroke="#0f172a" stroke-width="1.3"/>
+            <text x="116" y="102" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">นักร้อง/นักแสดง</text>
+            <text x="116" y="118" text-anchor="middle" font-size="11.5" fill="#0f172a">3x คน</text>
+            <text x="165" y="162" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">36°</text>
+            <text x="165" y="185" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">นักกฎหมาย</text>
+            <text x="207" y="148" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">นักกีฬา 18%</text>
+            <text x="218" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">แพทย์</text>
+            <text x="218" y="107" text-anchor="middle" font-size="11" fill="#0f172a">x คน</text>
+            <text x="193" y="61" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a" transform="rotate(-62 193 61)">นักบัญชี 8%</text>
+          </svg>
+        </div>`,
+      s1_q30_map: `
+        <div class="img-frame">
+          <svg viewBox="0 0 680 430" width="680" height="430" style="max-width:100%;height:auto;display:block;margin:0 auto;font-family:inherit;" role="img" aria-label="แผนผังโรงเรียนศึกษานารี">
+            <!-- กรอบแผนผัง -->
+            <rect x="4" y="4" width="672" height="422" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <!-- หัวเรื่อง -->
+            <text x="195" y="34" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">แผนผังโรงเรียนศึกษานารี</text>
+            <text x="195" y="54" text-anchor="middle" font-size="13.5" font-weight="600" fill="#334155">Suksanari School</text>
+            <!-- ถนนอรุณอัมรินทร์ (ซ้ายล่าง) -->
+            <polygon points="48,140 82,126 112,248 214,300 202,324 88,266" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"/>
+            <text x="112" y="254" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a" transform="rotate(64 112 254)">ถนนอรุณอัมรินทร์</text>
+            <!-- ถนนประชาธิปก (ด้านล่าง) -->
+            <polygon points="202,324 214,300 500,292 612,262 622,286 502,318" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"/>
+            <text x="278" y="317" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">ถนนประชาธิปก</text>
+            <text x="492" y="310" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">ถนนประชาธิปก</text>
+            <!-- แนวรั้วและพื้นที่โรงเรียน -->
+            <polygon points="94,132 132,120 264,58 430,30 598,108 614,252 500,284 222,292 126,242" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+            <!-- ทางเดินภายในและลานด้านหน้า -->
+            <polygon points="262,282 254,205 338,198 352,276" fill="#f1f5f9" stroke="#64748b" stroke-width="1.1"/>
+            <polygon points="342,202 356,274 422,258 368,200" fill="#cbd5e1" stroke="#64748b" stroke-width="1"/>
+            <!-- อาคาร 2 (โรงอาหารชั้น 1) -->
+            <g>
+              <polygon points="232,102 396,38 416,46 254,114" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.5"/>
+              <polygon points="254,114 416,46 416,86 254,154" fill="#f8fafc" stroke="#0f172a" stroke-width="1.6"/>
+              <text x="334" y="96" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a" transform="rotate(-22 334 96)">โรงเรียนศึกษานารี</text>
+              <circle cx="384" cy="48" r="9" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+              <text x="384" y="52" text-anchor="middle" font-size="10.5" font-weight="700">2</text>
+            </g>
+            <!-- อาคาร 1 -->
+            <g>
+              <polygon points="154,118 188,88 228,116 196,136" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.5"/>
+              <polygon points="154,118 196,136 196,184 154,166" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+              <polygon points="196,136 228,116 228,166 196,184" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.5"/>
+              <circle cx="192" cy="112" r="10" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+              <text x="192" y="116" text-anchor="middle" font-size="11" font-weight="700">1</text>
+            </g>
+            <!-- อาคาร 5 -->
+            <g>
+              <polygon points="396,76 446,56 474,80 426,102" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.5"/>
+              <polygon points="396,76 426,102 426,144 396,120" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>
+              <polygon points="426,102 474,80 474,124 426,144" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.5"/>
+              <circle cx="436" cy="79" r="9.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+              <text x="436" y="83" text-anchor="middle" font-size="10.5" font-weight="700">5</text>
+            </g>
+            <!-- อาคาร 3 และ ห้องประชุม 16 -->
+            <g>
+              <polygon points="444,96 478,86 604,154 574,172" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.5"/>
+              <polygon points="444,96 574,172 574,232 444,142" fill="#f8fafc" stroke="#0f172a" stroke-width="1.6"/>
+              <polygon points="574,172 604,154 604,214 574,232" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.5"/>
+              <circle cx="516" cy="128" r="10" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+              <text x="516" y="132" text-anchor="middle" font-size="11" font-weight="700">3</text>
+              <circle cx="566" cy="238" r="9.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+              <text x="566" y="242" text-anchor="middle" font-size="9.5" font-weight="700">16</text>
+            </g>
+            <!-- เสาธง -->
+            <line x1="340" y1="142" x2="340" y2="96" stroke="#0f172a" stroke-width="1.8"/>
+            <rect x="340" y="96" width="18" height="11" fill="#e2e8f0" stroke="#0f172a" stroke-width="1"/>
+            <!-- สนามบาสเกตบอล 9 (สนามเล็ก) -->
+            <g>
+              <polygon points="292,158 340,144 374,162 326,178" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/>
+              <ellipse cx="333" cy="161" rx="8" ry="4" fill="none" stroke="#0f172a" stroke-width="1"/>
+              <circle cx="300" cy="148" r="9" fill="#ffffff" stroke="#0f172a" stroke-width="1.1"/>
+              <text x="300" y="152" text-anchor="middle" font-size="10" font-weight="700">9</text>
+            </g>
+            <!-- สนามอนุสรณ์ 100 ปี 8 (สนามใหญ่) -->
+            <g>
+              <polygon points="354,158 416,136 468,162 406,186" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.5"/>
+              <line x1="385" y1="147" x2="437" y2="174" stroke="#0f172a" stroke-width="1"/>
+              <ellipse cx="411" cy="161" rx="10" ry="6" fill="none" stroke="#0f172a" stroke-width="1"/>
+              <circle cx="406" cy="138" r="9" fill="#ffffff" stroke="#0f172a" stroke-width="1.1"/>
+              <text x="406" y="142" text-anchor="middle" font-size="10" font-weight="700">8</text>
+            </g>
+            <!-- อนุสาวรีย์สมเด็จเจ้าพระยาฯ 7 -->
+            <g>
+              <polygon points="462,152 480,144 494,152 476,160" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.2"/>
+              <rect x="473" y="132" width="10" height="18" fill="#f8fafc" stroke="#0f172a" stroke-width="1.2"/>
+              <circle cx="478" cy="128" r="4" fill="#94a3b8"/>
+              <circle cx="462" cy="136" r="8.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.1"/>
+              <text x="462" y="140" text-anchor="middle" font-size="10" font-weight="700">7</text>
+            </g>
+            <!-- ศาลาพุทธสรานุสรณ์ 10 -->
+            <g>
+              <polygon points="326,204 348,184 374,198 352,218" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.4"/>
+              <rect x="333" y="210" width="24" height="14" fill="#f8fafc" stroke="#0f172a" stroke-width="1.2"/>
+              <circle cx="378" cy="212" r="9" fill="#ffffff" stroke="#0f172a" stroke-width="1.1"/>
+              <text x="378" y="216" text-anchor="middle" font-size="9.5" font-weight="700">10</text>
+            </g>
+            <!-- อาคาร 4 -->
+            <g>
+              <polygon points="384,210 474,166 492,176 402,222" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.4"/>
+              <polygon points="402,222 492,176 492,200 402,246" fill="#f8fafc" stroke="#0f172a" stroke-width="1.4"/>
+              <circle cx="434" cy="184" r="9" fill="#ffffff" stroke="#0f172a" stroke-width="1.1"/>
+              <text x="434" y="188" text-anchor="middle" font-size="10" font-weight="700">4</text>
+            </g>
+            <!-- อาคาร 6 -->
+            <g>
+              <polygon points="434,228 538,200 564,216 460,246" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.5"/>
+              <polygon points="460,246 564,216 564,264 460,282" fill="#f8fafc" stroke="#0f172a" stroke-width="1.6"/>
+              <polygon points="434,228 460,246 460,282 434,264" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.5"/>
+              <circle cx="496" cy="214" r="9.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+              <text x="496" y="218" text-anchor="middle" font-size="10.5" font-weight="700">6</text>
+            </g>
+            <!-- ประชาสัมพันธ์ฯ 11 -->
+            <g>
+              <rect x="260" y="170" width="32" height="18" fill="#f8fafc" stroke="#0f172a" stroke-width="1.3"/>
+              <circle cx="276" cy="158" r="9" fill="#ffffff" stroke="#0f172a" stroke-width="1.1"/>
+              <text x="276" y="162" text-anchor="middle" font-size="9.5" font-weight="700">11</text>
+            </g>
+            <!-- ป้อมยาม 12 -->
+            <g>
+              <rect x="220" y="204" width="16" height="22" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.3"/>
+              <circle cx="244" cy="204" r="9" fill="#ffffff" stroke="#0f172a" stroke-width="1.1"/>
+              <text x="244" y="208" text-anchor="middle" font-size="9.5" font-weight="700">12</text>
+            </g>
+            <!-- ศาลสมเด็จปู่ 13 -->
+            <g>
+              <rect x="222" y="250" width="12" height="14" fill="#f8fafc" stroke="#0f172a" stroke-width="1.3"/>
+              <polygon points="220,250 228,242 236,250" fill="#cbd5e1" stroke="#0f172a" stroke-width="1"/>
+              <circle cx="208" cy="252" r="9" fill="#ffffff" stroke="#0f172a" stroke-width="1.1"/>
+              <text x="208" y="256" text-anchor="middle" font-size="9.5" font-weight="700">13</text>
+            </g>
+            <!-- ต้นไม้ตกแต่ง -->
+            <g fill="#e2e8f0" stroke="#475569" stroke-width="1">
+              <circle cx="136" cy="166" r="10"/><circle cx="130" cy="202" r="9"/>
+              <circle cx="174" cy="212" r="11"/><circle cx="192" cy="224" r="9"/>
+              <circle cx="154" cy="224" r="8"/><circle cx="206" cy="186" r="9"/>
+            </g>
+            <!-- ประตู 14 (2 จุดฝั่งถนนอรุณอัมรินทร์) -->
+            <circle cx="94" cy="148" r="9.5" fill="#fef3c7" stroke="#0f172a" stroke-width="1.2"/>
+            <text x="94" y="152" text-anchor="middle" font-size="9.5" font-weight="700">14</text>
+            <circle cx="132" cy="218" r="9.5" fill="#fef3c7" stroke="#0f172a" stroke-width="1.2"/>
+            <text x="132" y="222" text-anchor="middle" font-size="9.5" font-weight="700">14</text>
+            <!-- ประตู 15 (ฝั่งถนนประชาธิปก) -->
+            <rect x="256" y="280" width="28" height="16" fill="#fef3c7" stroke="#0f172a" stroke-width="1.4"/>
+            <text x="270" y="292" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">15</text>
+            <!-- คำอธิบายหมายเลข 1-16 -->
+            <line x1="16" y1="336" x2="664" y2="336" stroke="#cbd5e1" stroke-width="1"/>
+            <g font-size="9.8" fill="#0f172a">
+              <text x="18" y="354">1. อาคาร 1</text>
+              <text x="18" y="372">5. อาคาร 5</text>
+              <text x="18" y="390">9. สนามบาสเกตบอล (สนามเล็ก)</text>
+              <text x="18" y="408">13. ศาลสมเด็จปู่</text>
+
+              <text x="165" y="354">2. อาคาร 2 (โรงอาหารอยู่ที่ชั้น 1)</text>
+              <text x="165" y="372">6. อาคาร 6</text>
+              <text x="165" y="390">10. ศาลาพุทธสรานุสรณ์</text>
+              <text x="165" y="408">14. ประตูโรงเรียนฝั่งถนนอรุณอัมรินทร์</text>
+
+              <text x="360" y="354">3. อาคาร 3</text>
+              <text x="360" y="372">7. อนุสาวรีย์สมเด็จเจ้าพระยาฯ</text>
+              <text x="360" y="390">11. ประชาสัมพันธ์และกิจการนักเรียน</text>
+              <text x="360" y="408">15. ประตูโรงเรียนฝั่งถนนประชาธิปก</text>
+
+              <text x="530" y="354">4. อาคาร 4</text>
+              <text x="530" y="372">8. สนามอนุสรณ์ 100 ปี (สนามใหญ่)</text>
+              <text x="530" y="390">12. ป้อมยามรักษาการณ์</text>
+              <text x="530" y="408">16. ห้องประชุม (ชั้น 1 อาคาร 3)</text>
+            </g>
+          </svg>
+        </div>`,
+      s1_q38_39_svg: `
+        <div class="img-frame">
+          <div style="font-weight:700;text-align:left;max-width:680px;margin:0 auto 8px;color:#0f172a;text-decoration:underline;">
+            ใช้โฆษณาต่อไปนี้ตอบคำถามข้อ 38 - 39
+          </div>
+          <div style="display:flex;align-items:center;gap:18px;max-width:680px;margin:0 auto;padding:16px 22px;border:1.6px solid #1e293b;background:#ffffff;box-sizing:border-box;">
+            <svg viewBox="0 0 130 175" width="160" height="175" style="flex:0 0 130px;height:auto;display:block;" role="img" aria-label="ซองวิตามิน C 2 ซอง">
+              <g stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+                <g transform="translate(76,84) rotate(-14)">
+                  <rect x="-18" y="-72" width="36" height="144" fill="#f8fafc"/>
+                  <rect x="-19" y="-72" width="38" height="10" fill="#cbd5e1"/>
+                  <rect x="-19" y="62" width="38" height="10" fill="#cbd5e1"/>
+                  <text x="0" y="-20" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0f172a" stroke="none">VITAMIN</text>
+                  <text x="0" y="15" text-anchor="middle" font-size="38" font-weight="800" fill="#0f172a" stroke="none">C</text>
+                  <text x="0" y="29" text-anchor="middle" font-size="7.5" font-weight="700" fill="#334155" stroke="none">B Bright</text>
+                </g>
+                <g transform="translate(46,98) rotate(-36)">
+                  <rect x="-18" y="-72" width="36" height="144" fill="#ffffff"/>
+                  <rect x="-19" y="-72" width="38" height="10" fill="#cbd5e1"/>
+                  <rect x="-19" y="62" width="38" height="10" fill="#cbd5e1"/>
+                  <text x="0" y="-20" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0f172a" stroke="none">VITAMIN</text>
+                  <text x="0" y="15" text-anchor="middle" font-size="38" font-weight="800" fill="#0f172a" stroke="none">C</text>
+                  <text x="0" y="29" text-anchor="middle" font-size="7.5" font-weight="700" fill="#334155" stroke="none">B Bright</text>
+                </g>
+              </g>
+            </svg>
+            <div style="flex:1;min-width:0;text-align:center;color:#0f172a;font-size:0.98rem;line-height:1.85;word-break:break-word;">
+              B Bright วิตามิน C ในรูปแบบผง ชงดื่มก็ได้หรือจะฉีกกินทันทีก็สะดวก ช่วยสร้างภูมิคุ้มกัน
+              เสริมสร้างคอลลาเจน ช่วยให้ผิวกระจ่างใสขึ้นอย่างเห็นได้ชัด ไม่ถึง 30 ซอง รับรองเห็นผล
+              การันตีจากยอดขายเปิดตัว 15,000 กล่องภายใน 1 วัน ผู้ใช้ 100% พึงพอใจ
+              มั่นใจได้ในคุณภาพ เพราะผ่านการรับรองจากองค์การอาหารและยา<br>
+              <strong style="font-weight:600;">ทดลองทันทีสุขภาพดีทันตา ซื้อเลย</strong>
+            </div>
+          </div>
+        </div>`,
+    };
+
+    // =========================================================================
+    // 2. คลังข้อสอบชุดที่ 1 ฉบับเต็มไม่ตัดทอน (ข้อ 1–75)
+    // =========================================================================
+    const QUESTIONS = [
+      // ===================== วิชาคณิตศาสตร์ (ข้อ 1–25) =====================
+      {
+        orig: 1,
+        cat: "คณิตศาสตร์ • ปฏิทินและเวลา",
+        text: "ข้อใดต่อไปนี้ถูกต้อง",
+        choices: [
+          "ถ้าวันที่ 3 ของเดือนนี้เป็นวันพุธ แล้ววันที่ 15 ของเดือนนี้เป็นวันอังคาร",
+          "ถ้าวันที่ 1 ของเดือนนี้เป็นวันศุกร์ และเดือนนี้ไม่ใช่เดือนกุมภาพันธ์ แล้วเดือนนี้มีวันเสาร์ทั้งหมด 5 วัน",
+          "ถ้าวันสิ้นเดือนของเดือนกันยายนตรงกับวันพฤหัสบดี แล้ววันสิ้นเดือนของเดือนถัดไปตรงกับวันศุกร์",
+          "จากวันที่ 4 เดือนมิถุนายนถึงวันที่ 18 เดือนกันยายน รวมกันทั้งหมด 106 วัน"
+        ],
+        answer: 1,
+        explanationHtml: "ถ้าวันที่ 1 เป็นวันศุกร์ วันที่ 2 จะเป็นวันเสาร์ เมื่อไม่ใช่เดือนกุมภาพันธ์ เดือนจะมี 30 หรือ 31 วัน ทำให้วันเสาร์ตรงกับวันที่ 2, 9, 16, 23 และ 30 รวมทั้งหมด 5 วัน (ข้อ 1 ได้วันจันทร์, ข้อ 3 ตุลาคมมี 31 วันจึงเป็นวันอาทิตย์, ข้อ 4 นับรวมหัวท้ายได้ 27+31+31+18 = 107 วัน)"
+      },
+      {
+        orig: 2,
+        cat: "คณิตศาสตร์ • กำไรขาดทุน",
+        text: "ซื้อเงาะมา 30 กิโลกรัม กิโลกรัมละ 24 บาท ขายเงาะไปกิโลกรัมละ 45 บาท เมื่อขายไป 20 กิโลกรัม นำเงาะที่เหลือไปขายกิโลกรัมละ 30 บาท ขายเงาะครั้งนี้ได้กำไรเฉลี่ยต่อกิโลกรัมตรงกับข้อใด",
+        choices: ["12 บาท", "15 บาท", "16 บาท", "18 บาท"],
+        answer: 2,
+        explanationHtml: "ต้นทุน = 30 × 24 = 720 บาท | ขายได้ = (20 × 45) + (10 × 30) = 900 + 300 = 1,200 บาท | กำไรรวม = 480 บาท → กำไรเฉลี่ย = 480 ÷ 30 = 16 บาท/กิโลกรัม"
+      },
+      {
+        orig: 3,
+        cat: "คณิตศาสตร์ • โจทย์ปัญหาการคำนวณเงิน",
+        text: "น้ำอัดลมชนิดหนึ่งขวดละ 18 บาท เมื่อนำขวดเปล่าไปคืนจะได้เงินคืนขวดละ 2 บาท ถ้าซื้อน้ำอัดลมชนิดนี้ 60 ขวด โดยนำขวดเปล่าไปคืน 3 โหล จะต้องจ่ายเงินทั้งหมดตรงกับข้อใด",
+        choices: ["864 บาท", "965 บาท", "986 บาท", "1,008 บาท"],
+        answer: 3,
+        explanationHtml: "ค่าน้ำอัดลม = 60 × 18 = 1,080 บาท | คืนขวดเปล่า 3 โหล (36 ขวด) ได้เงินคืน = 36 × 2 = 72 บาท | ต้องจ่ายจริง = 1,080 − 72 = 1,008 บาท"
+      },
+      {
+      orig: 4,
+        cat: "คณิตศาสตร์ • ตัวประกอบและสมการ",
+        text: "ตัวประกอบของ 36 คือ  1, 2, 3, a, b, 9, 12, 18, 36\nตัวประกอบของ X คือ  1, 2, 3, 4, c, 6, 10, 12, 15, 20, 30, X",
+        diagram: "s1_q04_svg",
+        choices: ["3", "4", "5", "6"],
+        answer: 1,
+        explanationHtml: "ตัวประกอบของ 36 คือ 1, 2, 3, <b>4</b>, <b>6</b>, 9, 12, 18, 36 (a = 4, b = 6) ส่วนตัวประกอบของ X มี 30 และ 60 เป็นคู่กัน (X = 60) และตัวที่หายไปคือ <b>5</b> (c = 5) จึงได้ 60 / (4 + 6 + 5) = <b>4</b>"
+      },
+      {
+        orig: 5,
+        cat: "คณิตศาสตร์ • ห.ร.ม. และ ค.ร.น.",
+        text: "ผลบวกของ ห.ร.ม. และ ค.ร.น. ของ 72 และ 84 มากกว่าหรือน้อยกว่า 2,500 ตรงกับข้อใด",
+        choices: ["น้อยกว่าอยู่ 1,984", "น้อยกว่าอยู่ 1,884", "มากกว่าอยู่ 1,984", "มากกว่าอยู่ 1,884"],
+        answer: 0,
+        explanationHtml: "72 = 2³ × 3², 84 = 2² × 3 × 7 → ห.ร.ม. = 12, ค.ร.น. = 504 | ผลบวก = 516 → น้อยกว่า 2,500 อยู่ 2,500 − 516 = 1,984"
+      },
+      {
+        orig: 6,
+        cat: "คณิตศาสตร์ • เศษส่วนและจำนวนคละ",
+        text: "กำหนดค่าตัวแปรตามภาพด้านล่าง",
+        diagram: "q06_frac_svg",
+        choices: [
+          '12 <span class="frac"><span class="num">1</span><span class="den">20</span></span>',
+          '12 <span class="frac"><span class="num">1</span><span class="den">10</span></span>',
+          '13 <span class="frac"><span class="num">1</span><span class="den">20</span></span>',
+          '14 <span class="frac"><span class="num">3</span><span class="den">20</span></span>'
+        ],
+        answer: 3,
+        explanationHtml: "แทนค่าได้ 3(4/5) + 4(3/5) + 5(3/4) รวมจำนวนเต็ม 3 + 4 + 5 = 12 ส่วนเศษส่วนรวมกัน 4/5 + 3/5 + 3/4 = 7/5 + 3/4 = 43/20 = 2 3/20 เมื่อรวมกันจะได้ 14 3/20"
+      },
+      {
+       orig: 7,
+        cat: "คณิตศาสตร์ • เศษส่วนและทศนิยม",
+        text: "กำหนดค่า A และ B ตามภาพ",
+        diagram: "s1_q07_svg",
+        choices: ["1.55", "1.65", "2.25", "2.35"],
+        answer: 1,
+        explanationHtml: "A = 3/5 + 2/10 − 1/20 = 0.75, B = (0.075 − 0.05) ÷ (0.26 + 0.24) = 0.05 → 2A + 3B = <b>1.65</b>"
+      },
+      {
+        orig: 8,
+        cat: "คณิตศาสตร์ • มาตราชั่งน้ำหนักและเงิน",
+        text: "แม่ไปตลาดเพื่อซื้อผัก พบว่าร้านขายผักแห่งหนึ่งติดป้ายแสดงราคาดังนี้\nถ้าแม่ซื้อผักกาดขาว 15 ขีด ผักบุ้ง 45 ขีดและต้นหอม 2 กิโลกรัม แม่จ่ายเงินค่าผักทั้งหมดโดยจ่ายธนบัตร 500 บาท จำนวน 1 ใบ แม่จะได้รับเงินทอนตรงกับข้อใด",
+        diagram: "s1_q8_table",
+        choices: ["230 บาท", "270 บาท", "300 บาท", "320 บาท"],
+        answer: 0,
+        explanationHtml: "ผักกาดขาว 1.5 กก. = 30 บาท | ผักบุ้ง 4.5 กก. = 180 บาท | ต้นหอม 2 กก. = 60 บาท | รวม 270 บาท → ได้เงินทอน 500 − 270 = 230 บาท"
+      },
+      {
+        orig: 9,
+        cat: "คณิตศาสตร์ • บัญญัติไตรยางศ์",
+        text: "แอนนี่เดินทางไปเที่ยวสวนสนุกโดยการขับรถยนต์ เติมน้ำมันราคาลิตรละ 22.50 บาท รถยนต์วิ่งได้ระยะทาง 800 กิโลเมตร จ่ายเงินค่าน้ำมัน 1,800 บาท ในเดือนต่อมาแอนนี่เดินทางไปเที่ยวต่างจังหวัดโดยรถยนต์คันเดิม แต่มีการปรับราคาน้ำมันขึ้น ถ้าแอนนี่เติมน้ำมันราคาลิตรละ 29.35 บาท รถยนต์วิ่งได้ระยะทาง 600 กิโลเมตร ในการเติมน้ำมันครั้งนี้แอนนี่จะต้องจ่ายเงินค่าน้ำมันเป็นจำนวนเงินตรงกับข้อใด (กำหนดให้ อัตราการเผาไหม้ของน้ำมันตลอดการเดินทางคงที่)",
+        choices: ["1,735 บาท", "1,761 บาท", "1,824 บาท", "1,865 บาท"],
+        answer: 1,
+        explanationHtml: "ครั้งแรกใช้น้ำมัน = 1,800 ÷ 22.50 = 80 ลิตร (วิ่งได้ 10 กม./ลิตร) | ครั้งที่สอง 600 กม. ใช้น้ำมัน = 60 ลิตร → จ่ายเงิน = 60 × 29.35 = 1,761 บาท"
+      },
+      {
+        orig: 10,
+        cat: "คณิตศาสตร์ • ร้อยละและราคาทุน",
+        text: "ร้านค้าแห่งหนึ่งติดป้ายราคาตู้เย็นไว้สูงกว่าต้นทุน 25% แต่ถ้าลูกค้าซื้อเงินสดทางร้านจะลดราคาให้ 20% ถ้ามีลูกค้ามาซื้อตู้เย็นด้วยเงินสดโดยจ่ายเป็นจำนวนเงิน 15,000 บาท แล้วราคาต้นทุนของตู้เย็นตรงกับข้อใด",
+        choices: ["14,000 บาท", "14,025 บาท", "15,000 บาท", "15,025 บาท"],
+        answer: 2,
+        explanationHtml: "สมมติทุน 100% → ติดป้าย 125% → ลด 20% ขายจริง 125% × 0.8 = 100% ของทุน ดังนั้นต้นทุนเท่ากับราคาขายคือ 15,000 บาท"
+      },
+      {
+        orig: 11,
+        cat: "คณิตศาสตร์ • สมการสัญลักษณ์",
+        text: "กำหนดให้ □, △, ○ แทนจำนวนนับใด ๆ ที่มีสมบัติดังนี้\n△ + ○ = 16\n△ − ○ = 14\n□ + ○ = 10\nแล้วค่าของ △ + ○ − □ ตรงกับข้อใด",
+        choices: ["5", "6", "7", "8"],
+        answer: 2,
+        explanationHtml: "นำสมการที่ 1 บวกสมการที่ 2: 2△ = 30 → △ = 15, ○ = 1 | แทนในสมการที่ 3: □ = 9 → △ + ○ − □ = 15 + 1 − 9 = 7"
+      },
+      {
+        orig: 12,
+        cat: "คณิตศาสตร์ • สมการโจทย์ปัญหาเหรียญ",
+        text: "กระปุกออมสินมีเหรียญห้าสิบสตางค์ เหรียญหนึ่งบาท และเหรียญห้าบาท เมื่อนำออกมานับพบว่า จำนวนเหรียญหนึ่งบาทมากกว่าเหรียญห้าสิบสตางค์อยู่ 30 เหรียญ จำนวนเหรียญห้าบาทน้อยกว่าเหรียญหนึ่งบาทอยู่ 15 เหรียญ ถ้ากระปุกออมสินมีเงินรวมทั้งหมด 2,250 บาท กระปุกออมสินนี้มีจำนวนเหรียญห้าบาทตรงกับข้อใด",
+        choices: ["330 เหรียญ", "345 เหรียญ", "360 เหรียญ", "375 เหรียญ"],
+        answer: 1,
+        explanationHtml: "ให้เหรียญ 50 สต. = x → เหรียญ 1 บาท = x + 30, เหรียญ 5 บาท = x + 15 | 0.5x + (x + 30) + 5(x + 15) = 2,250 → 6.5x = 2,145 → x = 330 | เหรียญ 5 บาท = 330 + 15 = 345 เหรียญ"
+      },
+      {
+        orig: 13,
+        cat: "คณิตศาสตร์ • ร้อยละและกำไร",
+        text: "ร้านค้าตุ๊กตาแห่งหนึ่งวางแผนการตลาดเพิ่มยอดขายและดึงดูดลูกค้า โดยร้านค้าตั้งราคาสินค้าสูงกว่าทุน 20% และติดป้ายลดราคา 10% จากราคาป้ายที่ตั้งไว้ ร้านค้าตุ๊กตานี้ได้กำไรร้อยละเท่าใด",
+        choices: ["ร้อยละ 2", "ร้อยละ 8", "ร้อยละ 10", "ร้อยละ 12"],
+        answer: 1,
+        explanationHtml: "สมมติทุน 100 บาท → ตั้งราคา 120 บาท → ลด 10% (12 บาท) ขายจริง 108 บาท → ได้กำไร 8 บาท หรือร้อยละ 8"
+      },
+      {
+        orig: 14,
+        cat: "คณิตศาสตร์ • ร้อยละซ้อน",
+        text: "ในการสอบคัดเลือกเข้าม.1 ของโรงเรียนแห่งหนึ่ง มีนักเรียนสอบผ่านเกณฑ์ 60% ของจำนวนนักเรียนที่เข้าสอบทั้งหมด ในจำนวนนักเรียนที่สอบผ่านเป็นนักเรียนชาย 80% ที่เหลือเป็นนักเรียนหญิง ถ้ามีนักเรียนหญิงสอบผ่าน 36 คน แล้วจำนวนนักเรียนที่เข้าสอบทั้งหมดตรงกับข้อใด",
+        choices: ["180 คน", "240 คน", "300 คน", "360 คน"],
+        answer: 2,
+        explanationHtml: "นักเรียนหญิงเป็น 20% ของผู้สอบผ่าน = 36 คน → ผู้สอบผ่าน = 36 × 5 = 180 คน | คิดเป็น 60% ของผู้เข้าสอบ → ผู้เข้าสอบทั้งหมด = 180 ÷ 0.6 = 300 คน"
+      },
+      {
+        orig: 15,
+        cat: "คณิตศาสตร์ • เส้นขนานและมุม",
+        text: "จากรูป กำหนดให้ PQ // RS และมีเส้นตรง XY เป็นเส้นตัด แล้ว a + b + c ตรงกับข้อใด",
+        diagram: "s1_q15_svg",
+        choices: ["190 องศา", "195 องศา", "200 องศา", "205 องศา"],
+        answer: 0,
+        explanationHtml: "มุมภายในสามเหลี่ยม: b = 180° − 40° − 45° = 95° | มุมภายในข้างเดียวกันของเส้นตัดเส้นขนานรวมกัน 180°: (a + 40°) + (c + 45°) = 180° → a + c = 95° | ดังนั้น a + b + c = 95° + 95° = 190°"
+      },
+      {
+        orig: 16,
+        cat: "คณิตศาสตร์ • โจทย์ปัญหาน้ำหนัก",
+        text: "แม่ค้าซื้อข้าวเสาไห้มา 2 กระสอบ กระสอบแรกหนัก 100 กิโลกรัม กระสอบที่สองหนัก 50 กิโลกรัม นำมาเทรวมกันแล้วแบ่งใส่ถุง ถุงละ 2 กิโลกรัม 5 ขีด เพื่อนำไปขาย หากแม่ค้าขายได้ 40 ถุง แม่ค้าเหลือข้าวเสาไห้ที่ยังไม่ได้ขายตรงกับข้อใด",
+        choices: ["50 กิโลกรัม", "60 กิโลกรัม", "68 กิโลกรัม", "86 กิโลกรัม"],
+        answer: 0,
+        explanationHtml: "ข้าวรวม = 150 กก. | 2 กก. 5 ขีด = 2.5 กก. | ขายไป = 40 × 2.5 = 100 กก. → เหลือ 150 − 100 = 50 กก."
+      },
+      {
+        orig: 17,
+        cat: "คณิตศาสตร์ • แผนผังและมาตราส่วน",
+        text: "จากรูป มาตราส่วน 1 เซนติเมตร : 500 เมตร ข้อใดไม่ถูกต้อง",
+        diagram: "s1_q17_svg",
+        choices: [
+          "ระยะทางจากสถานีตำรวจไปโรงเรียน เท่ากับ 3 กิโลเมตร",
+          "ระยะทางจากสวนสาธารณะไปห้างสรรพสินค้า เท่ากับ 2.5 กิโลเมตร",
+          "ระยะทางระหว่างสวนสาธารณะกับโรงเรียน เป็นครึ่งหนึ่งของระยะทางระหว่างสถานีตำรวจกับสวนสาธารณะ",
+          "ระยะทางระหว่างสถานีตำรวจกับสวนสาธารณะมีระยะทางเท่ากับระยะทางระหว่างโรงเรียนกับห้างสรรพสินค้า"
+        ],
+        answer: 3,
+        explanationHtml: "ระยะทางสถานีตำรวจ–สวนสาธารณะ = 4 ซม. (2 กม.) ส่วนโรงเรียน–ห้างสรรพสินค้า = 3 ซม. (1.5 กม.) จึงไม่เท่ากัน"
+      },
+      {
+        orig: 18,
+        cat: "คณิตศาสตร์ • เวลาและช่วงความถี่",
+        text: "เรือข้ามฟากให้บริการทุก ๆ 30 นาที หากเริ่มให้บริการเที่ยวแรกเวลา 06.30 น. และสิ้นสุดการให้บริการเวลา 18.30 น. จำนวนเที่ยวในการให้บริการทั้งหมดของเรือข้ามฟากตรงกับข้อใด",
+        choices: ["22 เที่ยว", "23 เที่ยว", "24 เที่ยว", "25 เที่ยว"],
+        answer: 3,
+        explanationHtml: "ช่วงเวลาทั้งหมด = 12 ชั่วโมง = 720 นาที → 720 ÷ 30 = 24 ช่วง | บวกเที่ยวแรกเวลา 06.30 น. = 24 + 1 = 25 เที่ยว"
+      },
+      {
+        orig: 19,
+        cat: "คณิตศาสตร์ • พื้นที่ผิวและปริมาตร",
+        text: "กำหนดให้ x, y และ 2x เป็นความยาวด้านของปริซึมทรงสี่เหลี่ยมมุมฉาก (เซนติเมตร) ดังรูป\nถ้าปริซึมทรงสี่เหลี่ยมมุมฉากนี้ มีพื้นที่ผิว 52 ตารางเซนติเมตร และผลรวมของความยาวของสัน 36 เซนติเมตร แล้วปริมาตรของปริซึมรูปนี้ตรงกับข้อใด (กำหนดให้ความยาวแต่ละด้านเป็นจำนวนเต็ม)",
+        diagram: "s1_q19_svg",
+        choices: [
+          "12 ลูกบาศก์เซนติเมตร",
+          "18 ลูกบาศก์เซนติเมตร",
+          "24 ลูกบาศก์เซนติเมตร",
+          "32 ลูกบาศก์เซนติเมตร"
+        ],
+        answer: 2,
+        explanationHtml: "ผลรวมสัน = 4(x + y + 2x) = 36 → 3x + y = 9 | แทน x = 2 จะได้ y = 3, 2x = 4 → พื้นที่ผิว = 2(6 + 8 + 12) = 52 ตร.ซม. ตรงเงื่อนไข | ปริมาตร = 2 × 3 × 4 = 24 ลบ.ซม."
+      },
+      {
+        orig: 20,
+        cat: "คณิตศาสตร์ • พื้นที่รูปเรขาคณิต",
+        text: "รูปสี่เหลี่ยมจัตุรัส ABCD มีพื้นที่ 36 ตารางหน่วย ซึ่ง E และ F เป็นจุดบนด้าน AB และ BC ตามลำดับ ถ้า DE และ DF เป็นส่วนของเส้นตรงที่แบ่งพื้นที่รูปสี่เหลี่ยม ABCD ออกเป็นสามส่วนที่เท่ากันแล้วค่าของ (AE)² + (BF)² ตรงกับข้อใด",
+        choices: ["20", "25", "29", "32"],
+        answer: 0,
+        explanationHtml: "ด้านของสี่เหลี่ยมจัตุรัสยาว 6 หน่วย แต่ละส่วนมีพื้นที่ 36 ÷ 3 = 12 ตร.หน่วย | △ADE = ½ × 6 × AE = 12 → AE = 4 | △DCF = ½ × 6 × CF = 12 → CF = 4 ดังนั้น BF = 6 − 4 = 2 | ค่าของ AE² + BF² = 4² + 2² = 16 + 4 = 20"
+      },
+      {
+        orig: 21,
+        cat: "คณิตศาสตร์ • ค่าเฉลี่ยเลขคณิต",
+        text: "หนูมาลีถือเชือก 5 เส้น แต่ละเส้นยาว 8, 12, 11, 9 และ 15 นิ้ว ตามลำดับ หากนำเชือกเส้นที่ 6 มาถือด้วยทำให้ค่าเฉลี่ยความยาวของเชือกเพิ่มขึ้น 1 นิ้ว ความยาวเชือกเส้นที่ 6 ตรงกับข้อใด",
+        choices: ["16 นิ้ว", "17 นิ้ว", "18 นิ้ว", "19 นิ้ว"],
+        answer: 1,
+        explanationHtml: "ผลรวมเดิม = 8 + 12 + 11 + 9 + 15 = 55 นิ้ว (เฉลี่ย 11 นิ้ว) | ค่าเฉลี่ยใหม่ = 12 นิ้ว → ผลรวม 6 เส้น = 72 นิ้ว → เส้นที่ 6 ยาว 72 − 55 = 17 นิ้ว"
+      },
+      {
+        orig: 22,
+        cat: "คณิตศาสตร์ • แผนภูมิวงกลม",
+        text: "แผนภูมิวงกลมต่อไปนี้แสดงอาชีพในฝันของนักเรียนจำนวน 200 คน (คนละ 1 อาชีพ)\nจากแผนภูมิข้างต้นนักเรียนที่มีอาชีพในฝันเป็นแพทย์ตรงกับข้อใด",
+        diagram: "s1_q22_svg",
+        choices: ["32 คน", "42 คน", "63 คน", "72 คน"],
+        answer: 0,
+        explanationHtml: "นักกฎหมาย 36° = 10% | รวมนักบัญชี + นักกีฬา + นักกฎหมาย = 8% + 18% + 10% = 36% | เหลือแพทย์ (x) + นักร้อง/นักแสดง (3x) = 64% ของ 200 คน = 128 คน → 4x = 128 → x = 32 คน"
+      },
+      {
+        orig: 23,
+        cat: "คณิตศาสตร์ • การแก้ค่าเฉลี่ยที่ผิด",
+        text: "นักเรียนห้องหนึ่งมี 40 คน สอบวิชาคณิตศาสตร์ได้คะแนนเฉลี่ยเป็น 24.5 คะแนน ต่อมาพบว่ากรอกคะแนนผิดไป 2 คน คือ จาก 12 กรอกเป็น 22 และจาก 17 กรอกเป็น 27 อยากทราบว่าค่าเฉลี่ยที่ถูกต้องตรงกับข้อใด",
+        choices: ["22.5 คะแนน", "23 คะแนน", "23.5 คะแนน", "24 คะแนน"],
+        answer: 3,
+        explanationHtml: "คะแนนรวมเดิม = 40 × 24.5 = 980 | กรอกเกินไป (22−12) + (27−17) = 20 คะแนน → คะแนนรวมที่ถูก = 960 → เฉลี่ยใหม่ = 960 ÷ 40 = 24 คะแนน"
+      },
+      {
+        orig: 24,
+        cat: "คณิตศาสตร์ • ความน่าจะเป็น",
+text: "ร้านค้าแห่งหนึ่งตั้งตู้กดกล่องสุ่ม ART TOY ไว้บริเวณหน้าร้าน บรรจุกล่องสุ่ม 3 แบบ คือ\nLABUBU, CRY BABY และ MOLLY รวมทั้งหมด 48 กล่อง วางอยู่ในตู้กด \nเจ้าของร้านทราบว่า โอกาสของเหตุการณ์ที่ลูกค้าจะกดสุ่มมา 1 กล่อง แล้วเป็นกล่องสุ่ม \nLABUBU คือ 1/6 และโอกาสของเหตุการณ์ที่ลูกค้าจะกดสุ่มมา 1 กล่อง แล้วเป็นกล่องสุ่ม \nCRY BABY คือ 1/3 แล้วจำนวนกล่องสุ่ม MOLLY บรรจุอยู่ในตู้กดตรงกับข้อใด",        
+choices: ["8 กล่อง", "16 กล่อง", "20 กล่อง", "24 กล่อง"],
+        answer: 3,
+        explanationHtml: "LABUBU = (1/6) × 48 = 8 กล่อง | CRY BABY = (1/3) × 48 = 16 กล่อง → MOLLY = 48 − 8 − 16 = 24 กล่อง"
+      },
+      {
+        orig: 25,
+        cat: "คณิตศาสตร์ • ความน่าจะเป็น",
+        text: "สลาก 25 ใบ มีหมายเลข 1 ถึง 25 กำกับใบละ 1 หมายเลข โดยไม่ซ้ำกัน ถ้าสุ่มหยิบสลากขึ้นมา 1 ใบ โอกาสของเหตุการณ์ที่จะได้สลากหมายเลขที่เป็นจำนวนเฉพาะหรือหารด้วย 5 ลงตัวตรงกับข้อใด",
+        choices: ["1/5", "9/25", "13/25", "3/5"],
+        answer: 2,
+        explanationHtml: "จำนวนเฉพาะ: 2, 3, 5, 7, 11, 13, 17, 19, 23 (9 ตัว) | หารด้วย 5 ลงตัว: 5, 10, 15, 20, 25 (5 ตัว) | ซ้ำกันคือ 5 (1 ตัว) → รวม 9 + 5 − 1 = 13 ตัว → โอกาส = 13/25"
+      },
+
+      // ===================== วิชาภาษาไทย (ข้อ 26–50) =====================
+      {
+        orig: 26,
+        cat: "ภาษาไทย • การอ่านคำ",
+        text: "ข้อใดอ่านได้ 2 แบบทุกคำ",
+        choices: [
+          "กกุธภัณฑ์  ราชสาส์น",
+          "จิตแพทย์  ทระนง",
+          "สรรพสินค้า  กรณียกิจ",
+          "ดุลพินิจ  ประวัติศาสตร์"
+        ],
+        answer: 3,
+        explanationHtml: "ดุลพินิจ อ่านได้ 2 แบบ (ดุน-พิ-นิด, ดุน-ละ-พิ-นิด) และ ประวัติศาสตร์ อ่านได้ 2 แบบ (ประ-หวัด-สาด, ประ-หวัด-ติ-สาด)"
+      },
+      {
+        orig: 27,
+        cat: "ภาษาไทย • ข้อเท็จจริงและข้อคิดเห็น",
+        text: "“1) รูปร่างของผีเสื้อประกอบด้วยลำตัวซึ่งไม่มีโครงกระดูกอยู่ภายใน มีขาหกขา เช่นเดียวกับแมลงชนิดอื่น ๆ ลำตัวเป็นวงแหวนหลายวงเชื่อมต่อกันด้วยเยื่อบาง ๆ 2) ซึ่งเป็นส่วนที่ทำให้ลำตัวเคลื่อนไหวได้สะดวก ผีเสื้อมีปีก 2 คู่ ปีกคู่หลังจะมีขนาดเล็กกว่าปีกคู่หน้า 3) ขณะบินปีกทั้งสองคู่จะแผ่กางออกและยึดติดเป็นแผ่นเดียวกันในแต่ละข้าง ด้วยวิธีซ้อนปีกอัดติดกันแน่น หรือใช้ข้อเล็ก ๆ ที่โคนปีกเกี่ยวกันไว้ 4) พวกปีกเล็กเมื่อเทียบกับน้ำหนักตัวจะกระพือปีกเร็ว พวกปีกใหญ่เมื่อเทียบกับน้ำหนักตัวจะกระพือปีกช้า ขณะบินจึงดูเหมือนว่าร่อนไปตามลม”\nจากข้อความข้างต้นส่วนใดมีความคิดเห็นประกอบอยู่ด้วย",
+        choices: ["ส่วนที่ 1", "ส่วนที่ 2", "ส่วนที่ 3", "ส่วนที่ 4"],
+        answer: 3,
+        explanationHtml: "ส่วนที่ 4 มีข้อความว่า “ขณะบินจึงดูเหมือนว่าร่อนไปตามลม” ซึ่งเป็นการเปรียบเทียบตามมุมมอง/ความรู้สึกของผู้เขียน"
+      },
+      {
+        orig: 28,
+        cat: "ภาษาไทย • การอ่านจับใจความ",
+        text: "“เนบิวลาเป็นกลุ่มเมฆฝุ่นและก๊าซขนาดใหญ่ที่ล่องลอยอยู่ในอวกาศ เกิดจากก๊าซและฝุ่นที่ถูกปล่อยออกมาจากการระเบิดของดาวฤกษ์ที่เรียกว่า “ซูเปอร์โนวา” สีสันต่าง ๆ ของเนบิวลาเกิดจากองค์ประกอบทางเคมีของก๊าซ และฝุ่นที่ทำปฏิกิริยากับแสงจากดาวฤกษ์ใกล้เคียง ทำให้เกิดการเปล่งแสงสีสันต่างกันออกไปตามธาตุ แสงสีแดงจากไฮโดรเจน แสงสีเขียวหรือน้ำเงินจากออกซิเจน แสงสีฟ้าจากการกระเจิงแสง”\nข้อความข้างต้นไม่ได้กล่าวถึงข้อใด",
+        choices: ["ประเภทเนบิวลา", "ลักษณะเนบิวลา", "การเกิดเนบิวลา", "องค์ประกอบเนบิวลา"],
+        answer: 0,
+        explanationHtml: "ข้อความกล่าวถึงลักษณะ (กลุ่มเมฆฝุ่นและก๊าซขนาดใหญ่) การเกิด (จากซูเปอร์โนวา) และองค์ประกอบ (ไฮโดรเจน ออกซิเจน) แต่ไม่ได้จำแนกประเภทของเนบิวลา"
+      },
+      {
+        orig: 29,
+        cat: "ภาษาไทย • จุดประสงค์ของคำประพันธ์",
+        text: "“แดนสยามงามตาอารามเลิศ          ล้วนประเสริฐพระศรีไตรไร้มัวหมอง\nยึดเหนี่ยวจิตให้คิดดีมีธรรมครอง     ตามครรลองตามวิถีที่สืบมา\nสาธุชนร่วมธำรงคงเอาไว้             อย่าให้ใครได้ทำลายศาสนา\nเพื่อปวงไทยได้ขัดเกลาจริยา          เป็นคุณค่าลูกหลานสืบต่อไป”\nข้อใดเป็นจุดประสงค์ของคำประพันธ์ข้างต้น",
+        choices: [
+          "ให้ช่วยกันอนุรักษ์วัดไทย",
+          "ให้ช่วยกันรักษาศาสนาไม่ให้เสื่อมไป",
+          "ให้ศาสนาช่วยอบรมจิตใจคนไทย",
+          "ให้ศาสนาเป็นเครื่องยึดเหนี่ยวจิตใจ"
+        ],
+        answer: 1,
+        explanationHtml: "ใจความสำคัญเน้นอยู่ที่ “สาธุชนร่วมธำรงคงเอาไว้ อย่าให้ใครได้ทำลายศาสนา” เพื่อให้คงอยู่เป็นคุณค่าแก่ลูกหลานสืบไป"
+      },
+      {
+        orig: 30,
+        cat: "ภาษาไทย • การอ่านแผนผัง",
+        text: "ใช้แผนผังต่อไปนี้ตอบคำถามข้อ 30\nหากนักเรียนมาสอบคัดเลือกเข้า ม.1 ที่โรงเรียนศึกษานารี โดยนักเรียนเข้าโรงเรียนทางประตูฝั่งถนนประชาธิปก เมื่อมาถึงแล้วนักเรียนต้องการไปรับประทานอาหารเช้าที่โรงเรียนจำหน่ายเป็นลำดับแรก นักเรียนจะต้องเดินผ่านสถานที่หมายเลขใดบ้างตามลำดับ",
+        diagram: "s1_q30_map",
+        choices: [
+          "หมายเลข 15, 12, 11, 9, 7",
+          "หมายเลข 14, 13, 10, 11, 9",
+          "หมายเลข 15, 13, 12, 11, 9",
+          "หมายเลข 14, 12, 11, 9, 7"
+        ],
+        answer: 2,
+        explanationHtml: "ประตูฝั่งถนนประชาธิปกคือหมายเลข 15 และโรงอาหารอยู่ชั้น 1 อาคาร 2 (หมายเลข 2) เส้นทางตรงฝั่งซ้ายจะผ่าน 15 (ประตู) → 13 (ศาลสมเด็จปู่) → 12 (ป้อมยาม) → 11 (ประชาสัมพันธ์ฯ) → 9 (สนามบาสเกตบอลเล็ก) แล้วถึงอาคาร 2 ส่วนหมายเลข 7 อยู่ไกลออกไปทางอาคาร 3"
+      },
+      {
+        orig: 31,
+        cat: "ภาษาไทย • มาตราตัวสะกด",
+        text: "ข้อใดสะกดด้วยมาตราเดียวกันทุกพยางค์",
+        choices: [
+          "สงกรานต์  ละลาน",
+          "จัณฑาล  อรรณพ",
+          "พิณพาทย์  สินทรัพย์",
+          "สรวลสันต์  บรรสาน"
+        ],
+        answer: 3,
+        explanationHtml: "สรวล (สวน) - สันต์ (สัน) - บรร (บัน) - สาน (สาน) สะกดด้วยมาตราแม่กนทุกพยางค์"
+      },
+      {
+        orig: 32,
+        cat: "ภาษาไทย • การเรียงลำดับข้อความ",
+        text: "ข้อใดเรียงลำดับเนื้อความได้เหมาะสมที่สุด\nก. น้ำฝรั่งตราวราภรณ์ เป็นผลิตภัณฑ์น้ำผลไม้\nข. ทำให้ผู้บริโภคสามารถรับคุณประโยชน์อย่างเต็มที่จากผลิตภัณฑ์\nค. ที่เกิดจากการร่วมแรงร่วมใจของชาวบ้านตำบลหนองข้างคอกทุกคน\nง. ด้วยความสดใหม่ของวัตถุดิบและกระบวนการผลิตที่เป็นมิตรกับสิ่งแวดล้อม",
+        choices: ["ง-ก-ข-ค", "ก-ค-ง-ข", "ง-ข-ก-ค", "ก-ข-ง-ค"],
+        answer: 1,
+        explanationHtml: "เรียงเป็นประโยคสมบูรณ์ได้ดังนี้: “ก. น้ำฝรั่งตราวราภรณ์ เป็นผลิตภัณฑ์น้ำผลไม้ ค. ที่เกิดจากการร่วมแรงร่วมใจของชาวบ้านตำบลหนองข้างคอกทุกคน ง. ด้วยความสดใหม่ของวัตถุดิบและกระบวนการผลิตที่เป็นมิตรกับสิ่งแวดล้อม ข. ทำให้ผู้บริโภคสามารถรับคุณประโยชน์อย่างเต็มที่จากผลิตภัณฑ์”"
+      },
+      {
+        orig: 33,
+        cat: "ภาษาไทย • การเขียนจดหมาย",
+        text: "การเขียนจดหมายข้อใดต่างจากข้ออื่น",
+        choices: [
+          "ฉันรี ๆ รอ ๆ ว่าจะเขียนจดหมายถึงเธอดีไหม มีเรื่องในชีวิตมากมายที่อยากเล่า",
+          "อากาศหนาวแล้ว ยายจำของหนูเป็นอย่างไรบ้างจ๊ะ ห่มผ้าหนา ๆ นะ จะได้อุ่น ๆ",
+          "ในการนี้องค์กรจึงขอความร่วมมือจากทุกท่านช่วยกันปฏิบัติหน้าที่ให้สำเร็จได้ด้วยดี",
+          "น้องไม่ต้องแปลกใจที่พี่ส่งจดหมายมาบ่อย เพราะพี่นั้นหยุดคิดถึงน้องไม่ได้เลยจริง ๆ"
+        ],
+        answer: 2,
+        explanationHtml: "ข้อ 3 ใช้ภาษาระดับทางการ (จดหมายกิจธุระ/หนังสือองค์กร) ส่วนข้อ 1, 2 และ 4 เป็นจดหมายส่วนตัวใช้ภาษากันเอง"
+      },
+      {
+        orig: 34,
+        cat: "ภาษาไทย • หลักการเขียนที่ดี",
+        text: "บุคคลในข้อใดนำความรู้ด้านการเขียนไปใช้ได้ดีที่สุด",
+        choices: [
+          "ข้าวใหม่เขียนข้อความผิดแต่ไม่อยากขีดฆ่าจึงวาดการ์ตูนทับ",
+          "ข้าวฟ่างเขียนตัวอักษรเสมอกันทั้งหมด เพื่อความเป็นระเบียบ อ่านง่าย",
+          "ข้าวหอมเขียนด้วยลายมือที่อ่านยาก โดยบอกใคร ๆ ว่านี่คือลายมือแพทย์",
+          "ข้าวสวยเขียนอวยพรเจ้านายโดยแบ่งวรรคตอนว่า “ขอให้สุขภาพแข็ง แรงไม่มีโรคภัยเบียดเบียน”"
+        ],
+        answer: 1,
+        explanationHtml: "การเขียนที่ดีควรเขียนตัวอักษรสม่ำเสมอ เป็นระเบียบ อ่านง่าย และไม่เว้นวรรคตอนผิด (ข้อ 4 แบ่งวรรค “แข็ง แรง” ผิด)"
+      },
+      {
+        orig: 35,
+        cat: "ภาษาไทย • รูปแบบการใช้ภาษา",
+        text: "“สิงคโปร์จัดให้ข้าวมันไก่เป็นอาหารประจำชาติ จนกล่าวกันว่าจะไปให้ถึงสิงคโปร์ต้องได้กินข้าวมันไก่ของที่นั่น ความแตกต่างระหว่างข้าวมันไก่ของไทยกับสิงคโปร์อยู่ตรงน้ำจิ้ม ของบ้านเราเป็นน้ำจิ้มเต้าเจี้ยวผสมขิงและพริกสด แต่ที่สิงคโปร์จะเป็นน้ำจิ้มสามแบบ คือ แบบเปรี้ยวหวาน (สีส้ม) แบบเค็ม และแบบซีอิ๊วดำ โดยจะมีขิงแยกให้เติมต่างหากเพื่อเพิ่มความเผ็ดร้อน เวลาเสิร์ฟจะมาพร้อมผักที่เป็นเรื่องเป็นราวมากกว่าแตงกวาหั่นสองสามชิ้นอย่างบ้านเรา”\nข้อความข้างต้นเป็นการใช้ภาษารูปแบบใด",
+        choices: [
+          "ใช้ภาษาเพื่อการอธิบาย",
+          "ใช้ภาษาเพื่อการบรรยาย",
+          "ใช้ภาษาเพื่อการพรรณนา",
+          "ใช้ภาษาเพื่อการบอกเหตุผล"
+        ],
+        answer: 0,
+        explanationHtml: "เป็นการชี้แจงรายละเอียด ลักษณะ และเปรียบเทียบความแตกต่างของข้าวมันไก่ไทยกับสิงคโปร์ให้เข้าใจชัดเจน จัดเป็นโวหารอธิบาย"
+      },
+      {
+        orig: 36,
+        cat: "ภาษาไทย • สำนวนไทย",
+        text: "สถานการณ์ใดตรงกับสำนวนที่กล่าวว่า “พูดดี เป็นศรีแก่ปาก”",
+        choices: [
+          "ดินกล่าวชื่นชมหัวหน้าเฉพาะตอนอยู่ต่อหน้า แต่ลับหลังกลับตำหนิให้เพื่อนร่วมงานฟัง",
+          "น้ำเสนอความคิดเห็นเรื่องงานอย่างสุภาพ ทำให้เพื่อนแก้ไขงานที่ผิดพลาดได้ทันเวลา",
+          "ฝนเตือนฟ้าไม่ให้ทำผิดระเบียบแต่ฟ้าไม่พอใจและไม่คุยด้วย",
+          "ดาวพูดคุยหยอกล้อกับเมฆ จนทำให้เมฆคิดว่าดาวมีใจให้"
+        ],
+        answer: 1,
+        explanationHtml: "“พูดดี เป็นศรีแก่ปาก” หมายถึงการพูดจาไพเราะ สุภาพ สร้างสรรค์ และเกิดประโยชน์ ตรงกับสถานการณ์ของน้ำ"
+      },
+      {
+        orig: 37,
+        cat: "ภาษาไทย • วัจนภาษาและอวัจนภาษา",
+        text: "“1) ข้าพเจ้าพยักหน้า นายทองอินถามข้าพเจ้าว่า 2) แกเห็นอะไรประหลาดในนี้บ้างไหม?” 3) ข้าพเจ้ารับว่าข้าพเจ้าไม่เห็น นายทองอินยิ้มแล้วก็ชี้มือไปทางมุมห้องที่นั่งกันอยู่ในเวลานั้น 4) ข้าพเจ้าแลตามไปจึงเห็นกระทงสองสามกระทง มีของกินและขนมกับก้านธูปปักอยู่ด้วย”\nจากข้อความข้างต้นส่วนใดปรากฏเฉพาะอวัจนภาษา",
+        choices: ["ส่วนที่ 1", "ส่วนที่ 2", "ส่วนที่ 3", "ส่วนที่ 4"],
+        answer: 3,
+        explanationHtml: "ส่วนที่ 1 มีคำว่า “ถาม” (วัจนภาษา), ส่วนที่ 2 เป็นคำพูด (วัจนภาษา), ส่วนที่ 3 มีคำว่า “รับว่าข้าพเจ้าไม่เห็น” (วัจนภาษา) ปนกับยิ้ม/ชี้มือ ส่วนที่ 4 ไม่มีคำพูดเลย มีเพียงกิริยาการมอง (“แลตามไป”) จึงปรากฏเฉพาะอวัจนภาษา"
+      },
+      {
+        orig: 38,
+        cat: "ภาษาไทย • การวิเคราะห์ความน่าเชื่อถือ",
+        text: "ใช้โฆษณาต่อไปนี้ตอบคำถามข้อ 38 - 39\nB Bright วิตามิน C ในรูปแบบผง ชงดื่มก็ได้หรือจะฉีกกินทันทีก็สะดวก ช่วยสร้างภูมิคุ้มกัน เสริมสร้างคอลลาเจน ช่วยให้ผิวกระจ่างใสขึ้นอย่างเห็นได้ชัด ไม่ถึง 30 ซอง รับรองเห็นผล การันตีจากยอดขายเปิดตัว 15,000 กล่องภายใน 1 วัน ผู้ใช้ 100% พึงพอใจ มั่นใจได้ในคุณภาพ เพราะผ่านการรับรองจากองค์การอาหารและยา ทดลองทันทีสุขภาพดีทันตา ซื้อเลย\nจากโฆษณาข้างต้น ข้อความใดน่าเชื่อถือมากที่สุด",
+        diagram: "s1_q38_39_svg",
+        choices: [
+          "ช่วยให้ผิวกระจ่างใสขึ้นอย่างเห็นได้ชัด",
+          "ผู้ใช้ 100% พึงพอใจ มั่นใจได้ในคุณภาพ",
+          "ผ่านการรับรองจากองค์การอาหารและยา",
+          "การันตีจากยอดขายเปิดตัว 15,000 กล่อง ภายใน 1 วัน"
+        ],
+        answer: 2,
+        explanationHtml: "การรับรองจากหน่วยงานราชการที่มีหน้าที่กำกับดูแลโดยตรง (อย.) เป็นข้อมูลเชิงประจักษ์ที่ตรวจสอบได้และน่าเชื่อถือที่สุด"
+      },
+      {
+        orig: 39,
+        cat: "ภาษาไทย • จุดมุ่งหมายของสาร",
+        text: "ใช้โฆษณาต่อไปนี้ตอบคำถามข้อ 38 - 39\nB Bright วิตามิน C ในรูปแบบผง ชงดื่มก็ได้หรือจะฉีกกินทันทีก็สะดวก ช่วยสร้างภูมิคุ้มกัน เสริมสร้างคอลลาเจน ช่วยให้ผิวกระจ่างใสขึ้นอย่างเห็นได้ชัด ไม่ถึง 30 ซอง รับรองเห็นผล การันตีจากยอดขายเปิดตัว 15,000 กล่องภายใน 1 วัน ผู้ใช้ 100% พึงพอใจ มั่นใจได้ในคุณภาพ เพราะผ่านการรับรองจากองค์การอาหารและยา ทดลองทันทีสุขภาพดีทันตา ซื้อเลย\nข้อความดังกล่าวจัดเป็นสารที่มีจุดมุ่งหมายใด",
+        diagram: "s1_q38_39_svg",
+        choices: ["ให้ความรู้", "ให้ความบันเทิง", "จรรโลงใจ", "โน้มน้าวใจ"],
+        answer: 3,
+        explanationHtml: "เป็นโฆษณาที่ชักชวนให้ผู้บริโภคเชื่อและตัดสินใจซื้อสินค้า (“ทดลองทันทีสุขภาพดีทันตา ซื้อเลย”) จัดเป็นสารโน้มน้าวใจ"
+      },
+      {
+        orig: 40,
+        cat: "ภาษาไทย • การอภิปราย",
+        text: "หัวข้อการอภิปรายหัวข้อใด เหมาะสมที่จะนำไปใช้แก้ปัญหาสังคมมากที่สุด",
+        choices: [
+          "วิทยาศาสตร์กับความงาม",
+          "วัฒนธรรมชาวเขาเผ่ากะเหรี่ยง",
+          "จิตวิทยากับการพัฒนามนุษย์",
+          "เล่นกีฬาอย่างไร ให้เป็นยาวิเศษ"
+        ],
+        answer: 2,
+        explanationHtml: "จิตวิทยากับการพัฒนามนุษย์ช่วยทำความเข้าใจพฤติกรรม ความคิด และการพัฒนาคนในสังคม ซึ่งนำไปแก้ปัญหาสังคมได้ตรงที่สุด"
+      },
+      {
+        orig: 41,
+        cat: "ภาษาไทย • การเรียงลำดับคำประพันธ์",
+        text: "ข้อใดเรียงลำดับคำประพันธ์ต่อไปนี้ได้ถูกต้อง\nก. แสงผึ้งคือสัญญารวมใจใฝ่\nข. ผลไม้หวานฉ่ำเมืองลำพูน\nค. ความหวานล้ำของน้ำผึ้งเดือนห้า\nง. สร้างผลผลิตน้ำผึ้งดอกลำไย",
+        choices: ["ค-ก-ง-ข", "ค-ง-ก-ข", "ก-ข-ค-ง", "ก-ง-ค-ข"],
+        answer: 1,
+        explanationHtml: "เรียง ค → ง → ก → ข ได้ใจความต่อเนื่องและมีสัมผัสระหว่างวรรค “ลำไย” (ท้าย ง) คล้องกับ “รวมใจ” (ใน ก) ปิดท้ายด้วย “ผลไม้หวานฉ่ำเมืองลำพูน” (ข)"
+      },
+      {
+        orig: 42,
+        cat: "ภาษาไทย • ส่วนประกอบของประโยค",
+        text: "ข้อใดไม่ใช่ประโยค",
+        choices: [
+          "กล้วยเจริญเติบโตได้ดีในสภาพอากาศร้อนชื้น",
+          "มหกรรมกีฬาซีเกมส์ ครั้งที่ 33 จัดขึ้นในปี 2025",
+          "อากาศในฤดูหนาวค่อนข้างแห้งกว่าฤดูอื่นจึงทำให้เกิดเพลิงไหม้ได้ง่าย",
+          "โรงภาพยนตร์หลายแห่งในกรุงเทพมหานครและจังหวัดท่องเที่ยวในภูมิภาคต่าง ๆ"
+        ],
+        answer: 3,
+        explanationHtml: "ข้อ 4 มีเฉพาะภาคประธานและส่วนขยาย ไม่มีคำกริยา/ภาคแสดง จึงเป็นเพียงกลุ่มคำ (วลี)"
+      },
+      {
+        orig: 43,
+        cat: "ภาษาไทย • ชนิดของคำ",
+        text: "คำว่า “ที่” ในข้อใดต่างจากข้ออื่น",
+        choices: [
+          "ข้อสอบที่ง่ายเกินไปมักวัดความรู้ไม่ได้",
+          "เราไม่ควรต่อว่าคนที่ไม่เกี่ยวข้องกับเรื่องนี้",
+          "ที่แห่งนี้เป็นสถานศึกษาแห่งความรักและความทรงจำ",
+          "พ่อของฉันเป็นคนกินยากจะกินแต่อาหารที่แม่เป็นคนปรุงเท่านั้น"
+        ],
+        answer: 2,
+        explanationHtml: "คำว่า “ที่” ในข้อ 3 เป็นคำนาม (หมายถึงสถานที่) ส่วนข้อ 1, 2 และ 4 เป็นประพันธสรรพนามใช้เชื่อมประโยคขยายคำนามข้างหน้า"
+      },
+      {
+        orig: 44,
+        cat: "ภาษาไทย • คำราชาศัพท์",
+        text: "ข้อใดใช้คำราชาศัพท์ไม่ถูกต้อง",
+        choices: [
+          "สมเด็จพระนางเจ้าฯ พระบรมราชินี เสด็จพระราชดำเนินไปยังท่าเรือ Ocean Marina Yacht Club",
+          "สมเด็จพระเจ้าลูกเธอ เจ้าฟ้าสิริวัณณวรี นารีรัตนราชกัญญา ทรงเป็นประธานกิจกรรมเสวนา Mini Symposium",
+          "สมเด็จพระอริยวงศาคตญาณ สมเด็จพระสังฆราช สกลมหาสังฆปริณายก ประทานไฟพระฤกษ์และน้ำพระพุทธมนต์ สำหรับเชิญไปในพิธีสวดมนต์ และปฏิบัติธรรมข้ามปี",
+          "สมเด็จพระนางเจ้าสิริกิติ์ พระบรมราชินีนาถ พระบรมราชชนนีพันปีหลวง สิ้นพระชนม์เมื่อวันที่ 24 ตุลาคม พ.ศ. 2568 สิริพระชนมพรรษา 93 ปี"
+        ],
+        answer: 3,
+        explanationHtml: "สำหรับสมเด็จพระบรมราชินีนาถ พระบรมราชชนนีพันปีหลวง ต้องใช้คำว่า “สวรรคต” ไม่ใช่ “สิ้นพระชนม์”"
+      },
+      {
+        orig: 45,
+        cat: "ภาษาไทย • ความหมายของคำ",
+        text: "ข้อใดใช้คำผิดความหมาย",
+        choices: [
+          "ใบพลูรอผลสอบอย่างกระวนกระวายใจ",
+          "ใบบัวชอบพกของกระจุบกระจิบติดกระเป๋า",
+          "ใบเฟิร์นรื้อของจนกระจุยกระจายไปทั่วห้อง",
+          "ใบข้าวกระเง้ากระงอดเมื่อเพื่อนไม่ชวนไปเที่ยว"
+        ],
+        answer: 1,
+        explanationHtml: "คำที่ถูกต้องสำหรับสิ่งของชิ้นเล็ก ๆ หลายอย่างคือ “กระจุกกระจิก” (กระจุบกระจิบ ใช้ผิดคำและผิดความหมาย)"
+      },
+      {
+        orig: 46,
+        cat: "ภาษาไทย • สัมผัสใน",
+        text: "คำประพันธ์ในข้อใดมีสัมผัสสระและสัมผัสพยัญชนะอยู่ในวรรคเดียวกัน",
+        choices: [
+          "สอดใส่ฉลององค์ทรงประพาส          พื้นตาดฉลุเครือแย่ง",
+          "พาหุรัดทองกรมังกรพด               สลับด้วยมรกตมุกดาคั่น",
+          "พระลักษมณ์ทรงผ้าก้านกระหนกลอย     ชายไหวช่อซ้อยชายแครง",
+          "ทับทรวงประดับเพชรแดง              ตาบทิศลายแทงสังวาลวัลย์"
+        ],
+        answer: 0,
+        explanationHtml: "ในวรรคหน้า “สอดใส่ฉลององค์ทรงประพาส” มีทั้งสัมผัสพยัญชนะ (“สอด - ใส่” อักษร ส) และสัมผัสสระ (“องค์ - ทรง” สระโอะ+ง) อยู่ในวรรคเดียวกัน"
+      },
+      {
+        orig: 47,
+        cat: "ภาษาไทย • ภาพพจน์อุปมา",
+        text: "ข้อใดไม่ใช้ภาพพจน์อุปมา",
+        choices: [
+          "ฟังนางบอกแจ้งทุกประการ             ยินดีปานได้ฟากฟ้า",
+          "เจ้าว่าเหมือนไม่รักพงศ์               พี่จะส่งสีดากระไรได้",
+          "ข้ากับท้าวพญาพานรินทร์             แสนโศกเพียงสิ้นสังขาร",
+          "สามทีสนั่นดั่งฟ้าฟาด                 ปัถพีกัมปนาทหวาดไหว"
+        ],
+        answer: 1,
+        explanationHtml: "ข้อ 1 (ปาน), ข้อ 3 (เพียง) และข้อ 4 (ดั่ง) เปรียบเทียบสิ่งหนึ่งกับอีกสิ่งหนึ่งแบบอุปมา ส่วนข้อ 2 “เจ้าว่าเหมือนไม่รักพงศ์” เป็นการกล่าวเชิงคาดคะเนความหมาย (“ดูเหมือนว่า”) ไม่ได้เปรียบเทียบสิ่งของต่างชนิดกันแบบอุปมา"
+      },
+      {
+        orig: 48,
+        cat: "ภาษาไทย • การตีความคำสอน",
+        text: "คำสอนข้อใดแตกต่างไปจากข้ออื่น",
+        choices: [
+          "ประการหนึ่งซึ่งจะเดินดำเนินนาด      ค่อยเยื้องยาตรยกย่างไปกลางสนาม",
+          "อย่าไกวแขนสุดแขนเขาห้ามปราม      เสงี่ยมงามสงวนไว้แต่ในที",
+          "อย่าเดินกรายย้ายอกยกผ้าห่ม          อย่าเสยผมกลางทางหว่างวิถี",
+          "อย่าพูดเพ้อเจ้อไปไม่สู้ดี               เหย้าเรือนมีกลับมาจึงหารือ"
+        ],
+        answer: 3,
+        explanationHtml: "ข้อ 1, 2 และ 3 สอนเรื่องมารยาทกิริยาในการเดิน ส่วนข้อ 4 สอนเรื่องมารยาทในการพูดจา"
+      },
+      {
+        orig: 49,
+        cat: "ภาษาไทย • วิเคราะห์ค่าวรรณคดีและสังคม",
+        text: "“ถึงแขวงนนท์ชลมารคตลาดขวัญ        มีพ่วงแพแพรพรันเขาค้าขาย\nทั้งของสวนล้วนแต่เรือเรียงราย        พวกหญิงชายชุมกันทุกวันคืน”\nคำประพันธ์ข้างต้นไม่สะท้อนสภาพสังคมแบบใด",
+        choices: [
+          "ผู้คนมักใช้เรือเป็นยานพาหนะ",
+          "มีการค้าขายสินค้าหลายประเภท",
+          "นิยมจัดมหรสพกันจนเป็นเรื่องปกติ",
+          "เกษตรกรนำผลิตผลมาขายด้วยตนเอง"
+        ],
+        answer: 2,
+        explanationHtml: "คำประพันธ์กล่าวถึงการเดินทางค้าขายทางน้ำ (ชลมารค พ่วงแพ เรือเรียงราย) สินค้าแพรพรันและของสวน ไม่ได้กล่าวถึงการจัดมหรสพ"
+      },
+      {
+        orig: 50,
+        cat: "ภาษาไทย • รสวรรณคดี",
+        text: "“สักวาต้นกล้าเพิ่งเติบใหญ่             มีเพียงใบยอดน้อยคอยรับแสง\nพึงรักษาปัดป้องผองแมลง              คอยหยาดน้ำที่แบ่งจนเต็มวัย\nอีกเกสรกิ่งก้านโบกสะบัด              ลมพานพัดกลิ่นหอมชวนหลงใหล\nอีกไม่นานออกดอกช่องามในไพร         เติบโตเป็นต้นใหญ่แข็งแรงเอย”\nบทประพันธ์ข้างต้นเป็นรสวรรณคดีประเภทใด",
+        choices: ["เสาวรจนี", "นารีปราโมทย์", "พิโรธวาทัง", "สัลลาปังคพิสัย"],
+        answer: 0,
+        explanationHtml: "เสาวรจนี คือบทชมความงาม (ในที่นี้ชมความงามและการเติบโตของต้นไม้ ดอกไม้ และธรรมชาติ)"
+      },
+
+      // ===================== วิชาสังคมศึกษาฯ (ข้อ 51–75) =====================
+      {
+        orig: 51,
+        cat: "สังคมศึกษา • วันสำคัญทางพระพุทธศาสนา",
+        text: "กำหนดข้อความ ก. - ง.\nก. พระพุทธเจ้าทรงแสดงธรรมปฐมเทศนา\nข. เกิดเหตุการณ์ “มหาจาตุรงคสันนิบาต”\nค. องค์การยูเนสโกประกาศให้เป็นวันสำคัญของโลก\nง. วันคล้ายวันถวายพระเพลิงพระพุทธสรีระของสมเด็จพระสัมมาสัมพุทธเจ้า\nข้อใดไม่เกี่ยวข้องกับวันมาฆบูชา",
+        choices: [
+          "ข้อ ก ข้อ ค และข้อ ง",
+          "ข้อ ข ข้อ ค และข้อ ง",
+          "ข้อ ก ข้อ ข และข้อ ง",
+          "ข้อ ก ข้อ ข และข้อ ค"
+        ],
+        answer: 0,
+        explanationHtml: "วันมาฆบูชาเกี่ยวข้องกับ “มหาจาตุรงคสันนิบาต” (ข้อ ข) เท่านั้น | ส่วน ก = วันอาสาฬหบูชา, ค = วันวิสาขบูชา, ง = วันอัฏฐมีบูชา"
+      },
+      {
+        orig: 52,
+        cat: "สังคมศึกษา • หลักธรรมทางพระพุทธศาสนา",
+        text: "“มินนี่ เข้าร่วมการประกวดร้องเพลงจนได้รับเงินรางวัล เมื่อมีรุ่นน้องในโรงเรียนสนใจเข้าร่วมการประกวดร้องเพลง เพราะต้องการเงินรางวัลมาเป็นทุนการศึกษา มินนี่จึงแนะนำช่องทางการสมัครและช่วยสอนวิธีการร้องเพลงให้รุ่นน้องด้วยความเต็มใจ” จากข้อความดังกล่าวมินนี่ปฏิบัติตนสอดคล้องกับหลักธรรมใดของพระพุทธศาสนา",
+        choices: ["ทิศ 6", "พรหมวิหาร 4", "อิทธิบาท 4", "ฆราวาสธรรม 4"],
+        answer: 1,
+        explanationHtml: "ความปรารถนาดีอยากช่วยเหลือและสนับสนุนรุ่นน้องด้วยความเต็มใจ สอดคล้องกับหลักพรหมวิหาร 4 (เมตตา กรุณา มุทิตา อุเบกขา)"
+      },
+      {
+        orig: 53,
+        cat: "สังคมศึกษา • ศาสนพิธี",
+        text: "บุคคลในข้อใดปฏิบัติตนในศาสนพิธีของพระพุทธศาสนาได้ถูกต้อง",
+        choices: [
+          "มีน นำดอกไม้ธูปเทียนไปเวียนเทียนในวันออกพรรษา",
+          "มิ้น ชวนเพื่อน ๆ ไปวัดใกล้บ้านเพื่อเข้าร่วมพิธีปวารณา",
+          "มายด์ ตั้งภาชนะสำหรับทำน้ำมนต์ในงานทำบุญอัฏฐิให้ญาติ",
+          "หมวย ไปเวียนเทียนที่วัดในวันมาฆบูชาโดยมีการเดินเวียนไปทางขวา"
+        ],
+        answer: 3,
+        explanationHtml: "การเวียนเทียนวันมาฆบูชาต้องเดินเวียนประทักษิณ (เวียนขวา) 3 รอบ | ข้อ 1 วันออกพรรษาไม่เวียนเทียน, ข้อ 2 พิธีปวารณาเป็นสังฆกรรมของพระสงฆ์, ข้อ 3 งานทำบุญอัฏฐิเป็นงานอวมงคลไม่ทำน้ำมนต์"
+      },
+      {
+        orig: 54,
+        cat: "สังคมศึกษา • ศาสนาคริสต์",
+        text: "ข้อใดกล่าวถูกต้องเกี่ยวกับพิธีกรรมของศาสนาคริสต์",
+        choices: [
+          "พิธีมิสซา : การล้างบาปที่ติดตัวมาแต่กำเนิด กระทำครั้งเดียวในชีวิต",
+          "ศีลล้างบาป : การสารภาพความผิดด้วยความจริงใจต่อหน้าบาทหลวง",
+          "ศีลมหาสนิท : การเป็นอันหนึ่งอันเดียวกับพระเจ้า ประกอบพิธีในโบสถ์ทุกวันเสาร์",
+          "ศีลอภัยบาป : การคุกเข่าสารภาพบาปต่อหน้าบาทหลวง มีการรับรองว่าจะไม่ทำอีก"
+        ],
+        answer: 3,
+        explanationHtml: "ศีลอภัยบาปคือการสารภาพบาปต่อหน้าบาทหลวงและตั้งใจว่าจะไม่กระทำอีก (ข้อ 1 สลับกับศีลล้างบาป, ข้อ 2 สลับกับศีลอภัยบาป, ข้อ 3 มิสซาคาทอลิกวันอาทิตย์)"
+      },
+      {
+        orig: 55,
+        cat: "สังคมศึกษา • ศาสนาอิสลาม",
+        text: "กำหนดข้อความ ก. - ง.\nก. เมื่อมีความพร้อมทั้งกายใจ ทุกคนต้องไปประกอบพิธีฮัจญ์\nข. การซะกาตเป็นหัวใจสำคัญที่สุดในหลักปฏิบัติ 5 ของศาสนา\nค. ศรัทธาในกฎสภาวการณ์เป็นการศรัทธาในลิขิตของพระเจ้า\nง. ในวันศุกร์ชาวมุสลิมมักจะไปรวมตัวกันที่มัสยิดเพื่อละหมาด\nข้อความใดกล่าวไม่ถูกต้องเกี่ยวกับศาสนาอิสลาม",
+        choices: [
+          "ข้อ ก และข้อ ค",
+          "ข้อ ข และข้อ ค",
+          "ข้อ ก และข้อ ข",
+          "ข้อ ค และข้อ ง"
+        ],
+        answer: 2,
+        explanationHtml: "ข้อ ก ไม่ครบถ้วนเพราะพิธีฮัจญ์ต้องพร้อมทั้งกาย ใจ กำลังทรัพย์ และความปลอดภัยในการเดินทาง | ข้อ ข ผิดเพราะหัวใจสำคัญที่สุดของหลักปฏิบัติ 5 คือการปฏิญาณตน (ชะฮาดะฮ์)"
+      },
+      {
+        orig: 56,
+        cat: "สังคมศึกษา • กฎหมายทะเบียนราษฎร",
+        text: "ใช้ข้อความต่อไปนี้เพื่อตอบคำถาม\nข้อความที่ 1 มีคนเกิดในบ้าน นางสาวสะดิ้งซึ่งเป็นเจ้าบ้านไปแจ้งต่อนายทะเบียนท้องที่หลังมีคนเกิดผ่านมาแล้ว 14 วัน\nข้อความที่ 2 นายสะดุ้งพบคนตายในบ้านของตน อีก 2 วันต่อมานายสะดุ้งจึงไปแจ้งต่อนายทะเบียนท้องที่ที่มีคนตาย\nข้อความที่ 3 นางจันทร์บุญย้ายเข้าบ้านของนายบุญจันทร์ นายบุญจันทร์ไปแจ้งต่อนายทะเบียนที่เจ้าบ้านอยู่ หลังนางจันทร์บุญย้ายเข้ามาแล้ว 8 วัน\nข้อความที่ 4 นายกอบชัยย้ายออกจากบ้านของนายกอบโชค นายกอบโชคไม่ได้ไปแจ้งย้ายออกต่อนายทะเบียน กระทั่งผ่านไป 16 วัน นายกอบโชคจึงไปแจ้งย้ายออกต่อนายทะเบียนผู้รับแจ้ง\nจากข้อความข้างต้นการกระทำของบุคคลในข้อใด ปฏิบัติไม่ถูกต้องตามกฎหมายเกี่ยวกับทะเบียนราษฎรทั้งหมด",
+        choices: [
+          "นางสาวสะดิ้งกับนายสะดุ้ง",
+          "นายกอบโชคกับนายสะดุ้ง",
+          "นายบุญจันทร์กับนายกอบโชค",
+          "นางสาวสะดิ้งกับนายบุญจันทร์"
+        ],
+        answer: 1,
+        explanationHtml: "ตามกฎหมายทะเบียนราษฎร: แจ้งเกิด/ย้ายเข้า/ย้ายออก ภายใน 15 วัน และแจ้งตายภายใน 24 ชั่วโมง → สะดิ้ง (14 วัน) และบุญจันทร์ (8 วัน) ถูกต้อง | สะดุ้ง (2 วัน เกิน 24 ชม.) และกอบโชค (16 วัน เกิน 15 วัน) ปฏิบัติไม่ถูกต้อง"
+      },
+      {
+        orig: 57,
+        cat: "สังคมศึกษา • กฎหมายท้องถิ่น",
+        text: "กฎหมายในข้อใดเป็นกฎหมายที่เกี่ยวข้องกับท้องถิ่นหรือจัดทำโดยองค์กรปกครองส่วนท้องถิ่นทั้งหมด",
+        choices: [
+          "ข้อบัญญัติจังหวัดเชียงใหม่กับข้อบัญญัติอำเภอเมืองสมุทรปราการ",
+          "ข้อบัญญัติอำเภอเมืองสมุทรปราการกับเทศบัญญัติเทศบาลนครหาดใหญ่",
+          "ข้อบัญญัติองค์การบริหารส่วนจังหวัดนนทบุรีกับข้อบัญญัติจังหวัดเชียงใหม่",
+          "ข้อบัญญัติองค์การบริหารส่วนจังหวัดนนทบุรีกับข้อบัญญัติองค์การบริหารส่วนตำบลศรีมหาโพธิ"
+        ],
+        answer: 3,
+        explanationHtml: "องค์การบริหารส่วนจังหวัด (อบจ.) และองค์การบริหารส่วนตำบล (อบต.) เป็นองค์กรปกครองส่วนท้องถิ่น ส่วน “อำเภอ” และ “จังหวัด” ไม่ใช่ อปท."
+      },
+      {
+        orig: 58,
+        cat: "สังคมศึกษา • วัฒนธรรมไทย",
+        text: "วิธีการใดที่เป็นวิธีการรักษา ส่งเสริมวัฒนธรรมไทยได้ยั่งยืนที่สุด",
+        choices: [
+          "การศึกษา ค้นคว้า หาความรู้เกี่ยวกับวัฒนธรรมไทยเพื่อนำมาประยุกต์ใช้ในชีวิตประจำวัน",
+          "การจัดมหกรรมนิทรรศการมหัศจรรย์วัฒนธรรมไทยในท้องถิ่นต่างๆ ของสังคมไทย รณรงค์ ประชาสัมพันธ์วัฒนธรรมไทยตามชุมชนต่างๆ ทั่วประเทศ",
+          "การจัดเทศกาลวัฒนธรรมไทยตามจังหวัดต่างๆ การนำวัฒนธรรมไทยไปเผยแพร่ในโรงเรียนและมหาวิทยาลัยทั่วประเทศ และนำวัฒนธรรมไทยไปเผยแพร่ในต่างประเทศ",
+          "การสร้างความรู้ ความเข้าใจ และความตระหนักในความสำคัญของวัฒนธรรมไทยให้กับประชาชนผ่านสื่อช่องทางต่างๆ เช่น โทรศัพท์ โทรทัศน์ วิทยุ วารสาร สื่อโฆษณา กลางแจ้งขนาดใหญ่ สื่อโฆษณาตามระบบขนส่งสาธารณะ"
+        ],
+        answer: 0,
+        explanationHtml: "การเข้าใจและนำวัฒนธรรมไทยมาประยุกต์ปฏิบัติจริงในชีวิตประจำวัน จะทำให้วัฒนธรรมคงอยู่และสืบสานได้อย่างยั่งยืนที่สุด"
+      },
+      {
+        orig: 59,
+        cat: "สังคมศึกษา • พลเมืองดี",
+        text: "บุคคลในข้อใดที่มีลักษณะการเป็นสมาชิกที่ดีของสังคมมากที่สุด",
+        choices: [
+          "นางสาววรรณา ชอบแบ่งปันความรู้สึกของตนเองร่วมกับคนอื่นๆ ในชุมชน",
+          "นายวัลลภ ให้ความร่วมมือในการพัฒนาชุมชนเพื่อความเจริญก้าวหน้าของสังคม",
+          "นางสาววรรลดา เป็นคนที่มีค่านิยมที่ดีงาม และมีความเชื่อมั่นในคุณค่าของตนเอง",
+          "นางวันดี เมื่อทำงานร่วมกับผู้อื่นจะเปิดโอกาสให้เพื่อนร่วมงานได้แสดงความคิดเห็นอย่างเสรี"
+        ],
+        answer: 1,
+        explanationHtml: "การมีส่วนร่วมและให้ความร่วมมือในการพัฒนาชุมชนเพื่อประโยชน์ส่วนรวม แสดงถึงบทบาทสมาชิกที่ดีของสังคมชัดเจนที่สุด"
+      },
+      {
+        orig: 60,
+        cat: "สังคมศึกษา • สถานภาพและบทบาทหน้าที่",
+        text: "ใช้ข้อความต่อไปนี้เพื่อตอบคำถาม\nข้อความที่ 1 ดวงเด่นเป็น ส.ส. เสนอกฎหมายเกี่ยวกับพลวัตและความหลากหลายของสภาพแวดล้อมทางสังคม เพื่อให้รัฐสภาพิจารณาและบังคับใช้เป็นกฎหมายต่อไป\nข้อความที่ 2 ดวงใจกับดวงดาวเป็นพี่น้องฝาแฝดกัน ช่วงที่ผ่านมาดวงใจไม่ค่อยสบายจึงไม่ได้อ่านหนังสือเตรียมตัวสอบ ดวงดาวสงสารพี่สาว จึงให้ดวงใจลอกข้อสอบจากตน\nข้อความที่ 3 ดวงเดชเป็นอาสาหน่วยกู้ภัย เข้าไปช่วยเหลือผู้ประสบภัยที่ติดอยู่บนบ้านเนื่องจากน้ำป่าไหลหลากทำให้น้ำท่วมฉับพลัน ตอนออกมาดวงเดชได้นำสร้อยคอทองคำของผู้ประสบภัยมาด้วย\nข้อความที่ 4 ดวงพรเป็นตำรวจ ได้เข้าจับกุมนักเล่นการพนัน ซึ่งมีดวงศรีภรรยาของตนรวมอยู่ด้วย ถ้าดวงศรีถูกดำเนินคดี ดวงพรเป็นห่วงลูกที่จะถูกเพื่อนที่โรงเรียนล้อเลียน ดวงพรจึงใช้ช่วงจังหวะชุลมุนช่วยให้ดวงศรีหนีไป\nข้อความที่ 5 ดวงจันทร์เป็นผู้ประกาศข่าว นำเสนอข่าวเหตุการณ์ตึกถล่ม โดยดวงจันทร์ได้เปิดเผยสาเหตุของตึกถล่ม เกิดจากการคอร์รัปชันของหน่วยงานภาครัฐ เช่น การคัดเลือกผู้รับเหมา คุณภาพและมาตรฐานของวัสดุก่อสร้าง\nจากข้อความข้างต้นสถานภาพและบทบาท หน้าที่ของบุคคลในข้อใดไม่สัมพันธ์กันทั้งหมด",
+        choices: [
+          "ดวงเด่นกับดวงใจ",
+          "ดวงดาวกับดวงพร",
+          "ดวงพรกับดวงศรี",
+          "ดวงจันทร์กับดวงเดช"
+        ],
+        answer: 1,
+        explanationHtml: "ดวงเด่น (ส.ส. เสนอกฎหมาย) และดวงจันทร์ (ผู้ประกาศข่าวรายงานข้อเท็จจริง) ทำหน้าที่ถูกต้อง | ดวงดาวให้พี่ลอกข้อสอบ (ผิดบทบาทนักเรียน) และดวงพรเป็นตำรวจกลับช่วยภรรยาหนี (ผิดบทบาทตำรวจ) จึงไม่สัมพันธ์กันทั้งคู่"
+      },
+      {
+        orig: 61,
+        cat: "สังคมศึกษา • หน้าที่ของเงิน",
+        text: "ข้อใดกล่าวไม่ถูกต้องเกี่ยวกับหน้าที่ของเงินในระบบเศรษฐกิจ\nก. เป็นมาตรฐานในการชำระหนี้ภายหน้า\nข. เป็นมาตรฐานในการวัดคุณประโยชน์ของสิ่งต่างๆ\nค. เป็นสื่อกลางในการแลกเปลี่ยนระหว่างผู้ซื้อและผู้ขาย\nง. เป็นเครื่องรักษาอำนาจของมนุษย์ตามหลักเศรษฐศาสตร์",
+        choices: [
+          "ข้อ ก. และ ข.",
+          "ข้อ ค. และ ง.",
+          "ข้อ ก. และ ค.",
+          "ข้อ ข. และ ง."
+        ],
+        answer: 3,
+        explanationHtml: "หน้าที่หลักของเงิน 4 ประการคือ สื่อกลางในการแลกเปลี่ยน (ค) เครื่องวัดมูลค่า (ไม่ใช่คุณประโยชน์) เครื่องรักษามูลค่า (ไม่ใช่รักษาอำนาจ) และมาตรฐานชำระหนี้ภายหน้า (ก) ดังนั้น ข และ ง ไม่ถูกต้อง"
+      },
+      {
+        orig: 62,
+        cat: "สังคมศึกษา • การคุ้มครองผู้บริโภค",
+        text: "“ณภัทรเลือกซื้อสินค้าออนไลน์ เพื่อนำมาจับสลากของขวัญปีใหม่ที่โรงเรียน แต่เมื่อณภัทรเจอสินค้าที่สนใจ ร้านค้ากลับไม่แจ้งราคาของสินค้าไว้ในโพสต์ ณภัทรจึงต้องสอบถามราคาจากทางร้าน” จากข้อความข้างต้น เมื่อผู้บริโภคพบร้านค้าออนไลน์ที่ไม่เปิดเผยราคาของสินค้า หรือบริการ ผู้บริโภคสามารถร้องเรียนปัญหาที่เกิดขึ้นกับหน่วยงานใดต่อไปนี้",
+        choices: [
+          "กรมสรรพากร (สายด่วน 1161)",
+          "กรมสรรพสามิต (สายด่วน 1713)",
+          "กรมการค้าภายใน (สายด่วน 1569)",
+          "สำนักงานคณะกรรมการอาหารและยา (สายด่วน 1556)"
+        ],
+        answer: 2,
+        explanationHtml: "ร้านค้าที่ไม่ปิดป้ายแสดงราคาสินค้าหรือบริการ สามารถร้องเรียนได้ที่กรมการค้าภายใน กระทรวงพาณิชย์ สายด่วน 1569"
+      },
+      {
+        orig: 63,
+        cat: "สังคมศึกษา • สิทธิผู้บริโภค",
+        text: "“ลูกชิ้นปู แต่มีเนื้อปลา ทำผู้บริโภคแพ้อาหาร มีเจตนาปลอมปน ผิดกฎหมาย!”\nคำที่ขีดเส้นใต้เป็นการกระทำละเมิดสิทธิผู้บริโภคในข้อใด",
+        choices: [
+          "สิทธิที่จะได้รับความเป็นธรรมในการทำสัญญา",
+          "สิทธิที่จะมีอิสระในการเลือกหาสินค้าหรือบริการ",
+          "สิทธิที่จะได้รับความปลอดภัยจากการใช้สินค้าหรือบริการ",
+          "สิทธิที่จะได้รับข่าวสารรวมทั้งคำพรรณนาคุณภาพที่ถูกต้องและเพียงพอเกี่ยวกับสินค้าหรือบริการ"
+        ],
+        answer: 2,
+        explanationHtml: "ข้อความ “ทำผู้บริโภคแพ้อาหาร” เป็นการละเมิดสิทธิที่จะได้รับความปลอดภัยจากการใช้สินค้าหรือบริการ"
+      },
+      {
+        orig: 64,
+        cat: "สังคมศึกษา • ปัจจัยการผลิต",
+        text: "ข้อใดกล่าวไม่ถูกต้องเกี่ยวกับ ปัจจัยการผลิต",
+        choices: [
+          "แรงงาน คือ กำลังกายและกำลังสมองของคนทำงาน ผลตอบแทน เรียกว่า ค่าจ้าง",
+          "ที่ดิน คือ พื้นที่ที่ใช้ผลิตสินค้า หรือบริการ ทั้งบนดินและใต้ดิน ผลตอบแทน เรียกว่า ค่าเช่า",
+          "ทุน คือ อุปกรณ์ อาคาร เครื่องมือและเงินที่ใช้ในการผลิตสินค้า หรือบริการ ผลตอบแทน เรียกว่า ดอกเบี้ย",
+          "ผู้ประกอบการ คือ เจ้าของกิจการ ผู้รวบรวมปัจจัยการผลิตต่างๆ มาผลิตเป็นสินค้า หรือบริการ ผลตอบแทน เรียกว่า กำไร"
+        ],
+        answer: 2,
+        explanationHtml: "ในทางเศรษฐศาสตร์ “เงิน” ไม่ถือเป็นทุนที่เป็นปัจจัยการผลิต (ทุนหมายถึงสินค้าทุนที่มนุษย์สร้างขึ้นเพื่อใช้ในการผลิต เช่น เครื่องจักร อาคาร อุปกรณ์)"
+      },
+      {
+        orig: 65,
+        cat: "สังคมศึกษา • สกุลเงินอาเซียน",
+        text: "“ลลิตาเป็นนักท่องเที่ยวที่มีเป้าหมายจะเที่ยวรอบโลก ซึ่งในช่วงปิดเทอมที่จะถึงนี้ ลลิตามีกำหนดการจะเดินทางท่องเที่ยวในภูมิภาคเอเชียตะวันออกเฉียงใต้หลายประเทศ ได้แก่ เมียนมา มาเลเซีย ลาว เวียดนามและอินโดนีเซีย” จากข้อความข้างต้น ลลิตาต้องแลกเงินสกุลใดบ้าง เพื่อนำไปใช้จ่ายในประเทศที่กำหนด",
+        choices: [
+          "เรียล จัต ดอง หยวน กีบ",
+          "จัต ริงกิต กีบ ดอง รูเปีย",
+          "รูเปีย ยูโร หยวน เรียล กีบ",
+          "ริงกิต เรียล กีบ ปอนด์ จัต"
+        ],
+        answer: 1,
+        explanationHtml: "เมียนมา = จัต, มาเลเซีย = ริงกิต, ลาว = กีบ, เวียดนาม = ดอง, อินโดนีเซีย = รูเปียห์"
+      },
+      {
+        orig: 66,
+        cat: "สังคมศึกษา • อาณาจักรโบราณ",
+        text: "อาณาจักรโบราณข้อใดไม่สัมพันธ์กัน",
+        choices: [
+          "อาณาจักรล้านนา - พระยามังราย, อาณาจักรตามพรลิงค์ - นครศรีธรรมราช",
+          "อาณาจักรโคตรบูรณ์ - ฤาษีวาสุเทพ, อาณาจักรทวารวดี - พระปรางค์สามยอด",
+          "อาณาจักรหริภุญชัย - ตำนานจามเทวีวงศ์, อาณาจักรโยนกเชียงแสน - เชียงราย",
+          "อาณาจักรละโว้ – แม่น้ำป่าสัก แม่น้ำลพบุรี, อาณาจักรล้านนา - นพบุรีศรีนครพิงค์"
+        ],
+        answer: 1,
+        explanationHtml: "ฤาษีวาสุเทพเกี่ยวข้องกับอาณาจักรหริภุญชัย (ลำพูน) ส่วนพระปรางค์สามยอดเป็นศิลปะลพบุรี/ขอม ไม่ใช่อาณาจักรทวารวดี"
+      },
+      {
+        orig: 67,
+        cat: "สังคมศึกษา • ประวัติศาสตร์สุโขทัย",
+        text: "ข้อใดกล่าวถูกต้องเกี่ยวกับเหตุการณ์ ก่อนการสถาปนาอาณาจักรสุโขทัยเป็นราชธานี",
+        choices: [
+          "พ่อขุนศรีนาวนำถมปกครองเมืองสุโขทัยและเมืองศรีสัชนาลัย",
+          "พ่อขุนบางกลางหาวปกครองเมืองสุโขทัยและเมืองศรีสัชนาลัย",
+          "พ่อขุนผาเมืองและพ่อขุนบางกลางหาวขับไล่ชาวมอญออกจากเมืองสุโขทัย",
+          "พ่อขุนผาเมืองขึ้นปกครองเมืองสุโขทัยและเมืองศรีสัชนาลัยต่อจากพระราชบิดา"
+        ],
+        answer: 0,
+        explanationHtml: "ตามหลักศิลาจารึกวัดศรีชุม พ่อขุนศรีนาวนำถมเป็นผู้ปกครองเมืองสุโขทัยและเมืองศรีสัชนาลัยก่อนขอมสบาดโขลญลำพงจะเข้ายึดครอง"
+      },
+      {
+        orig: 68,
+        cat: "สังคมศึกษา • ลำดับเหตุการณ์ประวัติศาสตร์",
+        text: "ใช้ข้อความเหตุการณ์ต่อไปนี้เพื่อตอบคำถาม\nเหตุการณ์ที่ 1 เมื่อปี ม.ศ.1607 รัชสมัยพระบาทสมเด็จพระพุทธยอดฟ้าจุฬาโลกมหาราช เกิดสงครามเก้าทัพระหว่างสยามกับพม่า โดยกองทัพพระเจ้าปะดุง กษัตริย์พม่า จัดแบ่งกำลังทหารออกเป็น 9 ทัพ มีกำลังพลประมาณ 144,000 คน มารุกรานสยาม เพื่อหวังพิชิตสยามให้จงได้ โดยมีเป้าหมายหลักคือกรุงเทพมหานคร\nเหตุการณ์ที่ 2 เมื่อปี ร.ศ. 112 ฝรั่งเศสใช้กำลังเรือรบตีฝ่าป้อมและเรือรบที่ปากน้ำเจ้าพระยา ต่อมาได้ประกาศปิดอ่าวไทยและยื่นข้อเรียกร้องจากไทย ทำให้ไทยยอมเสียดินแดนฝั่งซ้ายแม่น้ำโขงและเสียค่าปรับถึง 3 ล้านฟรังก์ หรือประมาณ 1,605,000 บาท\nเหตุการณ์ที่ 3 เมื่อปี ค.ศ.1855 รัชสมัยพระบาทสมเด็จพระจอมเกล้าเจ้าอยู่หัว มีการทำสนธิสัญญาเบาว์ริงกับอังกฤษ ซึ่งมีความสำคัญต่อไทยมาก เพราะเป็นการเปิดกว้างประเทศไทย ทำให้ไทยเข้าสู่สังคมนานาชาติ เริ่มมีการปรับปรุงประเทศให้เป็นแบบสากลและมีการเจริญสัมพันธไมตรีกับประเทศต่างๆ\nเหตุการณ์ที่ 4 สงครามโลกครั้งที่ 1 (ระหว่างปีพ.ศ.2457-พ.ศ.2461) ประเทศไทยเข้าร่วมกับฝ่ายสัมพันธมิตรในระยะหลัง ๆ ของสงคราม โดยส่งทหารไปร่วมรบในทวีปยุโรป แต่ยังไม่ทันได้ร่วมรบ สงครามโลกครั้งที่ 1 ก็สงบลง\nจากเหตุการณ์ข้างต้นให้เรียงลำดับเหตุการณ์ที่เกิดขึ้นก่อนไปเหตุการณ์ที่เกิดขึ้นภายหลัง",
+        choices: [
+          "เหตุการณ์ที่ 3 → เหตุการณ์ที่ 2 → เหตุการณ์ที่ 4 → เหตุการณ์ที่ 1",
+          "เหตุการณ์ที่ 1 → เหตุการณ์ที่ 3 → เหตุการณ์ที่ 2 → เหตุการณ์ที่ 4",
+          "เหตุการณ์ที่ 4 → เหตุการณ์ที่ 1 → เหตุการณ์ที่ 3 → เหตุการณ์ที่ 2",
+          "เหตุการณ์ที่ 2 → เหตุการณ์ที่ 4 → เหตุการณ์ที่ 1 → เหตุการณ์ที่ 3"
+        ],
+        answer: 1,
+        explanationHtml: "เหตุการณ์ที่ 1 (ร.1: สงครามเก้าทัพ พ.ศ. 2328) → 3 (ร.4: สนธิสัญญาเบาว์ริง พ.ศ. 2398) → 2 (ร.5: ร.ศ. 112 พ.ศ. 2436) → 4 (ร.6: สงครามโลกครั้งที่ 1 พ.ศ. 2457–2461)"
+      },
+      {
+        orig: 69,
+        cat: "สังคมศึกษา • อาณาจักรสุโขทัย",
+        text: "กำหนดข้อความ ก. - ง.\nก. ปฐมกษัตริย์คือพ่อขุนศรีอินทราทิตย์ เป็นต้นราชวงศ์พระร่วง\nข. ราชธานีแห่งแรกคือ เมืองสุโขทัย ราชธานีแห่งที่ 2 คือเมืองลพบุรี\nค. ไม่มีการเก็บภาษีจกอบหรือภาษีผ่านด่าน มีการทำการค้าแบบเสรี\nง. พระมหากษัตริย์นำการปกครองแบบธรรมราชามาใช้ในช่วงสุโขทัยตอนต้น\nข้อความใดกล่าวไม่ถูกต้องเกี่ยวกับอาณาจักรสุโขทัย",
+        choices: [
+          "ข้อ ก และข้อ ข",
+          "ข้อ ข และข้อ ค",
+          "ข้อ ข และข้อ ง",
+          "ข้อ ก และข้อ ค"
+        ],
+        answer: 2,
+        explanationHtml: "ข้อ ข ผิดเพราะเมืองลพบุรีไม่ใช่ราชธานีแห่งที่ 2 ของสุโขทัย | ข้อ ง ผิดเพราะการปกครองแบบธรรมราชาใช้ในช่วงสุโขทัยตอนปลาย (ตอนต้นใช้แบบพ่อปกครองลูก)"
+      },
+      {
+        orig: 70,
+        cat: "สังคมศึกษา • วิธีการทางประวัติศาสตร์",
+        text: "การกระทำของบุคคลในข้อใด เป็นการกระทำที่ถูกต้องตามขั้นตอนที่ 2 ของวิธีการทางประวัติศาสตร์",
+        choices: [
+          "ปราชญ์รวบรวมหลักฐานประเภทศิลาจารึกสำหรับศึกษาประวัติศาสตร์สุโขทัย",
+          "ชาญวิทย์ทำการประเมินความถูกต้องและความสำคัญของหนังสือชินกาลมาลีปกรณ์",
+          "กฤตินสนใจเรื่องราวของสภาพเศรษฐกิจสมัยสุโขทัย จึงเลือกประเด็นนี้เป็นหัวข้อที่จะศึกษา",
+          "ศักดินานำข้อมูลที่ได้จากศิลาจารึกสุโขทัยหลักที่ 1 มาวิเคราะห์ สังเคราะห์ และจัดหมวดหมู่"
+        ],
+        answer: 0,
+        explanationHtml: "ขั้นตอนที่ 2 ของวิธีการทางประวัติศาสตร์คือ “การรวบรวมหลักฐาน” (ข้อ 3 = ขั้นที่ 1, ข้อ 2 = ขั้นที่ 3, ข้อ 4 = ขั้นที่ 4)"
+      },
+      {
+        orig: 71,
+        cat: "สังคมศึกษา • ภูมิศาสตร์ประเทศไทย",
+        text: "ข้อใดกล่าวไม่ถูกต้องเกี่ยวกับภูมิศาสตร์ประเทศไทย",
+        choices: [
+          "เทือกเขาบรรทัด เป็นแนวพรมแดนธรรมชาติระหว่างประเทศไทยและประเทศลาว",
+          "ทิวเขาแดนลาว เป็นแนวพรมแดนธรรมชาติระหว่างประเทศไทยและประเทศเมียนมา",
+          "ดินในภาคตะวันออกเฉียงเหนือเป็นดินร่วนปนทราย ไม่อุ้มน้ำ บางพื้นที่มีปัญหาดินเค็ม ยากต่อการเพาะปลูก",
+          "ประเทศไทยพบลักษณะภูมิอากาศอยู่ 2 แบบ คือ ภูมิอากาศแบบมรสุมเขตร้อนและภูมิอากาศแบบร้อนชื้นสลับแล้ง"
+        ],
+        answer: 0,
+        explanationHtml: "เทือกเขาบรรทัดเป็นแนวพรมแดนธรรมชาติระหว่างประเทศไทยกับประเทศกัมพูชา ไม่ใช่ประเทศลาว"
+      },
+      {
+        orig: 72,
+        cat: "สังคมศึกษา • ลองจิจูดและเวลาโลก",
+        text: "ประเทศไทยตั้งอยู่ที่ลองจิจูดที่ 105 องศาตะวันออก ดังนั้นเวลามาตรฐานของไทยต่างจากเมืองกรีนิช ประเทศอังกฤษกี่ชั่วโมง",
+        choices: [
+          "เวลาต่างกัน 5 ชั่วโมง",
+          "เวลาต่างกัน 6 ชั่วโมง",
+          "เวลาต่างกัน 7 ชั่วโมง",
+          "เวลาต่างกัน 12 ชั่วโมง"
+        ],
+        answer: 2,
+        explanationHtml: "ทุก 15 องศาลองจิจูดเวลาต่างกัน 1 ชั่วโมง → 105 ÷ 15 = 7 ชั่วโมง (เวลาไทยเร็วกว่าเมืองกรีนิช 7 ชั่วโมง)"
+      },
+      {
+        orig: 73,
+        cat: "สังคมศึกษา • เครื่องมือทางภูมิศาสตร์",
+        text: "ระบบสารสนเทศภูมิศาสตร์ (GIS) เป็นเครื่องมือสำหรับการศึกษาทางภูมิศาสตร์ในลักษณะใด",
+        choices: [
+          "การถ่ายภาพทางอากาศของสิ่งต่างๆ บนพื้นผิวโลก",
+          "รวบรวมข้อมูลและจัดทำเป็นหนังสือสารานุกรมเล่มใหญ่",
+          "ส่งดาวเทียมขึ้นไปโคจรรอบโลกและถ่ายทอดสัญญาณลงมา",
+          "ป้อนโปรแกรมแสดงข้อมูลที่ต้องการผ่านเครื่องคอมพิวเตอร์"
+        ],
+        answer: 3,
+        explanationHtml: "GIS (Geographic Information System) เป็นระบบจัดการ วิเคราะห์ และแสดงผลข้อมูลเชิงพื้นที่ผ่านโปรแกรมคอมพิวเตอร์"
+      },
+      {
+        orig: 74,
+        cat: "สังคมศึกษา • ภัยธรรมชาติและโครงการฝนหลวง",
+        text: "\"ก่อกวน - เลี้ยงให้อ้วน - โจมตี\" จากข้อความดังกล่าว เป็นวิธีการแก้ไขปัญหาในข้อใด",
+        choices: ["น้ำท่วม", "ภัยแล้ง", "พายุถล่ม", "ดินเปรี้ยว"],
+        answer: 1,
+        explanationHtml: "เป็น 3 ขั้นตอนหลักของโครงการพระราชดำริฝนหลวง เพื่อบรรเทาและแก้ไขปัญหาภัยแล้ง"
+      },
+      {
+        orig: 75,
+        cat: "สังคมศึกษา • สิ่งแวดล้อมและการลดขยะ",
+        text: "“วิกฤตขยะพลาสติกกลายเป็นปัญหารุนแรงที่ทั่วโลกต่างให้ความสำคัญและต้องร่วมมือกันเร่งแก้ไข เพราะขยะพลาสติกได้สร้างปัญหาต่อสิ่งแวดล้อมและสัตว์น้ำ โดยเฉพาะขยะทะเล สำหรับประเทศไทย จากข้อมูลของ World population review ประเทศไทยถูกจัดอยู่ในลำดับที่ 9 ของประเทศที่มีขยะพลาสติกในทะเลมากที่สุดในโลกของปี 2567 ซึ่งสร้างขยะพลาสติกประมาณ 3.4 ล้านตันต่อปี” จากข้อมูลที่กล่าวมาข้างต้นแนวทางใดจะลดปริมาณขยะถุงพลาสติกไม่ให้เพิ่มจำนวนขึ้นได้ผลที่สุด",
+        choices: [
+          "พยายามนำถุงพลาสติกที่ใช้แล้วกลับมาใช้อีก",
+          "นำขยะถุงพลาสติกไปแปรรูปเป็นผลิตภัณฑ์ใหม่",
+          "เลือกใช้ถุงพลาสติกที่มีคุณสมบัติย่อยสลายเองได้",
+          "ปฏิเสธการใช้ถุงพลาสติกจากร้านค้าและใช้ถุงผ้าแทน"
+        ],
+        answer: 3,
+        explanationHtml: "การปฏิเสธไม่รับถุงพลาสติก (Refuse/Reduce) และใช้ถุงผ้าแทนเป็นการลดขยะตั้งแต่ต้นทางที่ได้ผลสูงสุด"
+      }
+    ];
+
+
+
+    
+    // =========================================================================
+    // 3. ระบบควบคุมเกม จับเวลา เสียงเอฟเฟกต์ และเสียงอ่านเฉลย (TTS)
+    // =========================================================================
+    const state = {
+      mode: "practice",
+      selectedCount: QUESTIONS.length,
+      shuffle: false,
+      tvMode: false,
+      ttsEnabled: true,
+      sfxEnabled: true,
+      sessionQuestions: [],
+      answers: [],
+      flags: [],
+      currentIndex: 0,
+      timerSeconds: 0,
+      timerId: null,
+      examTotalSeconds: 0,
+      startTimeMs: 0,
+      finished: false
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function renderCountPills() {
+      const n = QUESTIONS.length;
+      state.selectedCount = n;
+      $("headerSub").textContent = `แบบทดสอบ (${n} ข้อ)`;
+      $("examModeDesc").textContent = `จับเวลาถอยหลัง ${n * 2} นาที ไม่เฉลยระหว่างทำ กดส่งคำตอบเมื่อครบแล้วดูสรุปคะแนนทั้งหมด`;
+      const options = [n];
+      if (n >= 40) options.push(20, 10);
+      else if (n >= 20) options.push(10);
+      else if (n >= 4) options.push(Math.max(2, Math.floor(n / 2)));
+
+      const container = $("countPills");
+      container.innerHTML = "";
+      options.forEach((cnt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "count-pill" + (cnt === state.selectedCount ? " selected" : "");
+        btn.textContent = idx === 0 ? `ทั้งหมด ${cnt} ข้อ` : `สุ่ม ${cnt} ข้อ`;
+        btn.addEventListener("click", () => {
+          state.selectedCount = cnt;
+          container.querySelectorAll(".count-pill").forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    let audioCtx = null;
+    function playSfx(isCorrect) {
+      if (!state.sfxEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (isCorrect) {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.09);
+          osc.frequency.setValueAtTime(783.99, now + 0.18);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+          osc.start(now);
+          osc.stop(now + 0.43);
+        } else {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.setValueAtTime(185, now + 0.13);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        }
+      } catch (e) {}
+    }
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function cleanForSpeech(str) {
+      if (!str) return "";
+      return str
+        .replace(/<br\s*\/?>/gi, ", ")
+        .replace(/<[^>]+>/g, " ")
+        .replace(/•/g, ", ")
+        .replace(/\|/g, ", ")
+        .replace(/→/g, " ไป ")
+        .replace(/\(\+\s*,\s*\+\)/g, " ต่างฝ่ายต่างได้ประโยชน์ ")
+        .replace(/\(\+\s*,\s*0\)/g, " ฝ่ายหนึ่งได้ประโยชน์ อีกฝ่ายไม่ได้และไม่เสียประโยชน์ ")
+        .replace(/\(\+\s*,\s*-\)/g, " ฝ่ายหนึ่งได้ประโยชน์ อีกฝ่ายเสียประโยชน์ ")
+        .replace(/g\/cm³/g, " กรัมต่อลูกบาศก์เซนติเมตร ")
+        .replace(/°C/g, " องศาเซลเซียส ")
+        .replace(/ΣF/g, " แรงลัพธ์ ")
+        .replace(/</g, " น้อยกว่า ")
+        .replace(/\*/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) return;
+      stopSpeech();
+      const utter = new SpeechSynthesisUtterance(cleanForSpeech(text));
+      utter.lang = "th-TH";
+      utter.rate = 0.98;
+      const voices = window.speechSynthesis.getVoices();
+      const thVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes("th"));
+      if (thVoice) utter.voice = thVoice;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = String(Math.floor(s / 60)).padStart(2, "0");
+      const r = String(s % 60).padStart(2, "0");
+      return `${m}:${r}`;
+    }
+
+    function startTimer() {
+      stopTimer();
+      state.startTimeMs = Date.now();
+      if (state.mode === "exam") {
+        state.examTotalSeconds = state.sessionQuestions.length * 120;
+        state.timerSeconds = state.examTotalSeconds;
+        $("timerPill").textContent = `⏱️ ${formatTime(state.timerSeconds)}`;
+        state.timerId = setInterval(() => {
+          state.timerSeconds--;
+          $("timerPill").textContent = `⏱️ ${formatTime(state.timerSeconds)}`;
+          $("timerPill").classList.toggle("warn", state.timerSeconds <= 60);
+          if (state.timerSeconds <= 0) finishQuiz();
+        }, 1000);
+      } else {
+        state.timerSeconds = 0;
+        $("timerPill").classList.remove("warn");
+        $("timerPill").textContent = "⏱️ 00:00";
+        state.timerId = setInterval(() => {
+          state.timerSeconds++;
+          $("timerPill").textContent = `⏱️ ${formatTime(state.timerSeconds)}`;
+        }, 1000);
+      }
+    }
+
+    function stopTimer() {
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startQuiz() {
+      if (!QUESTIONS.length) {
+        alert("ยังไม่มีข้อสอบใน QUESTIONS กรุณาเพิ่มข้อสอบก่อนเริ่มทำครับ");
+        return;
+      }
+      stopSpeech();
+      let pool = [...QUESTIONS];
+      const count = state.selectedCount > 0 ? Math.min(state.selectedCount, pool.length) : pool.length;
+      if (state.shuffle || count < QUESTIONS.length) {
+        pool = shuffleArray(pool);
+      }
+      state.sessionQuestions = pool.slice(0, count).map((q, qIdx) => {
+        const rawChoices = q.choices || q.options || [];
+        const mapped = rawChoices.map((text, idx) => ({
+          text,
+          isCorrect: idx === q.answer
+        }));
+        const shuffled = shuffleArray(mapped);
+        const exp = q.explanationHtml ?? q.explanation ?? "";
+        return {
+          ...q,
+          orig: q.orig ?? (qIdx + 1),
+          cat: q.cat ?? "ทั่วไป",
+          diagram: q.diagram ?? q.media ?? "",
+          choices: shuffled.map(item => item.text),
+          answer: shuffled.findIndex(item => item.isCorrect),
+          explanationHtml: exp,
+          tts: q.tts ?? exp
+        };
+      });
+      state.answers = new Array(state.sessionQuestions.length).fill(null);
+      state.flags = new Array(state.sessionQuestions.length).fill(false);
+      state.currentIndex = 0;
+      state.finished = false;
+
+      $("startScreen").classList.add("hidden");
+      $("resultScreen").classList.add("hidden");
+      $("quizScreen").classList.remove("hidden");
+
+      $("modeChip").textContent = state.mode === "practice" ? "ฝึกฝน" : "สอบเสมือนจริง";
+      $("scorePill").classList.toggle("hidden", state.mode === "exam");
+
+      startTimer();
+      renderQuestion();
+    }
+
+    function countCorrect() {
+      return state.sessionQuestions.reduce((acc, q, i) => acc + (state.answers[i] === q.answer ? 1 : 0), 0);
+    }
+
+    function renderQuestion() {
+      const q = state.sessionQuestions[state.currentIndex];
+      const total = state.sessionQuestions.length;
+      const userAns = state.answers[state.currentIndex];
+      const isPracticeAnswered = state.mode === "practice" && userAns !== null;
+
+      $("progressLabel").textContent = `ข้อ ${state.currentIndex + 1} / ${total}`;
+      $("progressFill").style.width = `${((state.currentIndex + 1) / total) * 100}%`;
+      $("scorePill").textContent = `ถูก ${countCorrect()}`;
+
+      $("qOrigTag").textContent = `ข้อต้นฉบับ #${q.orig}`;
+      $("qCatTag").textContent = q.cat;
+
+      $("flagBtn").classList.toggle("flagged", state.flags[state.currentIndex]);
+      $("flagBtn").textContent = state.flags[state.currentIndex] ? "🚩 ปักหมุดแล้ว" : "🚩 ปักหมุด";
+
+      $("qText").textContent = q.text;
+      $("qDiagram").innerHTML = q.diagram ? (DIAGRAMS[q.diagram] || "") : "";
+
+      if (q.subprompt) {
+        $("qSubprompt").textContent = q.subprompt;
+        $("qSubprompt").classList.remove("hidden");
+      } else {
+        $("qSubprompt").classList.add("hidden");
+      }
+
+      const grid = $("choicesGrid");
+      grid.innerHTML = "";
+      q.choices.forEach((choiceText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-btn";
+
+        let mark = "";
+        if (state.mode === "practice" && isPracticeAnswered) {
+          btn.disabled = true;
+          if (idx === q.answer) {
+            btn.classList.add("correct");
+            mark = "✅";
+          } else if (idx === userAns && userAns !== q.answer) {
+            btn.classList.add("wrong");
+            mark = "✖";
+          } else {
+            btn.classList.add("dimmed");
+          }
+        } else if (state.mode === "exam" && userAns === idx) {
+          btn.classList.add("selected");
+        }
+
+        btn.innerHTML = `
+          <span class="choice-num">${idx + 1}</span>
+          <span class="choice-text">${choiceText}</span>
+          <span class="choice-mark">${mark}</span>
+        `;
+
+        btn.addEventListener("click", () => selectChoice(idx));
+        grid.appendChild(btn);
+      });
+
+      const fb = $("feedbackBox");
+      if (isPracticeAnswered) {
+        const isCorrect = userAns === q.answer;
+        fb.classList.remove("hidden");
+        fb.classList.toggle("is-wrong", !isCorrect);
+        $("feedbackTitle").textContent = isCorrect
+          ? "🎉 เก่งมาก คุณตอบถูก!"
+          : `💡 รอบหน้าค่อยตอบใหม่ รอบนี้ผิด คำตอบที่ถูกคือข้อ ${q.answer + 1} (${q.choices[q.answer]})`;
+        $("feedbackBody").innerHTML = q.explanationHtml;
+      } else {
+        fb.classList.add("hidden");
+      }
+
+      $("prevBtn").disabled = state.currentIndex === 0;
+      $("nextBtn").textContent = state.currentIndex === total - 1 ? "สรุปผลคะแนน 🏁" : "ข้อถัดไป →";
+    }
+
+    function selectChoice(idx) {
+      const q = state.sessionQuestions[state.currentIndex];
+      if (state.mode === "practice") {
+        if (state.answers[state.currentIndex] !== null) return;
+        state.answers[state.currentIndex] = idx;
+        const isCorrect = idx === q.answer;
+        playSfx(isCorrect);
+        renderQuestion();
+        if (state.ttsEnabled) {
+          const prefix = isCorrect ? "เก่งมาก คุณตอบถูก! " : "รอบนี้ยังผิดครับ ";
+          speakText(prefix + q.tts);
+        }
+      } else {
+        state.answers[state.currentIndex] = idx;
+        renderQuestion();
+      }
+    }
+
+    function requestFinish() {
+      const total = state.sessionQuestions.length;
+      const unanswered = state.answers.filter(a => a === null).length;
+      const answered = total - unanswered;
+      $("confirmDesc").textContent = unanswered > 0
+        ? `คุณตอบแล้ว ${answered} จาก ${total} ข้อ (เหลือยังไม่ได้ตอบ ${unanswered} ข้อ) ต้องการส่งคำตอบเลยหรือไม่?`
+        : `ตอบครบทั้ง ${total} ข้อแล้ว! พร้อมดูคะแนนและเฉลยละเอียดไหม?`;
+      $("confirmModal").classList.remove("hidden");
+    }
+
+    let currentRevFilter = "all";
+
+    function renderReviewCards() {
+      const reviewList = $("reviewList");
+      reviewList.innerHTML = "";
+      const items = state.sessionQuestions.map((q, i) => ({ q, i })).filter(({ q, i }) => {
+        const ua = state.answers[i];
+        if (currentRevFilter === "correct") return ua === q.answer;
+        if (currentRevFilter === "wrong") return ua !== q.answer;
+        if (currentRevFilter === "flagged") return Boolean(state.flags[i]);
+        return true;
+      });
+      if (!items.length) {
+        reviewList.innerHTML = '<div class="rev-card" style="text-align:center;color:#64748b;font-weight:600;">ไม่มีข้อสอบในหมวดตัวกรองนี้</div>';
+        return;
+      }
+      items.forEach(({ q, i }) => {
+        const ua = state.answers[i];
+        const isCorrect = ua === q.answer;
+        const isSkip = ua === null;
+        const card = document.createElement("div");
+        card.className = "rev-card " + (isCorrect ? "ok" : isSkip ? "" : "bad");
+        const statusBadge = isCorrect
+          ? '<span class="rev-badge ok">✅ ตอบถูก</span>'
+          : isSkip
+          ? '<span class="rev-badge skip">⚪ ไม่ได้ตอบ</span>'
+          : '<span class="rev-badge bad">❌ ตอบผิด</span>';
+        const optsHtml = q.choices.map((txt, oi) => {
+          let cls = "rev-opt", tag = "";
+          if (oi === q.answer) { cls += " ans"; tag = '<span class="rev-tag">เฉลยที่ถูก ✓</span>'; }
+          else if (oi === ua) { cls += " picked-bad"; tag = '<span class="rev-tag">ที่เลือก</span>'; }
+          return `<div class="${cls}"><strong>${oi + 1}.</strong><span style="flex:1;">${txt}</span>${tag}</div>`;
+        }).join("");
+        card.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <strong style="color:#4338ca;">ข้อ ${i + 1}</strong>
+              <span class="rev-badge cat">${q.cat}</span>
+              ${state.flags[i] ? '<span>🚩</span>' : ''}
+            </div>
+            ${statusBadge}
+          </div>
+          <div style="font-weight:700;font-size:15.5px;margin-bottom:10px;color:#0f172a;">${q.text.replace(/\n/g, "<br>")}</div>
+          ${q.diagram && DIAGRAMS[q.diagram] ? `<div class="q-media" style="margin-bottom:10px;">${DIAGRAMS[q.diagram]}</div>` : ''}
+          ${q.subprompt ? `<div style="font-weight:600;font-size:14.5px;margin-bottom:8px;color:#334155;">${q.subprompt}</div>` : ''}
+          <div style="margin-bottom:8px;">${optsHtml}</div>
+          <div class="rev-exp">
+            <div class="rev-exp-head">
+              <span>💡 เหตุผลและคำอธิบาย</span>
+              <button type="button" class="tts-btn review-tts" style="background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:4px 10px;font-size:12.5px;cursor:pointer;">🔊 ฟังเฉลย</button>
+            </div>
+            <div>${q.explanationHtml}</div>
+          </div>
+        `;
+        card.querySelector(".review-tts").addEventListener("click", () => speakText(q.tts));
+        reviewList.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll(".rev-filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentRevFilter = btn.dataset.filter;
+        document.querySelectorAll(".rev-filter-btn").forEach(b => b.classList.toggle("active", b === btn));
+        renderReviewCards();
+      });
+    });
+
+    function finishQuiz() {
+      $("confirmModal").classList.add("hidden");
+      stopTimer();
+      stopSpeech();
+      state.finished = true;
+      const total = state.sessionQuestions.length;
+      const elapsedSec = Math.round((Date.now() - state.startTimeMs) / 1000);
+      let correct = 0, wrong = 0, skip = 0;
+      state.sessionQuestions.forEach((q, i) => {
+        const ua = state.answers[i];
+        if (ua === null) skip++;
+        else if (ua === q.answer) correct++;
+        else wrong++;
+      });
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+      let emoji = "🌟", title = "ยอดเยี่ยมมาก!", sub = "ความเข้าใจแน่นมาก พร้อมลุยสนามสอบจริงแล้ว!";
+      if (pct >= 85) { emoji = "🏆"; title = "สุดยอดเกียรตินิยม!"; sub = "ทำคะแนนได้สูงมาก เก่งจริง ๆ เลย!"; }
+      else if (pct >= 70) { emoji = "🎉"; title = "เก่งมาก! ผ่านเกณฑ์สบาย ๆ"; sub = "ทบทวนข้อที่พลาดอีกนิดเดียว เต็มแน่นอน!"; }
+      else if (pct >= 50) { emoji = "💪"; title = "ดีแล้ว! มาฝึกเพิ่มกันอีกนิด"; sub = "ลองอ่านเฉลยข้อที่ผิดด้านล่าง จะเข้าใจเร็วขึ้นมากเลย"; }
+      else { emoji = "🌱"; title = "เริ่มต้นได้ดี สู้ ๆ นะ!"; sub = "ลองดูเฉลยทีละข้อแล้วกลับมาเล่นรอบใหม่ได้เลย"; }
+      $("resultEmoji").textContent = emoji;
+      $("resultTitle").textContent = title;
+      $("resultMsg").textContent = sub;
+      $("resScoreNum").textContent = correct;
+      $("resScoreDen").textContent = `/ ${total}`;
+      $("resScorePct").textContent = `${pct}%`;
+      $("resCorrect").textContent = correct;
+      $("resWrong").textContent = wrong;
+      $("resSkip").textContent = skip;
+      $("resTime").textContent = formatTime(elapsedSec);
+      if ($("retryWrongBtn")) $("retryWrongBtn").classList.toggle("hidden", wrong + skip === 0);
+      currentRevFilter = "all";
+      document.querySelectorAll(".rev-filter-btn").forEach(b => b.classList.toggle("active", b.dataset.filter === "all"));
+      renderReviewCards();
+      $("quizScreen").classList.add("hidden");
+      $("resultScreen").classList.remove("hidden");
+    }
+
+    function openMap() {
+      const grid = $("mapGrid");
+      grid.innerHTML = "";
+      state.sessionQuestions.forEach((q, i) => {
+        const cell = document.createElement("button");
+        cell.type = "button";
+        cell.className = "map-cell";
+        cell.textContent = i + 1;
+        if (i === state.currentIndex) cell.classList.add("current");
+        if (state.flags[i]) cell.classList.add("flagged");
+        const ua = state.answers[i];
+        if (ua !== null) {
+          if (state.mode === "practice") cell.classList.add(ua === q.answer ? "ok" : "bad");
+          else cell.classList.add("ans");
+        }
+        cell.addEventListener("click", () => {
+          stopSpeech();
+          state.currentIndex = i;
+          $("mapModal").classList.add("hidden");
+          renderQuestion();
+        });
+        grid.appendChild(cell);
+      });
+      $("mapModal").classList.remove("hidden");
+    }
+
+    // Event Bindings
+    document.querySelectorAll(".mode-card").forEach(card => {
+      card.addEventListener("click", () => {
+        state.mode = card.dataset.mode;
+        document.querySelectorAll(".mode-card").forEach(c => c.classList.remove("selected"));
+        card.classList.add("selected");
+      });
+    });
+
+    $("shuffleCheck").addEventListener("change", (e) => { state.shuffle = e.target.checked; });
+
+    $("tvModeBtn").addEventListener("click", () => {
+      state.tvMode = !state.tvMode;
+      document.body.classList.toggle("tv-mode", state.tvMode);
+      $("tvModeBtn").classList.toggle("tv-active-btn", state.tvMode);
+      $("tvModeBtn").textContent = `🖥️ โหมดจอทีวี: ${state.tvMode ? "เปิด" : "ปิด"}`;
+    });
+
+    $("ttsToggleBtn").addEventListener("click", () => {
+      state.ttsEnabled = !state.ttsEnabled;
+      $("ttsToggleBtn").classList.toggle("active-off", !state.ttsEnabled);
+      $("ttsToggleBtn").textContent = `🗣️ อ่านเฉลย: ${state.ttsEnabled ? "เปิด" : "ปิด"}`;
+      if (!state.ttsEnabled) stopSpeech();
+    });
+
+    $("sfxToggleBtn").addEventListener("click", () => {
+      state.sfxEnabled = !state.sfxEnabled;
+      $("sfxToggleBtn").classList.toggle("active-off", !state.sfxEnabled);
+      $("sfxToggleBtn").textContent = state.sfxEnabled ? "🔊 เปิดเสียง" : "🔇 ปิดเสียง";
+    });
+
+    $("startBtn").addEventListener("click", startQuiz);
+    $("flagBtn").addEventListener("click", () => {
+      state.flags[state.currentIndex] = !state.flags[state.currentIndex];
+      renderQuestion();
+    });
+    $("prevBtn").addEventListener("click", () => {
+      if (state.currentIndex > 0) {
+        stopSpeech();
+        state.currentIndex--;
+        renderQuestion();
+      }
+    });
+    $("nextBtn").addEventListener("click", () => {
+      stopSpeech();
+      if (state.currentIndex < state.sessionQuestions.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+      } else {
+        requestFinish();
+      }
+    });
+    $("finishBtn").addEventListener("click", requestFinish);
+    $("cancelSubmitBtn").addEventListener("click", () => $("confirmModal").classList.add("hidden"));
+    $("confirmSubmitBtn").addEventListener("click", finishQuiz);
+
+    $("playTtsBtn").addEventListener("click", () => {
+      speakText(state.sessionQuestions[state.currentIndex].tts);
+    });
+    $("stopTtsBtn").addEventListener("click", stopSpeech);
+
+    $("mapBtn").addEventListener("click", openMap);
+    $("closeMapBtn").addEventListener("click", () => $("mapModal").classList.add("hidden"));
+    $("mapModal").addEventListener("click", (e) => { if (e.target === $("mapModal")) $("mapModal").classList.add("hidden"); });
+
+    $("retryBtn").addEventListener("click", startQuiz);
+    $("retryWrongBtn").addEventListener("click", () => {
+      const wrongPool = state.sessionQuestions.filter((q, i) => state.answers[i] !== q.answer);
+      if (!wrongPool.length) return;
+      stopSpeech();
+      state.mode = "practice";
+      state.sessionQuestions = wrongPool;
+      state.answers = new Array(wrongPool.length).fill(null);
+      state.flags = new Array(wrongPool.length).fill(false);
+      state.currentIndex = 0;
+      state.finished = false;
+      $("startScreen").classList.add("hidden");
+      $("resultScreen").classList.add("hidden");
+      $("quizScreen").classList.remove("hidden");
+      $("modeChip").textContent = "ฝึกฝน (แก้ข้อผิด)";
+      $("scorePill").classList.remove("hidden");
+      startTimer();
+      renderQuestion();
+    });
+    $("backStartBtn").addEventListener("click", () => {
+      stopTimer();
+      stopSpeech();
+      $("resultScreen").classList.add("hidden");
+      $("quizScreen").classList.add("hidden");
+      $("startScreen").classList.remove("hidden");
+    });
+
+    // Keyboard shortcuts: 1-4 select, Enter next, ArrowLeft/Right navigate
+    document.addEventListener("keydown", (e) => {
+      if ($("quizScreen").classList.contains("hidden")) return;
+      if (!$("mapModal").classList.contains("hidden") || !$("confirmModal").classList.contains("hidden")) return;
+      if (e.key >= "1" && e.key <= "4") {
+        selectChoice(parseInt(e.key, 10) - 1);
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        $("nextBtn").click();
+      } else if (e.key === "ArrowLeft") {
+        $("prevBtn").click();
+      } else if (e.key === "ArrowRight") {
+        $("nextBtn").click();
+      }
+    });
+
+    // Init
+    if ("speechSynthesis" in window) window.speechSynthesis.getVoices();
+    renderCountPills();
+
+    /* ===== แถบเลือกข้อแบบปุ่มตัวเลข ===== */
+    (function() {
+      var STYLE_ID = 'qbar-style';
+      var BAR_ID = 'qbar-strip';
+      var isBuilding = false;
+      var obsTimer = null;
+
+      function injectStyle() {
+        if (document.getElementById(STYLE_ID)) return;
+        var style = document.createElement('style');
+        style.id = STYLE_ID;
+        style.textContent =
+          '#qp-fab { display: none !important; }' +
+          '#' + BAR_ID + ' { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:10px 4px 14px; margin:8px 0 12px; border-bottom:1px solid #e2e8f0; }' +
+          '.qbar-btn { min-width:42px; height:36px; padding:0 10px; border-radius:10px; border:1.5px solid #cbd5e1; background:#ffffff; color:#1e293b; font-family:inherit; font-size:14px; font-weight:700; cursor:pointer; line-height:1; }' +
+          '.qbar-btn:hover { border-color:#6366f1; background:#f8fafc; }' +
+          '.qbar-btn:focus { outline:3px solid #4f46e5; outline-offset:2px; }' +
+          '.qbar-btn.is-current { border-color:#4f46e5; box-shadow:0 0 0 3px rgba(79,70,229,.14); color:#3730a3; }' +
+          '.qbar-btn.is-correct { border-color:#16a34a; background:#f0fdf4; color:#15803d; }' +
+          '.qbar-btn.is-wrong { border-color:#ef4444; background:#fef2f2; color:#dc2626; }' +
+          '.qbar-btn.is-answered { border-color:#818cf8; background:#eef2ff; color:#3730a3; }' +
+          '.qbar-btn.is-flagged::after { content:"•"; color:#dc2626; margin-left:3px; }';
+        document.head.appendChild(style);
+      }
+
+      function jumpToIndex(targetIdx) {
+        if (!state.sessionQuestions || !state.sessionQuestions.length) return;
+        if (targetIdx < 0 || targetIdx >= state.sessionQuestions.length) return;
+        stopSpeech();
+        state.currentIndex = targetIdx;
+        renderQuestion();
+        syncCurrent();
+      }
+
+      function syncCurrent() {
+        var bar = document.getElementById(BAR_ID);
+        if (!bar || !state.sessionQuestions) return;
+        var btns = bar.querySelectorAll('.qbar-btn');
+        for (var i = 0; i < btns.length; i++) {
+          var b = btns[i];
+          var idx = parseInt(b.getAttribute('data-idx'), 10);
+          var q = state.sessionQuestions[idx];
+          var ua = state.answers[idx];
+
+          b.classList.toggle('is-current', idx === state.currentIndex);
+          b.classList.remove('is-correct', 'is-wrong', 'is-answered');
+          if (ua !== null && ua !== undefined) {
+            if (state.mode === 'practice') {
+              b.classList.add(ua === q.answer ? 'is-correct' : 'is-wrong');
+            } else {
+              b.classList.add('is-answered');
+            }
+          }
+          b.classList.toggle('is-flagged', Boolean(state.flags[idx]));
+        }
+      }
+
+      function buildBar() {
+        if (isBuilding) return;
+        isBuilding = true;
+        try {
+          var quizScreen = document.getElementById('quizScreen');
+          if (!quizScreen || quizScreen.classList.contains('hidden')) return;
+          if (!state.sessionQuestions || !state.sessionQuestions.length) return;
+
+          injectStyle();
+
+          var bar = document.getElementById(BAR_ID);
+          if (!bar) {
+            bar = document.createElement('div');
+            bar.id = BAR_ID;
+            bar.setAttribute('role', 'navigation');
+            bar.setAttribute('aria-label', 'เลือกข้อสอบ');
+            var anchor = quizScreen.querySelector('.status-bar') || quizScreen.firstElementChild;
+            if (anchor && anchor.parentNode) {
+              anchor.parentNode.insertBefore(bar, anchor);
+            } else {
+              quizScreen.insertBefore(bar, quizScreen.firstChild);
+            }
+          }
+
+          if (bar.childElementCount !== state.sessionQuestions.length) {
+            bar.innerHTML = '';
+            for (var i = 0; i < state.sessionQuestions.length; i++) {
+              (function(idx) {
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'qbar-btn';
+                btn.setAttribute('data-idx', String(idx));
+                btn.textContent = String(idx + 1);
+                btn.addEventListener('click', function() {
+                  jumpToIndex(idx);
+                });
+                bar.appendChild(btn);
+              })(i);
+            }
+          }
+          syncCurrent();
+        } finally {
+          isBuilding = false;
+        }
+      }
+
+      var quizScreen = document.getElementById('quizScreen');
+      if (quizScreen && typeof MutationObserver !== 'undefined') {
+        var obs = new MutationObserver(function() {
+          clearTimeout(obsTimer);
+          obsTimer = setTimeout(buildBar, 80);
+        });
+        obs.observe(quizScreen, { attributes: true, attributeFilter: ['class'] });
+      }
+
+      document.addEventListener('click', function(e) {
+        var el = e.target;
+        while (el && el !== document) {
+          if (el.id === 'nextBtn' || el.id === 'prevBtn' || el.id === 'flagBtn' || (el.classList && (el.classList.contains('choice-btn') || el.classList.contains('map-cell')))) {
+            setTimeout(syncCurrent, 40);
+            break;
+          }
+          el = el.parentNode;
+        }
+      }, false);
+
+      var startBtn = document.getElementById('startBtn');
+      if (startBtn) {
+        startBtn.addEventListener('click', function() {
+          setTimeout(buildBar, 60);
+        });
+      }
+
+      setTimeout(buildBar, 120);
+    })();
+  </script>
+</body>
+</html>
