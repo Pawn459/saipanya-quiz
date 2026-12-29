@@ -847,6 +847,17 @@ body {
   font-size: 18px;
   line-height: 1.65;
 }
+.q-part-banner {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-left: 4px solid var(--primary);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  color: #0f172a;
+}
+.q-part-title { font-weight: 700; font-size: 0.96rem; }
+.q-part-dir { font-size: 0.88rem; color: #334155; margin-top: 2px; }
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -940,6 +951,7 @@ body {
           <button type="button" class="flag-btn" id="flagBtn">🚩 ปักหมุด</button>
         </div>
 
+        <div class="q-part-banner hidden" id="qPartBanner"></div>
         <div class="q-text" id="qText"></div>
         <div id="qDiagram"></div>
         <div class="q-subprompt hidden" id="qSubprompt"></div>
@@ -1057,23 +1069,52 @@ body {
     // =========================================================================
     // 1. แผนภาพ SVG รูปภาพ และตาราง
     // =========================================================================
-    const DIAGRAMS = {
+  const DIAGRAMS = {
       eng_menu_78: `<div class="img-frame"><div style="max-width:420px;margin:0 auto;border:2px solid #0f172a;padding:12px;border-radius:10px;text-align:center;"><strong>LUNCH MENU</strong><br>Soup &amp; main course - £20*<br><em>*dessert not included</em></div></div>`,
-      eng_sign_79: `<div class="img-frame"><div style="max-width:420px;margin:0 auto;border:2px solid #0f172a;padding:12px;border-radius:10px;text-align:center;">♿ <strong>Give this seat to those less able to stand.</strong></div></div>`,
-      eng_invite_80: `<div class="img-frame"><div style="max-width:460px;margin:0 auto;border:2px solid #0f172a;padding:12px;border-radius:10px;text-align:center;"><strong>Come to Helen's spooky sleepover party!</strong><br>Dress up as a witch, a monster, a skeleton or a ghost.<br>Friday 31 October at 5 p.m. – 1 November at 11 a.m.<br>Place: Susan's house, 50 Park Road</div></div>`,
-      eng_passage_71_73: `<div class="img-frame"><div style="max-width:620px;margin:0 auto;border:1.5px solid #475569;padding:12px;border-radius:10px;text-align:left;font-size:0.92rem;"><strong>How to get to the market</strong><br>My name is Jinny. My mom wants me to buy some ingredients for making green curry from a curry shop. The shop is near the market on Grande Road. The location is about 10 miles from my house. It is too far to walk. I should take the bus Line 28 to the market. The map says the bus stop is on RT Street. I have to walk straight and then turn left. I should see the bus stop in front of the bank. It should take me half an hour to the market by bus. The curry shop that sells green curry paste is between the pharmacy and the police station across the market.</div></div>`,
-      eng_passage_74_77: `<div class="img-frame"><div style="max-width:620px;margin:0 auto;border:1.5px solid #475569;padding:12px;border-radius:10px;text-align:left;font-size:0.92rem;">I would like to have a house which is in a warm country. It's very important for the house to be near the sea because I love the water. That's why my ideal house has a spectacular swimming pool, too! The house has windows, not walls. It's bright in the day, and at night there are lights everywhere. There are comfortable sofas and chairs next to the swimming pool so you can sit outside and relax there all day.<br>An essential room in the house is the living room. It has colorful lights that turn on at night and pictures from my favorite film stars in the shelves. The living room is <strong>enormous</strong>! When my friends come, we can all watch TV there together. And under the living room there is a cinema for <strong>us</strong> to watch our favorite films.</div></div>`
-    };
-
-
-
-
-
+      eng_notice_79: `<div class="img-frame" style="padding:18px 20px;border-color:#94a3b8;background:#fcfcfd;"><div style="max-width:460px;margin:0 auto;border:2px solid #0f172a;background:#fff;overflow:hidden;font-family:system-ui,-apple-system,sans-serif;"><div style="background:#000;padding:12px 14px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:center;justify-items:center;"><div style="width:82px;height:82px;border:3px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;"><svg width="56" height="56" viewBox="0 0 64 64" fill="none"><circle cx="31" cy="13" r="5.5" fill="#fff"/><path d="M27 21h7l5 13-4.5 2-3.5-8-2 10 6.5 15-5 2-5.5-13-4.5 13-4.5-2 6-15 2-11-3.5 7h-5l4-11z" fill="#fff"/><path d="M18 30v25" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/></svg></div><div style="width:82px;height:82px;border:3px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;"><svg width="56" height="56" viewBox="0 0 64 64" fill="none"><circle cx="35" cy="13" r="5.5" fill="#fff"/><path d="M32 21l-4 15h14l6.5 13" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 29h13" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><path d="M24 27a13.5 13.5 0 1 0 16 19" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/></svg></div><div style="width:82px;height:82px;border:3px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;"><svg width="56" height="56" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="13" r="5.5" fill="#fff"/><path d="M29 21c-6.5 0-11 6.5-11 14 0 5.5 3.5 9 8.5 9.5V56h6V44.5h3.5l-1.5-10.5 5-2-2.5-7-6.5-4H29z" fill="#fff"/></svg></div><div style="width:82px;height:82px;border:3px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;"><svg width="56" height="56" viewBox="0 0 64 64" fill="none"><circle cx="35" cy="13" r="5.5" fill="#fff"/><circle cx="23" cy="24" r="3.8" fill="#fff"/><path d="M31 21l-4.5 4.5-4.5 1 2 9.5 5 1V56h6V38l3-1-2-16h-6z" fill="#fff"/></svg></div></div><div style="padding:18px 22px;text-align:left;color:#0f172a;font-size:1.38rem;line-height:1.42;"><strong>Give this seat</strong> to those less able<br>to stand.</div></div></div>`,
+      eng_invite_80: `<div class="img-frame" style="padding:18px 20px;border-color:#94a3b8;background:#fcfcfd;"><div style="max-width:700px;margin:0 auto;border:2px solid #0f172a;padding:22px 26px;border-radius:6px;background:#fff;color:#0f172a;text-align:center;line-height:1.85;"><div style="font-size:1.18rem;font-weight:700;margin-bottom:10px;">Come to Helen's spooky sleepover party!</div><div style="font-size:1.02rem;margin-bottom:12px;">Dress up as a witch, a monster, a skeleton or a ghost and play lots of games!</div><div style="font-size:1.02rem;margin-bottom:12px;">Bring a pillow, a sleeping bag, your pajamas, your toothbrush and a torch!</div><div style="font-size:1.02rem;margin-bottom:10px;"><strong>Party starts:</strong> Friday 31 October at 5 p.m.</div><div style="font-size:1.02rem;margin-bottom:10px;"><strong>Party ends:</strong> 1 November at 11 a.m.</div><div style="font-size:1.02rem;margin-bottom:10px;"><strong>Place:</strong> Susan's house, 50 Park Road</div><div style="font-size:1.02rem;">Please reply to Susan's mum by phone: 0011 223 344</div></div></div>`,
+      eng_dialogue_67_68: `<div class="img-frame"><div style="max-width:620px;margin:0 auto;border:1.5px solid #475569;padding:12px;border-radius:10px;text-align:left;font-size:0.95rem;line-height:1.65;"><strong>Situation: Nick is calling someone. (Items 67-68)</strong><br>Nick: ________ (67) ________<br>Woman: Yes, sir.<br>Nick: Can I speak to Mr. Ronald Weasley?<br>Woman: ________ (68) ________</div></div>`,
+      eng_passage_71_73: `<div class="img-frame" style="padding:18px 20px;border-color:#94a3b8;background:#fcfcfd;"><div style="max-width:740px;margin:0 auto;border:2px solid #0f172a;padding:20px 24px;border-radius:6px;text-align:left;background:#fff;color:#0f172a;"><div style="text-align:center;font-size:1.25rem;font-weight:700;letter-spacing:0.2px;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid #cbd5e1;">How to get to the market</div><div style="font-size:1.02rem;line-height:1.95;margin-bottom:12px;">My name is Jinny. My mom wants me to buy some ingredients for making green curry from a curry shop. The shop is near the market on Grande Road. The location is about 10 miles from my house. It is too far to walk. I should take the bus Line 28 to the market.</div><div style="font-size:1.02rem;line-height:1.95;">The map says the bus stop is on RT Street. I have to walk straight and then turn left. I should see the bus stop in front of the bank. It should take me half an hour to the market by bus. The curry shop that sells green curry paste is between the pharmacy and the police station across the market.</div></div></div>`,
+      eng_passage_74_77: `<div class="img-frame" style="padding:18px 20px;border-color:#94a3b8;background:#fcfcfd;"><div style="max-width:740px;margin:0 auto;border:2px solid #0f172a;padding:20px 24px;border-radius:6px;text-align:left;background:#fff;color:#0f172a;font-size:1.02rem;line-height:1.95;"><div style="margin-bottom:12px;">I would like to have a house which is in a warm country. It's very important for the house to be near the sea because I love the water. That's why my ideal house has a spectacular swimming pool, too!</div><div style="margin-bottom:12px;">The house has windows, not walls. It's bright in the day, and at night there are lights everywhere. There are comfortable sofas and chairs next to the swimming pool so you can sit outside and relax there all day.</div><div>An essential room in the house is the living room. It has colorful lights that turn on at night and pictures from my favorite film stars in the shelves. The living room is <strong>enormous</strong>! When my friends come, we can all watch TV there together. And under the living room there is a cinema for <strong>us</strong> to watch our favorite films.</div></div></div>`
+};
 
 
     // =========================================================================
     // 2. คลังข้อสอบ
     // =========================================================================
+ function getPartHeader(orig) {
+  if (orig >= 41 && orig <= 50) {
+    return {
+      part: "Part I : Vocabulary",
+      directions: "Directions: Choose the most appropriate vocabulary. (Items 41-50)"
+    };
+  }
+  if (orig >= 51 && orig <= 58) {
+    return {
+      part: "Part II: Grammar",
+      directions: "Directions: Choose the best answer. (Items 51-58)"
+    };
+  }
+  if (orig >= 59 && orig <= 60) {
+    return {
+      part: "Part II: Grammar (Error Identification)",
+      directions: "Directions: Read the following sentences and choose the underlined part that is grammatically wrong. (Items 59-60)"
+    };
+  }
+  if (orig >= 61 && orig <= 70) {
+    return {
+      part: "Part III: Language Use",
+      directions: "Directions: Choose the best answer. (Items 61-70)"
+    };
+  }
+  if (orig >= 71) {
+    return {
+      part: "Part IV: Reading",
+      directions: "Directions: Read the passages and choose the best answer. (Items 71-80)"
+    };
+  }
+  return null;
+}
     const QUESTIONS = [
       {
             "orig": 41,
@@ -1327,14 +1368,14 @@ body {
             "explanationHtml": "<strong>เฉลยข้อ 1</strong>: the + noun -> difference",
             "tts": "the + noun -> difference"
       },
-      {
+     {
             "orig": 59,
             "cat": "Grammar",
-            "text": "59. ข้อใดผิดไวยากรณ์: Tina looks <u>many</u> younger with her new hairstyle, don't you think?",
+            "text": "59. ข้อใดผิดไวยากรณ์: Tina <u>looks</u><sup style=\"color:#4f46e5;font-size:0.75em;\">1</sup> <u>many</u><sup style=\"color:#4f46e5;font-size:0.75em;\">2</sup> younger with <u>her</u><sup style=\"color:#4f46e5;font-size:0.75em;\">3</sup> new hairstyle, <u>don't you think</u><sup style=\"color:#4f46e5;font-size:0.75em;\">4</sup>?",
             "choices": [
-                  "1. Tina looks",
+                  "1. looks",
                   "2. many",
-                  "3. younger",
+                  "3. her",
                   "4. don't you think"
             ],
             "answer": 1,
@@ -1344,12 +1385,12 @@ body {
       {
             "orig": 60,
             "cat": "Grammar",
-            "text": "60. ข้อใดผิดไวยากรณ์: Food <u>must heat</u> to a high temperature to kill harmful bacteria.",
+            "text": "60. ข้อใดผิดไวยากรณ์: Food <u>must heat</u><sup style=\"color:#4f46e5;font-size:0.75em;\">1</sup> to a <u>high</u><sup style=\"color:#4f46e5;font-size:0.75em;\">2</sup> temperature <u>to kill</u><sup style=\"color:#4f46e5;font-size:0.75em;\">3</sup> <u>harmful</u><sup style=\"color:#4f46e5;font-size:0.75em;\">4</sup> bacteria.",
             "choices": [
                   "1. must heat",
-                  "2. to a high",
-                  "3. temperature",
-                  "4. kill harmful"
+                  "2. high",
+                  "3. to kill",
+                  "4. harmful"
             ],
             "answer": 0,
             "explanationHtml": "<strong>เฉลยข้อ 1</strong>: แก้ must heat เป็น Passive Voice: must be heated",
@@ -1358,7 +1399,7 @@ body {
       {
             "orig": 61,
             "cat": "Language Use",
-            "text": "61. Jane: Excuse me, where is the library? / John: ________",
+            "text": "61. Jane: Excuse me, where is the library?\nJohn: ________",
             "choices": [
                   "It's next to the school.",
                   "I'm reading a book.",
@@ -1372,7 +1413,7 @@ body {
       {
             "orig": 62,
             "cat": "Language Use",
-            "text": "62. Shopkeeper: What can I do for you? / Customer: ________",
+            "text": "62. Shopkeeper: What can I do for you?\nCustomer: ________",
             "choices": [
                   "It's in the kitchen.",
                   "It's very nice.",
@@ -1386,7 +1427,7 @@ body {
       {
             "orig": 63,
             "cat": "Language Use",
-            "text": "63. Friend: Can we play football after school? / You: ________",
+            "text": "63. Friend: Can we play football after school?\nYou: ________",
             "choices": [
                   "I am doing my homework.",
                   "It's very cold.",
@@ -1400,7 +1441,7 @@ body {
       {
             "orig": 64,
             "cat": "Language Use",
-            "text": "64. Teacher: Please turn off your phone. / Student: ________",
+            "text": "64. Teacher: Please turn off your phone.\nStudent: ________",
             "choices": [
                   "Yes, you can.",
                   "Sorry, I will turn it off.",
@@ -1414,7 +1455,7 @@ body {
       {
             "orig": 65,
             "cat": "Language Use",
-            "text": "65. Peter: Do you want to join us for lunch? / Alice: ________ I am very hungry.",
+            "text": "65. Peter: Do you want to join us for lunch?\nAlice: ________ I am very hungry.",
             "choices": [
                   "Yes, I'd love to!",
                   "I have homework to do.",
@@ -1428,7 +1469,7 @@ body {
       {
             "orig": 66,
             "cat": "Language Use",
-            "text": "66. Lady: Oops! Sorry I think I stepped on your foot. / Man: ________",
+            "text": "66. Lady: Oops! Sorry I think I stepped on your foot. \nMan: ________",
             "choices": [
                   "Thank you.",
                   "Never mind.",
@@ -1440,37 +1481,39 @@ body {
             "tts": "ตอบรับคำขอโทษใช้ Never mind."
       },
       {
-            "orig": 67,
-            "cat": "Language Use",
-            "text": "67. โทรศัพท์ (67): Nick: ________ Woman: Yes, sir. Nick: Can I speak to Mr. Ronald Weasley?",
-            "choices": [
-                  "Is this Mr. Weasley?",
-                  "Are you Mr. Weasley?",
-                  "Is Mr. Weasley speaking?",
-                  "Is that number 081-2345678?"
-            ],
-            "answer": 3,
-            "explanationHtml": "<strong>เฉลยข้อ 4</strong>: ตามเฉลยในใบข้อสอบคือข้อ 4",
-            "tts": "ตามเฉลยในใบข้อสอบคือข้อ 4"
-      },
-      {
-            "orig": 68,
-            "cat": "Language Use",
-            "text": "68. โทรศัพท์ (68) ผู้หญิงตอบว่า Mr. Weasley ไม่อยู่ที่นี่: ________",
-            "choices": [
-                  "There is no one here.",
-                  "There isn't that number.",
-                  "I'm sorry, Mr. Weasley isn't here.",
-                  "I think you have got a wrong number."
-            ],
-            "answer": 2,
-            "explanationHtml": "<strong>เฉลยข้อ 3</strong>: แจ้งว่าไม่อยู่ที่นี่: I'm sorry, Mr. Weasley isn't here.",
-            "tts": "แจ้งว่าไม่อยู่ที่นี่: I'm sorry, Mr. Weasley isn't here."
-      },
+         "orig": 67,
+         "cat": "Language Use",
+         "text": "67. เลือกคำพูดที่เติมในช่อง (67)",
+         "choices": [
+               "Is this Mr. Weasley?",
+               "Are you Mr. Weasley?",
+               "Is Mr. Weasley speaking?",
+               "Is that number 081-2345678?"
+         ],
+         "answer": 3,
+         "explanationHtml": "<strong>เฉลยข้อ 4</strong>: ตามเฉลยในใบข้อสอบคือข้อ 4",
+         "tts": "ตามเฉลยในใบข้อสอบคือข้อ 4",
+         "diagram": "eng_dialogue_67_68"
+   },
+   {
+         "orig": 68,
+         "cat": "Language Use",
+         "text": "68. เลือกคำพูดที่เติมในช่อง (68)",
+         "choices": [
+               "There is no one here.",
+               "There isn't that number.",
+               "I'm sorry, Mr. Weasley isn't here.",
+               "I think you have got a wrong number."
+         ],
+         "answer": 2,
+         "explanationHtml": "<strong>เฉลยข้อ 3</strong>: แจ้งว่าไม่อยู่ที่นี่: I'm sorry, Mr. Weasley isn't here.",
+         "tts": "แจ้งว่าไม่อยู่ที่นี่: I'm sorry, Mr. Weasley isn't here.",
+         "diagram": "eng_dialogue_67_68"
+   },
       {
             "orig": 69,
             "cat": "Language Use",
-            "text": "69. Friend: 'Let's go to the cinema!' ถ้าคุณอยากไปจะตอบอย่างไร?",
+            "text": "69. Your friend says, “Let's go to the cinema!” What will you reply if you want to go to?",
             "choices": [
                   "I like watching movies.",
                   "No, it's too far.",
@@ -1600,10 +1643,10 @@ body {
             "tts": "us ในบริบทนี้หมายถึงผู้เขียนและเพื่อน ๆ",
             "diagram": "eng_passage_74_77"
       },
-      {
+     {
             "orig": 78,
             "cat": "Reading",
-            "text": "78. What does this sign say? (LUNCH MENU: Soup & main course - £20* / *dessert not included)",
+            "text": "78. What does this sign say?",
             "choices": [
                   "The restaurant does not serve dessert.",
                   "You have to pay extra for chocolate cake.",
@@ -1615,10 +1658,10 @@ body {
             "tts": "ไม่รวมของหวาน -> ต้องจ่ายเพิ่มสำหรับเค้กช็อกโกแลต",
             "diagram": "eng_menu_78"
       },
-      {
+     {
             "orig": 79,
             "cat": "Reading",
-            "text": "79. Where would you find this notice? (Give this seat to those less able to stand.)",
+            "text": "79. Where would you find this notice?",
             "choices": [
                   "In an ambulance",
                   "On a subway",
@@ -1626,23 +1669,23 @@ body {
                   "In a café"
             ],
             "answer": 1,
-            "explanationHtml": "<strong>เฉลยข้อ 2</strong>: ป้ายสำรองที่นั่งผู้ที่ยืนได้น้อยพบได้บนรถไฟใต้ดิน (On a subway)",
-            "tts": "ป้ายสำรองที่นั่งผู้ที่ยืนได้น้อยพบได้บนรถไฟใต้ดิน (On a subway)",
-            "diagram": "eng_sign_79"
+            "explanationHtml": "<strong>เฉลยข้อ 2</strong>: ป้ายสละที่นั่งให้ผู้ที่ยืนลำบากมักพบได้บนรถไฟใต้ดิน",
+            "tts": "ป้ายสละที่นั่งให้ผู้ที่ยืนลำบากมักพบได้บนรถไฟใต้ดิน",
+            "diagram": "eng_notice_79"
       },
       {
             "orig": 80,
             "cat": "Reading",
-            "text": "80. What festival is the party? (31 October, witch, monster, skeleton, ghost)",
+            "text": "80. What festival is the party?",
             "choices": [
                   "Thanksgiving",
+                  "Easter",
                   "Halloween",
-                  "Holy week",
-                  "Easter"
+                  "Holy week"
             ],
-            "answer": 1,
-            "explanationHtml": "<strong>เฉลยข้อ 2</strong>: 31 ตุลาคม และชุดผี/แม่มดคือเทศกาล Halloween",
-            "tts": "31 ตุลาคม และชุดผี/แม่มดคือเทศกาล Halloween",
+            "answer": 2,
+            "explanationHtml": "<strong>เฉลยข้อ 3</strong>: ปาร์ตี้คืนวันที่ 31 ตุลาคม แต่งชุดแม่มด ปีศาจ โครงกระดูก หรือผี คือเทศกาล Halloween",
+            "tts": "ปาร์ตี้คืนวันที่ 31 ตุลาคม แต่งชุดแม่มด ปีศาจ โครงกระดูก หรือผี คือเทศกาล Halloween",
             "diagram": "eng_invite_80"
       }
 ];
@@ -1883,8 +1926,14 @@ body {
 
       $("flagBtn").classList.toggle("flagged", state.flags[state.currentIndex]);
       $("flagBtn").textContent = state.flags[state.currentIndex] ? "🚩 ปักหมุดแล้ว" : "🚩 ปักหมุด";
-
-      $("qText").textContent = q.text;
+const partInfo = getPartHeader(q.orig);
+if (partInfo) {
+  $("qPartBanner").innerHTML = `<div class="q-part-title">${partInfo.part}</div><div class="q-part-dir">${partInfo.directions}</div>`;
+  $("qPartBanner").classList.remove("hidden");
+} else {
+  $("qPartBanner").classList.add("hidden");
+}
+      $("qText").innerHTML = q.text;
       $("qDiagram").innerHTML = q.diagram ? (DIAGRAMS[q.diagram] || "") : "";
 
       if (q.subprompt) {
@@ -2304,7 +2353,8 @@ body {
                 btn.type = 'button';
                 btn.className = 'qbar-btn';
                 btn.setAttribute('data-idx', String(idx));
-                btn.textContent = String(idx + 1);
+                var qItem = state.sessionQuestions[idx];
+btn.textContent = String((qItem && qItem.orig) ? qItem.orig : (idx + 1));
                 btn.addEventListener('click', function() {
                   jumpToIndex(idx);
                 });
