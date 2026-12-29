@@ -139,6 +139,7 @@
     .theme-skn1  { --accent-a: #4f46e5; --accent-b: #06b6d4; --soft-bg: #eef2ff; --soft-border: #c7d2fe; --soft-text: #3730a3; }
     .theme-skn2  { --accent-a: #8b5cf6; --accent-b: #ec4899; --soft-bg: #f5f3ff; --soft-border: #ddd6fe; --soft-text: #6d28d9; }
     .theme-eng   { --accent-a: #f43f5e; --accent-b: #fb923c; --soft-bg: #fff1f2; --soft-border: #fecdd3; --soft-text: #be123c; }
+    .theme-sci25 { --accent-a: #2563eb; --accent-b: #06b6d4; --soft-bg: #eff6ff; --soft-border: #bfdbfe; --soft-text: #1d4ed8; }
 
     .exam-card--featured {
       --accent-a: #f59e0b;
@@ -190,6 +191,12 @@
       background: #ffffff;
       color: #4338ca;
       border-color: #c7d2fe;
+    }
+
+    .exam-card .badge-tag {
+      background: #ffffff;
+      color: var(--soft-text);
+      border-color: var(--soft-border);
     }
 
     .exam-card h2 {
@@ -328,9 +335,9 @@
           <div class="exam-top">
             <span class="exam-emoji">📘</span>
             <div class="badge-group">
-            <span class="badge">ชุดที่ 6 • พร้อมสอบ</span>
-             <span class="badge badge-tag">ฉบับที่ 1</span>
-             </div>
+              <span class="badge">ชุดที่ 6 • พร้อมสอบ</span>
+              <span class="badge badge-tag">ฉบับที่ 1</span>
+            </div>
           </div>
           <h2>Suksanari Pre ม.1 (ปี 2569) ห้องเรียนปกติชุดที่ 1</h2>
           <p>แนวข้อสอบเข้า ม.1 โรงเรียนศึกษานารี ครบ 5 วิชาหลัก (คณิตศาสตร์ ภาษาไทย สังคมศึกษาฯ วิทยาศาสตร์ และภาษาอังกฤษ) พร้อมเฉลยละเอียด</p>
@@ -344,9 +351,9 @@
           <div class="exam-top">
             <span class="exam-emoji">📙</span>
             <div class="badge-group">
-            <span class="badge">ชุดที่ 7 • พร้อมสอบ</span>
-             <span class="badge badge-tag">ฉบับที่ 2</span>
-             </div>
+              <span class="badge">ชุดที่ 7 • พร้อมสอบ</span>
+              <span class="badge badge-tag">ฉบับที่ 2</span>
+            </div>
           </div>
           <h2>Suksanari Pre ม.1 (ปี 2569) ห้องเรียนปกติชุดที่ 2</h2>
           <p>แนวข้อสอบเข้า ม.1 โรงเรียนศึกษานารี ครบ 5 วิชาหลัก (คณิตศาสตร์ ภาษาไทย สังคมศึกษาฯ วิทยาศาสตร์ และภาษาอังกฤษ) พร้อมเฉลยละเอียด</p>
@@ -360,9 +367,9 @@
           <div class="exam-top">
             <span class="exam-emoji">🇬🇧</span>
             <div class="badge-group">
-            <span class="badge">ชุดที่ 8 • พร้อมสอบ</span>
-             <span class="badge badge-tag">ฉบับที่ 1</span>
-             </div>
+              <span class="badge">ชุดที่ 8 • พร้อมสอบ</span>
+              <span class="badge badge-tag">ฉบับที่ 1</span>
+            </div>
           </div>
           <h2>ภาษาอังกฤษ สายปัญญารังสิต Pre-Test 2025</h2>
           <p>รวม 4 พาร์ตครบ Vocabulary, Grammar, Language Use และ Reading พร้อมเฉลยละเอียดและเสียงอ่าน</p>
@@ -372,8 +379,8 @@
           </div>
         </a>
 
-<a href="09sw-pretest-2025-math-cards.html" class="exam-card theme-math">         
-   <div class="exam-top">
+        <a href="09sw-pretest-2025-math-cards.html" class="exam-card theme-math">
+          <div class="exam-top">
             <span class="exam-emoji">🏆</span>
             <div class="badge-group">
               <span class="badge">ชุดที่ 9 • แนะนำ</span>
@@ -388,10 +395,9 @@
           </div>
         </a>
 
-
-<!-- ชุดที่ 10 -->
-<a href="10sw-pretest-2026-eng-cards.html" class="exam-card theme-eng">          
-  <div class="exam-top">
+        <!-- ชุดที่ 10 -->
+        <a href="10sw-pretest-2026-eng-cards.html" class="exam-card theme-eng">
+          <div class="exam-top">
             <span class="exam-emoji">🇬🇧</span>
             <div class="badge-group">
               <span class="badge">ชุดที่ 10 • ใหม่ล่าสุด</span>
@@ -406,14 +412,27 @@
           </div>
         </a>
 
-
-
-
+        <!-- ชุดที่ 11 -->
+        <a href="11sw-pretest-2025-sci-cards.html" class="exam-card theme-sci25">
+          <div class="exam-top">
+            <span class="exam-emoji">🔬</span>
+            <div class="badge-group">
+              <span class="badge">ชุดที่ 11 • ใหม่ล่าสุด</span>
+              <span class="badge badge-tag">ฉบับที่ 4</span>
+            </div>
+          </div>
+          <h2>สายปัญญารังสิต Pre-Test 2025 • วิทยาศาสตร์และเทคโนโลยี</h2>
+          <p>สนามสอบเสมือนจริง 40 ข้อ (40 คะแนน) 10 หน้า • สอบวันอาทิตย์ที่ 19 ม.ค. 2568 เวลา 11.50–12.50 น.</p>
+          <div class="exam-meta">
+            <span>40 ข้อ • 40 คะแนน • 60 นาที</span>
+            <span class="go-btn">เข้าทำข้อสอบ →</span>
+          </div>
+        </a>
       </div>
     </main>
   </div>
 
-<script>
+  <script>
     (function () {
       const STORAGE_KEY = "punnisa_exam_done_v1";
       const grid = document.querySelector(".exam-grid");
@@ -463,6 +482,38 @@
     })();
   </script>
 
-  
+  <script>
+    (function () {
+      const PALETTES = [
+        { a: "#10b981", b: "#06b6d4", bg: "#ecfdf5", border: "#a7f3d0", text: "#047857" },
+        { a: "#0ea5e9", b: "#6366f1", bg: "#f0f9ff", border: "#bae6fd", text: "#0369a1" },
+        { a: "#ec4899", b: "#a855f7", bg: "#fdf2f8", border: "#fbcfe8", text: "#be185d" },
+        { a: "#14b8a6", b: "#3b82f6", bg: "#f0fdfa", border: "#99f6e4", text: "#0f766e" },
+        { a: "#f59e0b", b: "#f97316", bg: "#fffbeb", border: "#fde68a", text: "#b45309" },
+        { a: "#4f46e5", b: "#06b6d4", bg: "#eef2ff", border: "#c7d2fe", text: "#3730a3" },
+        { a: "#8b5cf6", b: "#ec4899", bg: "#f5f3ff", border: "#ddd6fe", text: "#6d28d9" },
+        { a: "#f43f5e", b: "#fb923c", bg: "#fff1f2", border: "#fecdd3", text: "#be123c" },
+        { a: "#0d9488", b: "#84cc16", bg: "#f0fdfa", border: "#99f6e4", text: "#0f766e" },
+        { a: "#2563eb", b: "#38bdf8", bg: "#eff6ff", border: "#bfdbfe", text: "#1d4ed8" },
+        { a: "#db2777", b: "#f43f5e", bg: "#fdf2f8", border: "#fbcfe8", text: "#be185d" }
+      ];
+
+      const cards = Array.from(document.querySelectorAll(".exam-grid .exam-card:not(.exam-card--featured)"));
+      const pool = [...PALETTES];
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+
+      cards.forEach((card, idx) => {
+        const p = pool[idx % pool.length];
+        card.style.setProperty("--accent-a", p.a);
+        card.style.setProperty("--accent-b", p.b);
+        card.style.setProperty("--soft-bg", p.bg);
+        card.style.setProperty("--soft-border", p.border);
+        card.style.setProperty("--soft-text", p.text);
+      });
+    })();
+  </script>
 </body>
 </html>

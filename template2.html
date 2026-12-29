@@ -720,7 +720,7 @@
         $("qPartBanner").classList.add("hidden");
       }
 
-      $("qText").innerHTML = q.text;
+     $("qText").innerHTML = (/^\d+\.\s*/.test(q.text) || q.text.includes("\n" + q.orig + ". ")) ? q.text : `${q.orig}. ${q.text}`;
       $("qDiagram").innerHTML = q.diagram ? (DIAGRAMS[q.diagram] || "") : "";
       if (q.subprompt) {
         $("qSubprompt").textContent = q.subprompt;
