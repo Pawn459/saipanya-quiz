@@ -6,7 +6,7 @@
   <title>แบบทดสอบออนไลน์</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-a: #f4f6ff;
@@ -32,22 +32,31 @@
       --radius: 20px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      font-family: "Sarabun", "TH Sarabun New", "TH SarabunPSK", system-ui, sans-serif;
       background: linear-gradient(135deg, var(--bg-a), var(--bg-b));
       color: var(--text);
       min-height: 100vh;
-      line-height: 1.55;
+      font-size: 18px;
+      line-height: 1.65;
       padding: 16px;
       overflow-x: hidden;
     }
 
-    .app {
-      max-width: 980px;
-      margin: 0 auto;
+    *:not(code):not(pre),
+    svg text,
+    svg tspan {
+      font-family: "Sarabun", "TH Sarabun New", "TH SarabunPSK", sans-serif !important;
     }
+
+    button:focus-visible, a:focus-visible, input:focus-visible {
+      outline: 3px solid #4f46e5;
+      outline-offset: 2px;
+    }
+
+    .app { max-width: 980px; margin: 0 auto; }
 
     /* Top Header */
     .topbar {
@@ -58,588 +67,181 @@
       gap: 12px;
       margin-bottom: 16px;
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .brand-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
+      width: 46px; height: 46px; border-radius: 14px;
       background: linear-gradient(135deg, #4f46e5, #8b5cf6);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-size: 24px;
-      box-shadow: 0 6px 16px rgba(91, 76, 245, 0.28);
-      flex-shrink: 0;
+      color: #fff; display: grid; place-items: center; font-size: 24px;
+      box-shadow: 0 6px 16px rgba(91, 76, 245, 0.28); flex-shrink: 0;
     }
-
     .brand-title { font-size: 1.05rem; font-weight: 700; color: #0f172a; line-height: 1.25; }
     .brand-sub { font-size: 0.78rem; color: var(--muted); }
-
-    .header-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .pill-btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 500;
-      padding: 8px 12px;
-      border-radius: 12px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      text-decoration: none;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      appearance: none; border: 1px solid var(--border); background: #fff; color: var(--text);
+      font-family: inherit; font-size: 0.82rem; font-weight: 600; padding: 8px 12px;
+      border-radius: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      text-decoration: none; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
       transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
     }
-
     .pill-btn:hover { border-color: #c7d2fe; transform: translateY(-1px); }
     .pill-btn.active-off { color: var(--muted); background: #f8fafc; }
 
-    /* Cards */
     .card {
-      background: var(--card);
-      border: 1px solid rgba(226, 232, 240, 0.9);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 24px;
+      background: var(--card); border: 1px solid rgba(226, 232, 240, 0.9);
+      border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px;
     }
-
     .hidden { display: none !important; }
 
     /* Start Screen */
     .start-hero { text-align: center; padding: 8px 0 20px; }
-
     .eyebrow {
-      display: inline-block;
-      background: var(--primary-soft);
-      color: #4338ca;
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 5px 14px;
-      border-radius: 999px;
-      margin-bottom: 12px;
+      display: inline-block; background: var(--primary-soft); color: #4338ca;
+      font-size: 0.8rem; font-weight: 600; padding: 5px 14px; border-radius: 999px; margin-bottom: 12px;
     }
-
-    .start-hero h1 {
-      font-size: clamp(1.6rem, 4vw, 2.3rem);
-      font-weight: 700;
-      line-height: 1.3;
-      margin-bottom: 10px;
-    }
-
+    .start-hero h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); font-weight: 700; line-height: 1.3; margin-bottom: 10px; }
     .start-hero h1 span { color: var(--primary); }
     .start-hero p { color: var(--muted); font-size: 0.92rem; max-width: 640px; margin: 0 auto; }
 
-    .mode-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      margin: 18px 0;
-    }
-
+    .mode-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 18px 0; }
     .mode-card {
-      border: 2px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      cursor: pointer;
-      background: #fff;
-      transition: all 0.15s ease;
-      position: relative;
-      text-align: left;
+      border: 2px solid var(--border); border-radius: 16px; padding: 16px; cursor: pointer;
+      background: #fff; transition: all 0.15s ease; position: relative; text-align: left;
     }
-
     .mode-card:hover { border-color: #a5b4fc; }
     .mode-card.selected { border-color: var(--primary); background: #f8f9ff; }
-
     .mode-badge {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 2px 10px;
-      border-radius: 999px;
-      background: var(--primary);
-      color: #fff;
-      display: none;
+      position: absolute; top: 12px; right: 12px; font-size: 0.72rem; font-weight: 600;
+      padding: 2px 10px; border-radius: 999px; background: var(--primary); color: #fff; display: none;
     }
-
     .mode-card.selected .mode-badge { display: inline-block; }
     .mode-icon { font-size: 1.35rem; margin-bottom: 6px; }
     .mode-title { font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
     .mode-desc { font-size: 0.82rem; color: var(--muted); }
 
     .options-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 14px;
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      border-radius: 16px;
-      padding: 14px 16px;
-      margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+      border: 1px solid var(--border); background: #f8fafc; border-radius: 16px; padding: 14px 16px; margin-bottom: 14px;
     }
-
     .count-label { font-size: 0.82rem; font-weight: 600; margin-bottom: 6px; color: #334155; }
     .count-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-
     .count-pill {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 6px 14px;
-      border-radius: 10px;
-      cursor: pointer;
+      border: 1px solid var(--border); background: #fff; color: var(--text); font-family: inherit;
+      font-size: 0.82rem; font-weight: 600; padding: 6px 14px; border-radius: 10px; cursor: pointer;
     }
-
-    .count-pill.selected {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-
-    .toggle-check {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.86rem;
-      font-weight: 500;
-      cursor: pointer;
-      user-select: none;
-    }
-
+    .count-pill.selected { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .toggle-check { display: inline-flex; align-items: center; gap: 8px; font-size: 0.86rem; font-weight: 500; cursor: pointer; user-select: none; }
     .toggle-check input { width: 16px; height: 16px; accent-color: var(--primary); }
-
     .info-note {
-      background: #fefce8;
-      border: 1px solid #fde68a;
-      color: #713f12;
-      font-size: 0.84rem;
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 18px;
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
+      background: #fefce8; border: 1px solid #fde68a; color: #713f12; font-size: 0.84rem;
+      border-radius: 14px; padding: 12px 14px; margin-bottom: 18px; display: flex; gap: 10px; align-items: flex-start;
     }
-
     .primary-cta {
-      width: 100%;
-      border: none;
-      border-radius: 14px;
-      padding: 14px 20px;
-      background: linear-gradient(90deg, var(--primary), var(--primary-2));
-      color: #fff;
-      font-family: inherit;
-      font-size: 1.02rem;
-      font-weight: 700;
-      cursor: pointer;
+      width: 100%; border: none; border-radius: 14px; padding: 14px 20px;
+      background: linear-gradient(90deg, var(--primary), var(--primary-2)); color: #fff;
+      font-family: inherit; font-size: 1.02rem; font-weight: 700; cursor: pointer;
       box-shadow: 0 8px 20px rgba(91, 76, 245, 0.3);
-      transition: transform 0.12s ease, filter 0.15s ease;
     }
-
-    .primary-cta:hover { filter: brightness(1.05); transform: translateY(-1px); }
 
     /* Quiz Header Status */
     .status-bar {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      background: #fff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 12px 16px; margin-bottom: 14px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
     }
-
-    .status-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .status-left, .status-right {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .mode-chip {
-      background: var(--primary-soft);
-      color: #4338ca;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
+    .status-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+    .status-left, .status-right { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .mode-chip { background: var(--primary-soft); color: #4338ca; font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
     .progress-label { font-weight: 700; font-size: 0.96rem; }
-
     .stat-pill {
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
+      font-size: 0.8rem; font-weight: 600; padding: 4px 10px; border-radius: 10px;
+      border: 1px solid var(--border); background: #f8fafc; display: inline-flex; align-items: center; gap: 5px;
     }
-
     .stat-pill.green { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
     .stat-pill.warn { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
-
-    .progress-track {
-      width: 100%;
-      height: 8px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--primary), var(--primary-2));
-      width: 0%;
-      transition: width 0.25s ease;
-    }
+    .progress-track { width: 100%; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--primary-2)); width: 0%; transition: width 0.25s ease; }
 
     /* Question Card */
-    .q-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
+    .q-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .tag-group { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tag {
-      font-size: 0.76rem;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: #f1f5f9;
-      color: #334155;
-    }
+    .tag { font-size: 0.76rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #f1f5f9; color: #334155; }
     .tag.cat { background: #f3e8ff; color: #6d28d9; }
-
     .flag-btn {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: #475569;
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 5px 11px;
-      border-radius: 10px;
-      cursor: pointer;
+      border: 1px solid var(--border); background: #fff; color: #475569; font-family: inherit;
+      font-size: 0.78rem; font-weight: 600; padding: 5px 11px; border-radius: 10px; cursor: pointer;
     }
-
-    .flag-btn.flagged {
-      background: #fef3c7;
-      border-color: #f59e0b;
-      color: #92400e;
+    .flag-btn.flagged { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+    .q-part-banner {
+      background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid var(--primary);
+      border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; color: #0f172a;
     }
-
-    .q-text {
-      font-size: 1.08rem;
-      font-weight: 600;
-      margin-bottom: 14px;
-      color: #0f172a;
-      white-space: pre-line;
-      overflow-wrap: break-word;
-    }
-
-    .q-subprompt {
-      font-size: 1.02rem;
-      font-weight: 600;
-      margin: 14px 0 12px;
-      color: #0f172a;
-      overflow-wrap: break-word;
-    }
-
-    .img-frame {
-      background: #fff;
-      border: 1px solid #cbd5e1;
-      border-radius: 16px;
-      padding: 14px;
-      margin: 12px 0;
-      text-align: center;
-      max-width: 100%;
-      overflow-x: auto;
-    }
-
-    .img-frame svg, .img-frame img {
-      max-width: 100%;
-      height: auto;
-      display: block;
-      margin: 0 auto;
-    }
-
-    .exam-table {
-      width: 100%;
-      max-width: 620px;
-      margin: 12px auto 0;
-      border-collapse: collapse;
-      font-size: 0.92rem;
-      background: #fff;
-    }
-
-    .exam-table th, .exam-table td {
-      border: 1px solid #64748b;
-      padding: 8px 10px;
-      text-align: center;
-    }
-
-    .exam-table th {
-      background: #f1f5f9;
-      font-weight: 700;
-      color: #0f172a;
-    }
+    .q-part-title { font-weight: 700; font-size: 0.96rem; }
+    .q-part-dir { font-size: 0.88rem; color: #334155; margin-top: 2px; }
+    .q-text { font-size: 1.08rem; font-weight: 600; margin-bottom: 14px; color: #0f172a; white-space: pre-line; overflow-wrap: break-word; }
+    .q-subprompt { font-size: 1.02rem; font-weight: 600; margin: 14px 0 12px; color: #0f172a; overflow-wrap: break-word; }
+    .img-frame { background: #fff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 14px; margin: 12px 0; text-align: center; max-width: 100%; overflow-x: auto; }
+    .img-frame svg, .img-frame img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
 
     /* Choices */
-    .choices-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin: 16px 0;
-    }
-
+    .choices-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
     .choice-btn {
-      width: 100%;
-      border: 2px solid var(--border);
-      background: #fff;
-      border-radius: 14px;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-align: left;
-      font-family: inherit;
-      font-size: 0.95rem;
-      color: var(--text);
-      cursor: pointer;
-      transition: all 0.14s ease;
-      position: relative;
+      width: 100%; border: 2px solid var(--border); background: #fff; border-radius: 14px; padding: 12px 14px;
+      display: flex; align-items: center; gap: 12px; text-align: left; font-family: inherit;
+      font-size: 0.95rem; color: var(--text); cursor: pointer; transition: all 0.14s ease;
     }
-
-    .choice-btn:hover:not(:disabled) {
-      border-color: #a5b4fc;
-      background: #f8f9ff;
-    }
-
+    .choice-btn:hover:not(:disabled) { border-color: #a5b4fc; background: #f8f9ff; }
     .choice-btn:disabled { cursor: default; }
-
     .choice-num {
-      width: 30px;
-      height: 30px;
-      border-radius: 10px;
-      background: #f1f5f9;
-      color: #334155;
-      font-weight: 700;
-      font-size: 0.88rem;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
+      width: 30px; height: 30px; border-radius: 10px; background: #f1f5f9; color: #334155;
+      font-weight: 700; font-size: 0.88rem; display: grid; place-items: center; flex-shrink: 0;
     }
-
     .choice-text { flex: 1; line-height: 1.4; overflow-wrap: break-word; }
     .choice-mark { font-size: 1.1rem; font-weight: 700; flex-shrink: 0; display: none; }
-
-    .choice-btn.selected {
-      border-color: var(--primary);
-      background: #eef2ff;
-    }
+    .choice-btn.selected { border-color: var(--primary); background: #eef2ff; }
     .choice-btn.selected .choice-num { background: var(--primary); color: #fff; }
-
-    .choice-btn.correct {
-      border-color: var(--ok-border);
-      background: var(--ok-bg);
-      color: var(--ok-text);
-      font-weight: 600;
-    }
+    .choice-btn.correct { border-color: var(--ok-border); background: var(--ok-bg); color: var(--ok-text); font-weight: 600; }
     .choice-btn.correct .choice-num { background: var(--ok-border); color: #fff; }
     .choice-btn.correct .choice-mark { display: inline-block; color: #059669; }
-
-    .choice-btn.wrong {
-      border-color: var(--bad-border);
-      background: var(--bad-bg);
-      color: var(--bad-text);
-      font-weight: 600;
-    }
+    .choice-btn.wrong { border-color: var(--bad-border); background: var(--bad-bg); color: var(--bad-text); font-weight: 600; }
     .choice-btn.wrong .choice-num { background: var(--bad-border); color: #fff; }
     .choice-btn.wrong .choice-mark { display: inline-block; color: #dc2626; }
-
     .choice-btn.dimmed { opacity: 0.55; }
 
     /* Feedback Box */
     .feedback-box {
-      border-radius: 16px;
-      padding: 16px;
-      margin: 14px 0 18px;
-      border: 1px solid var(--ok-border);
-      background: var(--ok-bg);
-      color: var(--ok-text);
+      border-radius: 16px; padding: 16px; margin: 14px 0 18px;
+      border: 1px solid var(--ok-border); background: var(--ok-bg); color: var(--ok-text);
     }
-
-    .feedback-box.is-wrong {
-      border-color: #fdba74;
-      background: var(--warn-bg);
-      color: var(--warn-text);
-    }
-
-    .feedback-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-
+    .feedback-box.is-wrong { border-color: #fdba74; background: var(--warn-bg); color: var(--warn-text); }
+    .feedback-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
     .feedback-title { font-weight: 700; font-size: 0.98rem; }
     .tts-controls { display: flex; gap: 6px; }
-
     .tts-btn {
-      border: 1px solid rgba(15, 23, 42, 0.16);
-      background: #fff;
-      color: #0f172a;
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 10px;
-      cursor: pointer;
+      border: 1px solid rgba(15, 23, 42, 0.16); background: #fff; color: #0f172a;
+      font-family: inherit; font-size: 0.78rem; font-weight: 600; padding: 5px 10px; border-radius: 10px; cursor: pointer;
     }
-
-    .tts-btn:hover { background: #f8fafc; }
     .feedback-body { font-size: 0.9rem; line-height: 1.6; color: #1e293b; overflow-wrap: break-word; }
-    .feedback-body ul { margin: 6px 0 0 18px; }
-    .feedback-body li { margin-bottom: 3px; }
 
     /* Footer Nav */
-    .q-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding-top: 10px;
-      border-top: 1px solid #f1f5f9;
-    }
-
+    .q-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-top: 10px; border-top: 1px solid #f1f5f9; }
     .nav-right { display: flex; gap: 10px; flex-wrap: wrap; }
-
-    .btn-ghost {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: #334155;
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 600;
-      padding: 10px 16px;
-      border-radius: 12px;
-      cursor: pointer;
-    }
+    .btn-ghost { border: 1px solid var(--border); background: #fff; color: #334155; font-family: inherit; font-size: 0.9rem; font-weight: 600; padding: 10px 16px; border-radius: 12px; cursor: pointer; }
     .btn-ghost:disabled { opacity: 0.45; cursor: not-allowed; }
-
-    .btn-finish {
-      border: 1px solid #fecdd3;
-      background: #fff1f2;
-      color: #e11d48;
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 700;
-      padding: 10px 16px;
-      border-radius: 12px;
-      cursor: pointer;
-    }
-
-    .btn-next {
-      border: none;
-      background: linear-gradient(90deg, var(--primary), var(--primary-2));
-      color: #fff;
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 700;
-      padding: 10px 20px;
-      border-radius: 12px;
-      cursor: pointer;
-    }
-
-    .kb-tip {
-      text-align: center;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 12px;
-    }
+    .btn-finish { border: 1px solid #fecdd3; background: #fff1f2; color: #e11d48; font-family: inherit; font-size: 0.9rem; font-weight: 700; padding: 10px 16px; border-radius: 12px; cursor: pointer; }
+    .btn-next { border: none; background: linear-gradient(90deg, var(--primary), var(--primary-2)); color: #fff; font-family: inherit; font-size: 0.9rem; font-weight: 700; padding: 10px 20px; border-radius: 12px; cursor: pointer; }
+    .kb-tip { text-align: center; font-size: 0.78rem; color: var(--muted); margin-top: 12px; }
 
     /* Result Screen */
-    .res-hero {
-      background: #fff;
-      border: 1px solid #e2e8f0;
-      border-radius: 22px;
-      padding: 28px 20px;
-      text-align: center;
-      margin-bottom: 16px;
-      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
-    }
+    .res-hero { background: #fff; border: 1px solid #e2e8f0; border-radius: 22px; padding: 28px 20px; text-align: center; margin-bottom: 16px; }
     .res-emoji { font-size: 52px; line-height: 1.1; margin-bottom: 8px; }
     .res-title { font-size: 26px; font-weight: 800; color: #0f172a; margin: 0 0 6px; }
     .res-sub { font-size: 14.5px; color: #64748b; margin: 0 0 18px; }
-    .res-score-box {
-      display: inline-flex;
-      align-items: baseline;
-      gap: 8px;
-      background: #f1f5f9;
-      border: 1px solid #e2e8f0;
-      border-radius: 16px;
-      padding: 10px 24px;
-      margin-bottom: 20px;
-    }
+    .res-score-box { display: inline-flex; align-items: baseline; gap: 8px; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 16px; padding: 10px 24px; margin-bottom: 20px; }
     .res-score-big { font-size: 38px; font-weight: 800; color: #4f46e5; line-height: 1; }
     .res-score-total { font-size: 18px; font-weight: 700; color: #64748b; }
-    .res-pct-badge {
-      background: #4f46e5;
-      color: #fff;
-      border-radius: 999px;
-      padding: 3px 10px;
-      font-size: 14px;
-      font-weight: 700;
-      margin-left: 4px;
-    }
-    .res-stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-      max-width: 620px;
-      margin: 0 auto 22px;
-    }
+    .res-pct-badge { background: #4f46e5; color: #fff; border-radius: 999px; padding: 3px 10px; font-size: 14px; font-weight: 700; margin-left: 4px; }
+    .res-stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: 620px; margin: 0 auto 22px; }
     .res-stat-card { border-radius: 14px; padding: 12px 10px; border: 1px solid #e2e8f0; }
     .res-stat-card.ok { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
     .res-stat-card.bad { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
@@ -648,96 +250,24 @@
     .res-stat-label { font-size: 12.5px; font-weight: 600; margin-bottom: 4px; }
     .res-stat-val { font-size: 22px; font-weight: 800; line-height: 1.1; }
     .res-btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-    .res-btn {
-      padding: 11px 20px;
-      border-radius: 12px;
-      font-family: inherit;
-      font-size: 14.5px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      border: none;
-    }
+    .res-btn { padding: 11px 20px; border-radius: 12px; font-family: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; border: none; }
     .res-btn-warn { background: #f59e0b; color: #fff; }
     .res-btn-primary { background: #4f46e5; color: #fff; }
     .res-btn-ghost { background: #fff; color: #1e293b; border: 1px solid #cbd5e1; }
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      background: #fff;
-      border: 1px solid #e2e8f0;
-      border-radius: 16px;
-      padding: 12px 16px;
-      margin: 18px 0 14px;
-    }
+    .filter-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 12px 16px; margin: 18px 0 14px; }
     .filter-btns { display: flex; flex-wrap: wrap; gap: 6px; }
-    .rev-filter-btn {
-      padding: 6px 14px;
-      border-radius: 10px;
-      border: 1px solid #cbd5e1;
-      background: #fff;
-      color: #334155;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    .rev-filter-btn { padding: 6px 14px; border-radius: 10px; border: 1px solid #cbd5e1; background: #fff; color: #334155; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
     .rev-filter-btn.active { background: #4f46e5; color: #fff; border-color: #4f46e5; }
-    .rev-card {
-      background: #fff;
-      border: 1px solid #e2e8f0;
-      border-left: 5px solid #cbd5e1;
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 14px;
-      overflow-wrap: break-word;
-    }
+    .rev-card { background: #fff; border: 1px solid #e2e8f0; border-left: 5px solid #cbd5e1; border-radius: 16px; padding: 16px; margin-bottom: 14px; overflow-wrap: break-word; }
     .rev-card.ok { border-left-color: #10b981; }
     .rev-card.bad { border-left-color: #ef4444; }
-    .rev-opt {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 12px;
-      border-radius: 10px;
-      border: 1px solid #e2e8f0;
-      margin-bottom: 6px;
-      font-size: 14.5px;
-    }
+    .rev-opt { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 10px; border: 1px solid #e2e8f0; margin-bottom: 6px; font-size: 14.5px; }
     .rev-opt.ans { background: #ecfdf5; border-color: #10b981; color: #065f46; font-weight: 600; }
     .rev-opt.picked-bad { background: #fef2f2; border-color: #ef4444; color: #991b1b; }
     .rev-tag { margin-left: auto; font-size: 12px; font-weight: 700; white-space: nowrap; }
-    .rev-exp {
-      background: #eef2ff;
-      border: 1px solid #c7d2fe;
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-top: 10px;
-      font-size: 14px;
-      color: #1e293b;
-    }
-    .rev-exp-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 6px;
-      font-weight: 700;
-      color: #3730a3;
-    }
-    .rev-badge {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-    }
+    .rev-exp { background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 12px; padding: 12px 14px; margin-top: 10px; font-size: 14px; color: #1e293b; }
+    .rev-exp-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; font-weight: 700; color: #3730a3; }
+    .rev-badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; }
     .rev-badge.ok { background: #dcfce7; color: #166534; }
     .rev-badge.bad { background: #fee2e2; color: #991b1b; }
     .rev-badge.skip { background: #f1f5f9; color: #475569; }
@@ -745,113 +275,31 @@
 
     /* Modal */
     .modal-backdrop {
-      position: fixed;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(15, 23, 42, 0.45);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 9999;
-      overflow-y: auto;
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45);
+      display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 9999; overflow-y: auto;
     }
-
-    .modal-card {
-      background: #fff;
-      border-radius: 20px;
-      padding: 22px;
-      width: 100%;
-      max-width: 480px;
-      max-height: 90vh;
-      overflow-y: auto;
-      margin: auto;
-      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
-    }
-
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-
-    .map-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .map-cell {
-      height: 44px;
-      border-radius: 10px;
-      border: 2px solid var(--border);
-      background: #fff;
-      font-family: inherit;
-      font-weight: 700;
-      cursor: pointer;
-      position: relative;
-    }
+    .modal-card { background: #fff; border-radius: 20px; padding: 22px; width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; margin: auto; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25); }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .map-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 8px; margin-bottom: 14px; }
+    .map-cell { height: 44px; border-radius: 10px; border: 2px solid var(--border); background: #fff; font-family: inherit; font-weight: 700; cursor: pointer; position: relative; }
     .map-cell.current { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(91, 76, 245, 0.2); }
     .map-cell.ans { background: #eef2ff; border-color: #818cf8; color: #3730a3; }
     .map-cell.ok { background: #ecfdf5; border-color: var(--ok-border); color: #065f46; }
     .map-cell.bad { background: #fef2f2; border-color: var(--bad-border); color: #991b1b; }
-    .map-cell.flagged::after {
-      content: "🚩";
-      font-size: 10px;
-      position: absolute;
-      top: 1px;
-      right: 2px;
-    }
-
-    .map-legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
+    .map-cell.flagged::after { content: "🚩"; font-size: 10px; position: absolute; top: 1px; right: 2px; }
+    .map-legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.78rem; color: var(--muted); }
 
     /* TV Mode */
     body.tv-mode { font-size: 18px; }
     body.tv-mode .app { max-width: 1220px; }
-    body.tv-mode .tv-active-btn {
-      background: #e0f2fe;
-      border-color: #0284c7;
-      color: #0369a1;
-      font-weight: 700;
-    }
+    body.tv-mode .tv-active-btn { background: #e0f2fe; border-color: #0284c7; color: #0369a1; font-weight: 700; }
     body.tv-mode .q-text, body.tv-mode .q-subprompt { font-size: 1.3rem; }
     body.tv-mode .choice-btn { font-size: 1.12rem; padding: 16px 18px; }
     body.tv-mode .feedback-body { font-size: 1.05rem; }
 
-    @media (max-width: 680px) {
-      .mode-grid, .choices-grid { grid-template-columns: 1fr; }
-      .card { padding: 16px; }
-    }
-    @media (max-width: 600px) {
-      .res-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-  
-    *:not(code):not(pre),
-svg text,
-svg tspan {
-  font-family: "Sarabun", "TH Sarabun New", "TH SarabunPSK", sans-serif !important;
-}
-
-body {
-  font-size: 18px;
-  line-height: 1.65;
-}
+    @media (max-width: 680px) { .mode-grid, .choices-grid { grid-template-columns: 1fr; } .card { padding: 16px; } }
+    @media (max-width: 600px) { .res-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   </style>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 </head>
 <body>
   <div class="app">
@@ -927,9 +375,7 @@ body {
             <button type="button" class="pill-btn" id="mapBtn">🗺️ แผนที่ข้อ</button>
           </div>
         </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="progressFill"></div>
-        </div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
       </div>
 
       <div class="card">
@@ -941,6 +387,7 @@ body {
           <button type="button" class="flag-btn" id="flagBtn">🚩 ปักหมุด</button>
         </div>
 
+        <div class="q-part-banner hidden" id="qPartBanner"></div>
         <div class="q-text" id="qText"></div>
         <div id="qDiagram"></div>
         <div class="q-subprompt hidden" id="qSubprompt"></div>
@@ -982,22 +429,10 @@ body {
           <span id="resScorePct" class="res-pct-badge">0%</span>
         </div>
         <div class="res-stats-grid">
-          <div class="res-stat-card ok">
-            <div class="res-stat-label">ตอบถูก</div>
-            <div id="resCorrect" class="res-stat-val">0</div>
-          </div>
-          <div class="res-stat-card bad">
-            <div class="res-stat-label">ตอบผิด</div>
-            <div id="resWrong" class="res-stat-val">0</div>
-          </div>
-          <div class="res-stat-card skip">
-            <div class="res-stat-label">ไม่ได้ตอบ</div>
-            <div id="resSkip" class="res-stat-val">0</div>
-          </div>
-          <div class="res-stat-card time">
-            <div class="res-stat-label">เวลาที่ใช้</div>
-            <div id="resTime" class="res-stat-val">00:00</div>
-          </div>
+          <div class="res-stat-card ok"><div class="res-stat-label">ตอบถูก</div><div id="resCorrect" class="res-stat-val">0</div></div>
+          <div class="res-stat-card bad"><div class="res-stat-label">ตอบผิด</div><div id="resWrong" class="res-stat-val">0</div></div>
+          <div class="res-stat-card skip"><div class="res-stat-label">ไม่ได้ตอบ</div><div id="resSkip" class="res-stat-val">0</div></div>
+          <div class="res-stat-card time"><div class="res-stat-label">เวลาที่ใช้</div><div id="resTime" class="res-stat-val">00:00</div></div>
         </div>
         <div class="res-btn-row">
           <button type="button" id="retryWrongBtn" class="res-btn res-btn-warn hidden">🔁 ฝึกเฉพาะข้อที่ผิด/ข้าม</button>
@@ -1027,33 +462,25 @@ body {
       </div>
       <div class="map-grid" id="mapGrid"></div>
       <div class="map-legend">
-        <span>⬜ ยังไม่ตอบ</span>
-        <span>🟦 ตอบแล้ว (โหมดสอบ)</span>
-        <span>🟩 ถูก</span>
-        <span>🟥 ผิด</span>
-        <span>🚩 ปักหมุด</span>
+        <span>⬜ ยังไม่ตอบ</span><span>🟦 ตอบแล้ว (โหมดสอบ)</span><span>🟩 ถูก</span><span>🟥 ผิด</span><span>🚩 ปักหมุด</span>
       </div>
     </div>
   </div>
 
   <!-- Confirm Submit Modal -->
-  <div class="modal-backdrop hidden" id="confirmModal">
+  <div class="modal-backdrop hidden" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
     <div class="modal-card" style="text-align:center;">
       <div style="font-size:2rem;margin-bottom:8px;">📋</div>
-      <strong style="font-size:1.1rem;display:block;margin-bottom:6px;">ยืนยันการส่งคำตอบ?</strong>
+      <strong id="confirmTitle" style="font-size:1.1rem;display:block;margin-bottom:6px;">ยืนยันการส่งคำตอบ?</strong>
       <p id="confirmDesc" style="color:var(--muted);font-size:0.9rem;margin-bottom:16px;"></p>
       <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-        <button type="button" class="btn-ghost" id="cancelSubmitBtn" style="margin-right:10px;">กลับไปทำต่อ</button>
+        <button type="button" class="btn-ghost" id="cancelSubmitBtn">กลับไปทำต่อ</button>
         <button type="button" class="btn-next" id="confirmSubmitBtn">ส่งคำตอบเลย</button>
       </div>
     </div>
   </div>
 
   <script>
-
-
-
-
 
     // =========================================================================
     // 1. แผนภาพ SVG รูปภาพ และตาราง
@@ -1078,10 +505,13 @@ body {
 
 
 
-    
     // =========================================================================
     // 3. ระบบควบคุมเกม จับเวลา เสียงเอฟเฟกต์ และเสียงอ่านเฉลย (TTS)
     // =========================================================================
+    function getPartHeader(orig) {
+      return null;
+    }
+
     const state = {
       mode: "practice",
       selectedCount: QUESTIONS.length,
@@ -1097,7 +527,8 @@ body {
       timerId: null,
       examTotalSeconds: 0,
       startTimeMs: 0,
-      finished: false
+      finished: false,
+      lastFocusEl: null
     };
 
     const $ = (id) => document.getElementById(id);
@@ -1145,24 +576,20 @@ body {
           osc.frequency.setValueAtTime(783.99, now + 0.18);
           gain.gain.setValueAtTime(0.14, now);
           gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
-          osc.start(now);
-          osc.stop(now + 0.43);
+          osc.start(now); osc.stop(now + 0.43);
         } else {
           osc.type = "triangle";
           osc.frequency.setValueAtTime(240, now);
           osc.frequency.setValueAtTime(185, now + 0.13);
           gain.gain.setValueAtTime(0.14, now);
           gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
-          osc.start(now);
-          osc.stop(now + 0.36);
+          osc.start(now); osc.stop(now + 0.36);
         }
       } catch (e) {}
     }
 
     function stopSpeech() {
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     }
 
     function cleanForSpeech(str) {
@@ -1170,19 +597,8 @@ body {
       return str
         .replace(/<br\s*\/?>/gi, ", ")
         .replace(/<[^>]+>/g, " ")
-        .replace(/•/g, ", ")
-        .replace(/\|/g, ", ")
-        .replace(/→/g, " ไป ")
-        .replace(/\(\+\s*,\s*\+\)/g, " ต่างฝ่ายต่างได้ประโยชน์ ")
-        .replace(/\(\+\s*,\s*0\)/g, " ฝ่ายหนึ่งได้ประโยชน์ อีกฝ่ายไม่ได้และไม่เสียประโยชน์ ")
-        .replace(/\(\+\s*,\s*-\)/g, " ฝ่ายหนึ่งได้ประโยชน์ อีกฝ่ายเสียประโยชน์ ")
-        .replace(/g\/cm³/g, " กรัมต่อลูกบาศก์เซนติเมตร ")
-        .replace(/°C/g, " องศาเซลเซียส ")
-        .replace(/ΣF/g, " แรงลัพธ์ ")
-        .replace(/</g, " น้อยกว่า ")
-        .replace(/\*/g, "")
-        .replace(/\s+/g, " ")
-        .trim();
+        .replace(/•/g, ", ").replace(/\|/g, ", ").replace(/→/g, " ไป ")
+        .replace(/\*/g, "").replace(/\s+/g, " ").trim();
     }
 
     function speakText(text) {
@@ -1199,9 +615,7 @@ body {
 
     function formatTime(sec) {
       const s = Math.max(0, Math.floor(sec));
-      const m = String(Math.floor(s / 60)).padStart(2, "0");
-      const r = String(s % 60).padStart(2, "0");
-      return `${m}:${r}`;
+      return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
     }
 
     function startTimer() {
@@ -1229,10 +643,7 @@ body {
     }
 
     function stopTimer() {
-      if (state.timerId) {
-        clearInterval(state.timerId);
-        state.timerId = null;
-      }
+      if (state.timerId) { clearInterval(state.timerId); state.timerId = null; }
     }
 
     function shuffleArray(arr) {
@@ -1252,15 +663,10 @@ body {
       stopSpeech();
       let pool = [...QUESTIONS];
       const count = state.selectedCount > 0 ? Math.min(state.selectedCount, pool.length) : pool.length;
-      if (state.shuffle || count < QUESTIONS.length) {
-        pool = shuffleArray(pool);
-      }
+      if (state.shuffle || count < QUESTIONS.length) pool = shuffleArray(pool);
       state.sessionQuestions = pool.slice(0, count).map((q, qIdx) => {
         const rawChoices = q.choices || q.options || [];
-        const mapped = rawChoices.map((text, idx) => ({
-          text,
-          isCorrect: idx === q.answer
-        }));
+        const mapped = rawChoices.map((text, idx) => ({ text, isCorrect: idx === q.answer }));
         const shuffled = shuffleArray(mapped);
         const exp = q.explanationHtml ?? q.explanation ?? "";
         return {
@@ -1282,10 +688,8 @@ body {
       $("startScreen").classList.add("hidden");
       $("resultScreen").classList.add("hidden");
       $("quizScreen").classList.remove("hidden");
-
       $("modeChip").textContent = state.mode === "practice" ? "ฝึกฝน" : "สอบเสมือนจริง";
       $("scorePill").classList.toggle("hidden", state.mode === "exam");
-
       startTimer();
       renderQuestion();
     }
@@ -1303,16 +707,21 @@ body {
       $("progressLabel").textContent = `ข้อ ${state.currentIndex + 1} / ${total}`;
       $("progressFill").style.width = `${((state.currentIndex + 1) / total) * 100}%`;
       $("scorePill").textContent = `ถูก ${countCorrect()}`;
-
       $("qOrigTag").textContent = `ข้อต้นฉบับ #${q.orig}`;
       $("qCatTag").textContent = q.cat;
-
       $("flagBtn").classList.toggle("flagged", state.flags[state.currentIndex]);
       $("flagBtn").textContent = state.flags[state.currentIndex] ? "🚩 ปักหมุดแล้ว" : "🚩 ปักหมุด";
 
-      $("qText").textContent = q.text;
-      $("qDiagram").innerHTML = q.diagram ? (DIAGRAMS[q.diagram] || "") : "";
+      const partInfo = getPartHeader(q.orig);
+      if (partInfo) {
+        $("qPartBanner").innerHTML = `<div class="q-part-title">${partInfo.part}</div><div class="q-part-dir">${partInfo.directions}</div>`;
+        $("qPartBanner").classList.remove("hidden");
+      } else {
+        $("qPartBanner").classList.add("hidden");
+      }
 
+      $("qText").innerHTML = q.text;
+      $("qDiagram").innerHTML = q.diagram ? (DIAGRAMS[q.diagram] || "") : "";
       if (q.subprompt) {
         $("qSubprompt").textContent = q.subprompt;
         $("qSubprompt").classList.remove("hidden");
@@ -1326,29 +735,16 @@ body {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "choice-btn";
-
         let mark = "";
         if (state.mode === "practice" && isPracticeAnswered) {
           btn.disabled = true;
-          if (idx === q.answer) {
-            btn.classList.add("correct");
-            mark = "✅";
-          } else if (idx === userAns && userAns !== q.answer) {
-            btn.classList.add("wrong");
-            mark = "✖";
-          } else {
-            btn.classList.add("dimmed");
-          }
+          if (idx === q.answer) { btn.classList.add("correct"); mark = "✅"; }
+          else if (idx === userAns) { btn.classList.add("wrong"); mark = "✖"; }
+          else btn.classList.add("dimmed");
         } else if (state.mode === "exam" && userAns === idx) {
           btn.classList.add("selected");
         }
-
-        btn.innerHTML = `
-          <span class="choice-num">${idx + 1}</span>
-          <span class="choice-text">${choiceText}</span>
-          <span class="choice-mark">${mark}</span>
-        `;
-
+        btn.innerHTML = `<span class="choice-num">${idx + 1}</span><span class="choice-text">${choiceText}</span><span class="choice-mark">${mark}</span>`;
         btn.addEventListener("click", () => selectChoice(idx));
         grid.appendChild(btn);
       });
@@ -1378,10 +774,7 @@ body {
         const isCorrect = idx === q.answer;
         playSfx(isCorrect);
         renderQuestion();
-        if (state.ttsEnabled) {
-          const prefix = isCorrect ? "เก่งมาก คุณตอบถูก! " : "รอบนี้ยังผิดครับ ";
-          speakText(prefix + q.tts);
-        }
+        if (state.ttsEnabled) speakText((isCorrect ? "เก่งมาก คุณตอบถูก! " : "รอบนี้ยังผิดครับ ") + q.tts);
       } else {
         state.answers[state.currentIndex] = idx;
         renderQuestion();
@@ -1389,6 +782,7 @@ body {
     }
 
     function requestFinish() {
+      state.lastFocusEl = document.activeElement;
       const total = state.sessionQuestions.length;
       const unanswered = state.answers.filter(a => a === null).length;
       const answered = total - unanswered;
@@ -1396,10 +790,15 @@ body {
         ? `คุณตอบแล้ว ${answered} จาก ${total} ข้อ (เหลือยังไม่ได้ตอบ ${unanswered} ข้อ) ต้องการส่งคำตอบเลยหรือไม่?`
         : `ตอบครบทั้ง ${total} ข้อแล้ว! พร้อมดูคะแนนและเฉลยละเอียดไหม?`;
       $("confirmModal").classList.remove("hidden");
+      setTimeout(() => $("confirmSubmitBtn").focus(), 40);
+    }
+
+    function closeConfirmModal() {
+      $("confirmModal").classList.add("hidden");
+      if (state.lastFocusEl && state.lastFocusEl.focus) state.lastFocusEl.focus();
     }
 
     let currentRevFilter = "all";
-
     function renderReviewCards() {
       const reviewList = $("reviewList");
       reviewList.innerHTML = "";
@@ -1422,9 +821,7 @@ body {
         card.className = "rev-card " + (isCorrect ? "ok" : isSkip ? "" : "bad");
         const statusBadge = isCorrect
           ? '<span class="rev-badge ok">✅ ตอบถูก</span>'
-          : isSkip
-          ? '<span class="rev-badge skip">⚪ ไม่ได้ตอบ</span>'
-          : '<span class="rev-badge bad">❌ ตอบผิด</span>';
+          : isSkip ? '<span class="rev-badge skip">⚪ ไม่ได้ตอบ</span>' : '<span class="rev-badge bad">❌ ตอบผิด</span>';
         const optsHtml = q.choices.map((txt, oi) => {
           let cls = "rev-opt", tag = "";
           if (oi === q.answer) { cls += " ans"; tag = '<span class="rev-tag">เฉลยที่ถูก ✓</span>'; }
@@ -1434,7 +831,7 @@ body {
         card.innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
             <div style="display:flex;align-items:center;gap:8px;">
-              <strong style="color:#4338ca;">ข้อ ${i + 1}</strong>
+              <strong style="color:#4338ca;">ข้อ ${q.orig}</strong>
               <span class="rev-badge cat">${q.cat}</span>
               ${state.flags[i] ? '<span>🚩</span>' : ''}
             </div>
@@ -1447,11 +844,10 @@ body {
           <div class="rev-exp">
             <div class="rev-exp-head">
               <span>💡 เหตุผลและคำอธิบาย</span>
-              <button type="button" class="tts-btn review-tts" style="background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:4px 10px;font-size:12.5px;cursor:pointer;">🔊 ฟังเฉลย</button>
+              <button type="button" class="tts-btn review-tts">🔊 ฟังเฉลย</button>
             </div>
             <div>${q.explanationHtml}</div>
-          </div>
-        `;
+          </div>`;
         card.querySelector(".review-tts").addEventListener("click", () => speakText(q.tts));
         reviewList.appendChild(card);
       });
@@ -1467,9 +863,7 @@ body {
 
     function finishQuiz() {
       $("confirmModal").classList.add("hidden");
-      stopTimer();
-      stopSpeech();
-      state.finished = true;
+      stopTimer(); stopSpeech(); state.finished = true;
       const total = state.sessionQuestions.length;
       const elapsedSec = Math.round((Date.now() - state.startTimeMs) / 1000);
       let correct = 0, wrong = 0, skip = 0;
@@ -1495,7 +889,7 @@ body {
       $("resWrong").textContent = wrong;
       $("resSkip").textContent = skip;
       $("resTime").textContent = formatTime(elapsedSec);
-      if ($("retryWrongBtn")) $("retryWrongBtn").classList.toggle("hidden", wrong + skip === 0);
+      $("retryWrongBtn").classList.toggle("hidden", wrong + skip === 0);
       currentRevFilter = "all";
       document.querySelectorAll(".rev-filter-btn").forEach(b => b.classList.toggle("active", b.dataset.filter === "all"));
       renderReviewCards();
@@ -1510,7 +904,7 @@ body {
         const cell = document.createElement("button");
         cell.type = "button";
         cell.className = "map-cell";
-        cell.textContent = i + 1;
+        cell.textContent = String(q.orig);
         if (i === state.currentIndex) cell.classList.add("current");
         if (state.flags[i]) cell.classList.add("flagged");
         const ua = state.answers[i];
@@ -1519,17 +913,13 @@ body {
           else cell.classList.add("ans");
         }
         cell.addEventListener("click", () => {
-          stopSpeech();
-          state.currentIndex = i;
-          $("mapModal").classList.add("hidden");
-          renderQuestion();
+          stopSpeech(); state.currentIndex = i; $("mapModal").classList.add("hidden"); renderQuestion();
         });
         grid.appendChild(cell);
       });
       $("mapModal").classList.remove("hidden");
     }
 
-    // Event Bindings
     document.querySelectorAll(".mode-card").forEach(card => {
       card.addEventListener("click", () => {
         state.mode = card.dataset.mode;
@@ -1537,107 +927,77 @@ body {
         card.classList.add("selected");
       });
     });
-
     $("shuffleCheck").addEventListener("change", (e) => { state.shuffle = e.target.checked; });
-
     $("tvModeBtn").addEventListener("click", () => {
       state.tvMode = !state.tvMode;
       document.body.classList.toggle("tv-mode", state.tvMode);
       $("tvModeBtn").classList.toggle("tv-active-btn", state.tvMode);
       $("tvModeBtn").textContent = `🖥️ โหมดจอทีวี: ${state.tvMode ? "เปิด" : "ปิด"}`;
     });
-
     $("ttsToggleBtn").addEventListener("click", () => {
       state.ttsEnabled = !state.ttsEnabled;
       $("ttsToggleBtn").classList.toggle("active-off", !state.ttsEnabled);
       $("ttsToggleBtn").textContent = `🗣️ อ่านเฉลย: ${state.ttsEnabled ? "เปิด" : "ปิด"}`;
       if (!state.ttsEnabled) stopSpeech();
     });
-
     $("sfxToggleBtn").addEventListener("click", () => {
       state.sfxEnabled = !state.sfxEnabled;
       $("sfxToggleBtn").classList.toggle("active-off", !state.sfxEnabled);
       $("sfxToggleBtn").textContent = state.sfxEnabled ? "🔊 เปิดเสียง" : "🔇 ปิดเสียง";
     });
-
     $("startBtn").addEventListener("click", startQuiz);
-    $("flagBtn").addEventListener("click", () => {
-      state.flags[state.currentIndex] = !state.flags[state.currentIndex];
-      renderQuestion();
-    });
-    $("prevBtn").addEventListener("click", () => {
-      if (state.currentIndex > 0) {
-        stopSpeech();
-        state.currentIndex--;
-        renderQuestion();
-      }
-    });
+    $("flagBtn").addEventListener("click", () => { state.flags[state.currentIndex] = !state.flags[state.currentIndex]; renderQuestion(); });
+    $("prevBtn").addEventListener("click", () => { if (state.currentIndex > 0) { stopSpeech(); state.currentIndex--; renderQuestion(); } });
     $("nextBtn").addEventListener("click", () => {
       stopSpeech();
-      if (state.currentIndex < state.sessionQuestions.length - 1) {
-        state.currentIndex++;
-        renderQuestion();
-      } else {
-        requestFinish();
-      }
+      if (state.currentIndex < state.sessionQuestions.length - 1) { state.currentIndex++; renderQuestion(); }
+      else requestFinish();
     });
     $("finishBtn").addEventListener("click", requestFinish);
-    $("cancelSubmitBtn").addEventListener("click", () => $("confirmModal").classList.add("hidden"));
+    $("cancelSubmitBtn").addEventListener("click", closeConfirmModal);
     $("confirmSubmitBtn").addEventListener("click", finishQuiz);
-
-    $("playTtsBtn").addEventListener("click", () => {
-      speakText(state.sessionQuestions[state.currentIndex].tts);
-    });
+    $("playTtsBtn").addEventListener("click", () => speakText(state.sessionQuestions[state.currentIndex].tts));
     $("stopTtsBtn").addEventListener("click", stopSpeech);
-
     $("mapBtn").addEventListener("click", openMap);
     $("closeMapBtn").addEventListener("click", () => $("mapModal").classList.add("hidden"));
     $("mapModal").addEventListener("click", (e) => { if (e.target === $("mapModal")) $("mapModal").classList.add("hidden"); });
-
     $("retryBtn").addEventListener("click", startQuiz);
     $("retryWrongBtn").addEventListener("click", () => {
       const wrongPool = state.sessionQuestions.filter((q, i) => state.answers[i] !== q.answer);
       if (!wrongPool.length) return;
       stopSpeech();
-      state.mode = "practice";
-      state.sessionQuestions = wrongPool;
+      state.mode = "practice"; state.sessionQuestions = wrongPool;
       state.answers = new Array(wrongPool.length).fill(null);
       state.flags = new Array(wrongPool.length).fill(false);
-      state.currentIndex = 0;
-      state.finished = false;
+      state.currentIndex = 0; state.finished = false;
       $("startScreen").classList.add("hidden");
       $("resultScreen").classList.add("hidden");
       $("quizScreen").classList.remove("hidden");
       $("modeChip").textContent = "ฝึกฝน (แก้ข้อผิด)";
       $("scorePill").classList.remove("hidden");
-      startTimer();
-      renderQuestion();
+      startTimer(); renderQuestion();
     });
     $("backStartBtn").addEventListener("click", () => {
-      stopTimer();
-      stopSpeech();
+      stopTimer(); stopSpeech();
       $("resultScreen").classList.add("hidden");
       $("quizScreen").classList.add("hidden");
       $("startScreen").classList.remove("hidden");
     });
 
-    // Keyboard shortcuts: 1-4 select, Enter next, ArrowLeft/Right navigate
     document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (!$("confirmModal").classList.contains("hidden")) closeConfirmModal();
+        else if (!$("mapModal").classList.contains("hidden")) $("mapModal").classList.add("hidden");
+        return;
+      }
       if ($("quizScreen").classList.contains("hidden")) return;
       if (!$("mapModal").classList.contains("hidden") || !$("confirmModal").classList.contains("hidden")) return;
-      if (e.key >= "1" && e.key <= "4") {
-        selectChoice(parseInt(e.key, 10) - 1);
-      } else if (e.key === "Enter") {
-        e.preventDefault();
-        $("nextBtn").click();
-      } else if (e.key === "ArrowLeft") {
-        $("prevBtn").click();
-      } else if (e.key === "ArrowRight") {
-        $("nextBtn").click();
-      }
+      if (e.key >= "1" && e.key <= "4") selectChoice(parseInt(e.key, 10) - 1);
+      else if (e.key === "Enter") { e.preventDefault(); $("nextBtn").click(); }
+      else if (e.key === "ArrowLeft") $("prevBtn").click();
+      else if (e.key === "ArrowRight") $("nextBtn").click();
     });
 
-    // Init
     if ("speechSynthesis" in window) window.speechSynthesis.getVoices();
     renderCountPills();
 
@@ -1657,7 +1017,7 @@ body {
           '#' + BAR_ID + ' { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:10px 4px 14px; margin:8px 0 12px; border-bottom:1px solid #e2e8f0; }' +
           '.qbar-btn { min-width:42px; height:36px; padding:0 10px; border-radius:10px; border:1.5px solid #cbd5e1; background:#ffffff; color:#1e293b; font-family:inherit; font-size:14px; font-weight:700; cursor:pointer; line-height:1; }' +
           '.qbar-btn:hover { border-color:#6366f1; background:#f8fafc; }' +
-          '.qbar-btn:focus { outline:3px solid #4f46e5; outline-offset:2px; }' +
+          '.qbar-btn:focus-visible { outline:3px solid #4f46e5; outline-offset:2px; }' +
           '.qbar-btn.is-current { border-color:#4f46e5; box-shadow:0 0 0 3px rgba(79,70,229,.14); color:#3730a3; }' +
           '.qbar-btn.is-correct { border-color:#16a34a; background:#f0fdf4; color:#15803d; }' +
           '.qbar-btn.is-wrong { border-color:#ef4444; background:#fef2f2; color:#dc2626; }' +
@@ -1684,15 +1044,11 @@ body {
           var idx = parseInt(b.getAttribute('data-idx'), 10);
           var q = state.sessionQuestions[idx];
           var ua = state.answers[idx];
-
           b.classList.toggle('is-current', idx === state.currentIndex);
           b.classList.remove('is-correct', 'is-wrong', 'is-answered');
           if (ua !== null && ua !== undefined) {
-            if (state.mode === 'practice') {
-              b.classList.add(ua === q.answer ? 'is-correct' : 'is-wrong');
-            } else {
-              b.classList.add('is-answered');
-            }
+            if (state.mode === 'practice') b.classList.add(ua === q.answer ? 'is-correct' : 'is-wrong');
+            else b.classList.add('is-answered');
           }
           b.classList.toggle('is-flagged', Boolean(state.flags[idx]));
         }
@@ -1705,9 +1061,7 @@ body {
           var quizScreen = document.getElementById('quizScreen');
           if (!quizScreen || quizScreen.classList.contains('hidden')) return;
           if (!state.sessionQuestions || !state.sessionQuestions.length) return;
-
           injectStyle();
-
           var bar = document.getElementById(BAR_ID);
           if (!bar) {
             bar = document.createElement('div');
@@ -1715,13 +1069,9 @@ body {
             bar.setAttribute('role', 'navigation');
             bar.setAttribute('aria-label', 'เลือกข้อสอบ');
             var anchor = quizScreen.querySelector('.status-bar') || quizScreen.firstElementChild;
-            if (anchor && anchor.parentNode) {
-              anchor.parentNode.insertBefore(bar, anchor);
-            } else {
-              quizScreen.insertBefore(bar, quizScreen.firstChild);
-            }
+            if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(bar, anchor);
+            else quizScreen.insertBefore(bar, quizScreen.firstChild);
           }
-
           if (bar.childElementCount !== state.sessionQuestions.length) {
             bar.innerHTML = '';
             for (var i = 0; i < state.sessionQuestions.length; i++) {
@@ -1730,18 +1080,15 @@ body {
                 btn.type = 'button';
                 btn.className = 'qbar-btn';
                 btn.setAttribute('data-idx', String(idx));
-                btn.textContent = String(idx + 1);
-                btn.addEventListener('click', function() {
-                  jumpToIndex(idx);
-                });
+                var qItem = state.sessionQuestions[idx];
+                btn.textContent = String((qItem && qItem.orig) ? qItem.orig : (idx + 1));
+                btn.addEventListener('click', function() { jumpToIndex(idx); });
                 bar.appendChild(btn);
               })(i);
             }
           }
           syncCurrent();
-        } finally {
-          isBuilding = false;
-        }
+        } finally { isBuilding = false; }
       }
 
       var quizScreen = document.getElementById('quizScreen');
@@ -1752,7 +1099,6 @@ body {
         });
         obs.observe(quizScreen, { attributes: true, attributeFilter: ['class'] });
       }
-
       document.addEventListener('click', function(e) {
         var el = e.target;
         while (el && el !== document) {
@@ -1763,14 +1109,8 @@ body {
           el = el.parentNode;
         }
       }, false);
-
       var startBtn = document.getElementById('startBtn');
-      if (startBtn) {
-        startBtn.addEventListener('click', function() {
-          setTimeout(buildBar, 60);
-        });
-      }
-
+      if (startBtn) startBtn.addEventListener('click', function() { setTimeout(buildBar, 60); });
       setTimeout(buildBar, 120);
     })();
   </script>
