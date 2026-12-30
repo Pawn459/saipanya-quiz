@@ -664,38 +664,64 @@
       `,
       q27_sky_chart: `
         <div class="img-frame">
-          <svg viewBox="0 0 640 430" width="100%" style="max-width: 600px;" role="img" aria-label="ทรงกลมฟ้าแสดงตำแหน่งดาว A">
-            <text x="320" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">จุดเหนือศีรษะ</text>
-            <line x1="320" y1="45" x2="320" y2="92" stroke="#0f172a" stroke-width="2.5"/>
-            <polygon points="320,96 314,84 326,84" fill="#0f172a"/>
+          <svg viewBox="0 0 700 525" width="100%" style="max-width: 640px;" role="img" aria-label="ทรงกลมฟ้าแสดงตำแหน่งดาว A">
+            <!-- จุดเหนือศีรษะ -->
+            <text x="340" y="48" text-anchor="middle" font-size="25" font-weight="700" fill="#0f172a">จุดเหนือศีรษะ</text>
+            <line x1="340" y1="60" x2="340" y2="117" stroke="#0f172a" stroke-width="3.2"/>
+            <polygon points="340,124 332,108 348,108" fill="#0f172a"/>
 
-            <path d="M 110 275 A 210 175 0 0 1 530 275" fill="none" stroke="#0f172a" stroke-width="3"/>
-            <ellipse cx="320" cy="275" rx="210" ry="62" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-dasharray="7 6"/>
+            <!-- โครงทรงกลมฟ้า (ทึบ) และเส้นขอบฟ้า (ประ) -->
+            <path d="M 133 354 A 207 225 0 0 1 547 354" fill="none" stroke="#0f172a" stroke-width="3.4"/>
+            <ellipse cx="340" cy="354" rx="207" ry="104" fill="none" stroke="#0f172a" stroke-width="3" stroke-dasharray="10 6"/>
 
-            <line x1="110" y1="275" x2="530" y2="275" stroke="#0f172a" stroke-width="2.2" stroke-dasharray="6 5"/>
-            <line x1="255" y1="229" x2="385" y2="321" stroke="#0f172a" stroke-width="2.2" stroke-dasharray="6 5"/>
-            <line x1="320" y1="98" x2="320" y2="337" stroke="#0f172a" stroke-width="2.5"/>
+            <!-- แกนตะวันตก - ตะวันออก (ประ) -->
+            <line x1="133" y1="354" x2="547" y2="354" stroke="#0f172a" stroke-width="2.6" stroke-dasharray="9 5"/>
 
-            <path d="M 320 98 Q 455 180 452 332" fill="none" stroke="#0f172a" stroke-width="2.2"/>
-            <line x1="320" y1="275" x2="448" y2="166" stroke="#0f172a" stroke-width="2.2"/>
+            <!-- แกนเหนือ - ใต้ (ประ ผ่าน O) -->
+            <line x1="297" y1="252.3" x2="383" y2="455.7" stroke="#0f172a" stroke-width="2.6" stroke-dasharray="9 5"/>
 
-            <text x="275" y="216" font-size="20" font-weight="700" fill="#0f172a">30°</text>
-            <text x="356" y="346" font-size="20" font-weight="700" fill="#0f172a">30°</text>
-            <text x="303" y="302" font-size="20" font-weight="700" fill="#0f172a">O</text>
+            <!-- แกนดิ่งจากจุดเหนือศีรษะหยุดแค่จุด O -->
+            <line x1="340" y1="129" x2="340" y2="354" stroke="#0f172a" stroke-width="2.6" stroke-dasharray="9 5"/>
 
-            <polygon points="448,144 455,159 471,161 459,172 462,188 448,180 434,188 437,172 425,161 441,159" fill="#0f172a"/>
-            <line x1="538" y1="158" x2="476" y2="165" stroke="#0f172a" stroke-width="2.5"/>
-            <polygon points="472,165 484,159 485,171" fill="#0f172a"/>
-            <text x="545" y="165" font-size="22" font-weight="700" fill="#0f172a">ดาว A</text>
+            <!-- เส้นฉายจาก O ไปจุดตกของดาว A บนเส้นขอบฟ้า (ประ) -->
+            <line x1="340" y1="354" x2="488.9" y2="426.2" stroke="#0f172a" stroke-width="2.6" stroke-dasharray="9 5"/>
 
-            <text x="246" y="216" text-anchor="end" font-size="20" font-weight="700" fill="#0f172a">ทิศเหนือ</text>
-            <text x="538" y="284" font-size="20" font-weight="700" fill="#0f172a">ทิศตะวันออก</text>
-            <text x="102" y="284" text-anchor="end" font-size="20" font-weight="700" fill="#0f172a">ทิศตะวันตก</text>
-            <text x="394" y="342" text-anchor="start" font-size="20" font-weight="700" fill="#0f172a">ทิศใต้</text>
+            <!-- เส้นโค้งเมริเดียนของดาว A (ผ่านศูนย์กลางดาว A และชนขอบฟ้าที่ 488.9, 426.2 พอดี) -->
+            <path d="M 340 129 Q 486.7 205 488.9 426.2" fill="none" stroke="#0f172a" stroke-width="3.2"/>
 
-            <line x1="158" y1="366" x2="215" y2="322" stroke="#0f172a" stroke-width="2.2"/>
-            <polygon points="219,319 206,322 213,331" fill="#0f172a"/>
-            <text x="150" y="380" text-anchor="end" font-size="20" font-weight="700" fill="#0f172a">เส้นขอบฟ้า</text>
+            <!-- เส้นเล็งทึบจาก O ไปดาว A -->
+            <line x1="340" y1="354" x2="425" y2="200" stroke="#0f172a" stroke-width="3.2"/>
+
+            <!-- มุม 30° ด้านบน (ระหว่างแกนดิ่งกับดาว A) -->
+            <path d="M 340 216 A 138 138 0 0 1 406.7 233.2" fill="none" stroke="#0f172a" stroke-width="2.6"/>
+            <text x="366" y="244" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">30°</text>
+
+            <!-- มุม 30° ด้านล่าง (โค้งออกด้านนอกระหว่างแกนทิศใต้กับเส้นฉายดาว A) -->
+            <path d="M 373.5 433.2 A 86 86 0 0 0 417.4 391.5" fill="none" stroke="#0f172a" stroke-width="2.6"/>
+            <text x="382" y="403" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">30°</text>
+
+            <!-- จุดสังเกต O -->
+            <text x="328" y="378" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">O</text>
+
+            <!-- ดาว A -->
+            <polygon
+              points="425,175 430.9,191.9 448.8,192.3 434.5,203.1 439.7,220.2 425,210 410.3,220.2 415.5,203.1 401.2,192.3 419.1,191.9"
+              fill="#0f172a"
+            />
+            <line x1="550" y1="184" x2="461" y2="191.5" stroke="#0f172a" stroke-width="3.2"/>
+            <polygon points="454,192 468.3,183.8 469.5,197.8" fill="#0f172a"/>
+            <text x="560" y="191" font-size="25" font-weight="700" fill="#0f172a">ดาว A</text>
+
+            <!-- ป้ายทิศทั้ง 4 -->
+            <text x="278" y="238" text-anchor="middle" font-size="23" font-weight="700" fill="#0f172a">ทิศเหนือ</text>
+            <text x="118" y="362" text-anchor="end" font-size="23" font-weight="700" fill="#0f172a">ทิศตะวันตก</text>
+            <text x="562" y="362" text-anchor="start" font-size="23" font-weight="700" fill="#0f172a">ทิศตะวันออก</text>
+            <text x="383" y="492" text-anchor="middle" font-size="23" font-weight="700" fill="#0f172a">ทิศใต้</text>
+
+            <!-- เส้นขอบฟ้า -->
+            <line x1="156" y1="474" x2="196" y2="437" stroke="#0f172a" stroke-width="3"/>
+            <polygon points="201.5,432 185.8,437.1 195.2,447.3" fill="#0f172a"/>
+            <text x="148" y="502" text-anchor="middle" font-size="23" font-weight="700" fill="#0f172a">เส้นขอบฟ้า</text>
           </svg>
         </div>
       `,
@@ -718,41 +744,158 @@
       `,
       q30_eclipse_sim: `
         <div class="img-frame">
-          <svg viewBox="0 0 470 210" width="470" height="210" aria-label="แบบจำลองสุริยุปราคา">
-            <rect x="12" y="10" width="320" height="190" fill="none" stroke="#0f172a" stroke-width="2"/>
-            <circle cx="95" cy="105" r="18" fill="#fff" stroke="#0f172a" stroke-width="2"/><text x="95" y="110" text-anchor="middle" font-size="14" font-weight="700">D</text>
-            <circle cx="48" cy="105" r="16" fill="#fff" stroke="#0f172a" stroke-width="2"/><text x="48" y="110" text-anchor="middle" font-size="14" font-weight="700">C</text>
-            <circle cx="178" cy="105" r="18" fill="#fff" stroke="#0f172a" stroke-width="2"/><text x="178" y="110" text-anchor="middle" font-size="14" font-weight="700">A</text>
-            <circle cx="95" cy="175" r="16" fill="#fff" stroke="#0f172a" stroke-width="2"/><text x="95" y="180" text-anchor="middle" font-size="14" font-weight="700">B</text>
-            <ellipse cx="282" cy="105" rx="36" ry="20" fill="#fff" stroke="#0f172a" stroke-width="2"/><text x="282" y="110" text-anchor="middle" font-size="13" font-weight="700">ดวงอาทิตย์</text>
+          <svg viewBox="0 0 560 330" width="100%" style="max-width: 560px;" role="img" aria-label="แบบจำลองตำแหน่งดาวสำหรับการเกิดสุริยุปราคา">
+            <!-- กรอบสี่เหลี่ยม -->
+            <rect x="20" y="15" width="520" height="300" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+
+            <!-- ดาว D (อยู่ตรงเหนือ C) -->
+            <circle cx="108" cy="72" r="28" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+            <text x="108" y="79" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">D</text>
+
+            <!-- ดาว C (แนวนอนเดียวกับ A และดวงอาทิตย์) -->
+            <circle cx="108" cy="165" r="28" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+            <text x="108" y="172" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">C</text>
+
+            <!-- ดาว A (อยู่ระหว่าง C กับดวงอาทิตย์) -->
+            <circle cx="232" cy="165" r="28" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+            <text x="232" y="172" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">A</text>
+
+            <!-- ดาว B (อยู่ตรงใต้ A) -->
+            <circle cx="232" cy="258" r="28" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+            <text x="232" y="265" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">B</text>
+
+            <!-- ดวงอาทิตย์ -->
+            <polygon
+              points="415,77 429.5,110.9 459,88.8 454.6,125.4 491.2,121 469.1,150.5 503,165 469.1,179.5 491.2,209 454.6,204.6 459,241.2 429.5,219.1 415,253 400.5,219.1 371,241.2 375.4,204.6 338.8,209 360.9,179.5 327,165 360.9,150.5 338.8,121 375.4,125.4 371,88.8 400.5,110.9"
+              fill="#ffffff"
+              stroke="#0f172a"
+              stroke-width="2.2"
+              stroke-linejoin="miter"
+            />
+            <circle cx="415" cy="165" r="49" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>
+            <text x="415" y="171" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">ดวงอาทิตย์</text>
           </svg>
         </div>
       `,
       q33_scratch_blocks: `
         <div class="img-frame">
-          <div style="display:grid;grid-template-columns:repeat(2,minmax(180px,1fr));gap:16px;text-align:left;font-size:14px;">
-            <div style="border:1px solid #cbd5e1;border-radius:12px;padding:12px;background:#f8fafc;">
-              <strong>1.</strong><br>
-              <div style="margin-top:6px;line-height:1.9;">Hello!<br>Hello!<br>Hello!<br>Hello!<br>Hello!</div>
-            </div>
-            <div style="border:1px solid #cbd5e1;border-radius:12px;padding:12px;background:#f8fafc;">
-              <strong>2.</strong><br>
-              <div style="margin-top:6px;background:#f59e0b;color:#fff;padding:8px 10px;border-radius:8px;">
-                ทำซ้ำ <b>5</b> ครั้ง
-                <div style="background:#a855f7;margin:6px 0;padding:6px 8px;border-radius:6px;">พูดว่า <b>Hello!</b> เป็นเวลา <b>2</b> วินาที</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;text-align:left;font-size:14px;line-height:1.3;">
+
+            <!-- แบบที่ 1 -->
+            <div style="border:1.5px solid #cbd5e1;border-radius:14px;padding:12px 14px;background:#f8fafc;">
+              <div style="font-weight:700;font-size:15px;color:#0f172a;margin-bottom:10px;">1.</div>
+              <div style="display:flex;flex-direction:column;align-items:flex-start;">
+                <div style="display:inline-flex;align-items:center;gap:4px;background:#ffbf00;border:1.5px solid #cc9900;color:#1e293b;font-weight:700;padding:6px 14px 5px;border-radius:18px 18px 5px 5px;">
+                  เมื่อคลิก
+                  <svg viewBox="0 0 20 20" style="display:inline-block;margin:0 2px;vertical-align:middle;width:16px;height:16px;flex-shrink:0;" aria-hidden="true">
+                    <rect x="3" y="2" width="2.2" height="16" rx="1" fill="#45993d"/>
+                    <path d="M5 3 C8 1.5, 11 5.5, 16 3.5 L16 11 C11 13, 8 9, 5 10.5 Z" fill="#4cbf56" stroke="#3c9e44" stroke-width="0.8"/>
+                  </svg>
+                </div>
+                <div style="display:inline-flex;align-items:center;gap:5px;background:#9966ff;border:1.5px solid #774dcb;color:#fff;font-weight:700;padding:5px 12px;border-radius:5px;margin-top:-1px;">
+                  พูด <span style="background:#fff;color:#0f172a;border-radius:999px;padding:1px 9px;font-weight:600;line-height:1.25;">Hello!</span>
+                </div>
+                <div style="display:inline-flex;align-items:center;gap:5px;background:#9966ff;border:1.5px solid #774dcb;color:#fff;font-weight:700;padding:5px 12px;border-radius:5px;margin-top:-1px;">
+                  พูด <span style="background:#fff;color:#0f172a;border-radius:999px;padding:1px 9px;font-weight:600;line-height:1.25;">Hello!</span>
+                </div>
+                <div style="display:inline-flex;align-items:center;gap:5px;background:#9966ff;border:1.5px solid #774dcb;color:#fff;font-weight:700;padding:5px 12px;border-radius:5px;margin-top:-1px;">
+                  พูด <span style="background:#fff;color:#0f172a;border-radius:999px;padding:1px 9px;font-weight:600;line-height:1.25;">Hello!</span>
+                </div>
+                <div style="display:inline-flex;align-items:center;gap:5px;background:#9966ff;border:1.5px solid #774dcb;color:#fff;font-weight:700;padding:5px 12px;border-radius:5px;margin-top:-1px;">
+                  พูด <span style="background:#fff;color:#0f172a;border-radius:999px;padding:1px 9px;font-weight:600;line-height:1.25;">Hello!</span>
+                </div>
+                <div style="display:inline-flex;align-items:center;gap:5px;background:#9966ff;border:1.5px solid #774dcb;color:#fff;font-weight:700;padding:5px 12px;border-radius:5px;margin-top:-1px;">
+                  พูด <span style="background:#fff;color:#0f172a;border-radius:999px;padding:1px 9px;font-weight:600;line-height:1.25;">Hello!</span>
+                </div>
               </div>
             </div>
-            <div style="border:1px solid #cbd5e1;border-radius:12px;padding:12px;background:#f8fafc;">
-              <strong>3.</strong><br>
-              <div style="margin-top:6px;background:#a855f7;color:#fff;padding:8px 10px;border-radius:8px;">พูดว่า <b>5</b></div>
-            </div>
-            <div style="border:1px solid #cbd5e1;border-radius:12px;padding:12px;background:#f8fafc;">
-              <strong>4.</strong><br>
-              <div style="margin-top:6px;background:#f59e0b;color:#fff;padding:8px 10px;border-radius:8px;">
-                ทำซ้ำ <b>10</b> ครั้ง
-                <div style="background:#a855f7;margin:6px 0;padding:6px 8px;border-radius:6px;">พูดว่า <b>Hello!</b></div>
+
+            <!-- แบบที่ 2 -->
+            <div style="border:1.5px solid #cbd5e1;border-radius:14px;padding:12px 14px;background:#f8fafc;">
+              <div style="font-weight:700;font-size:15px;color:#0f172a;margin-bottom:10px;">2.</div>
+              <div style="display:flex;flex-direction:column;align-items:flex-start;">
+                <div style="display:inline-flex;align-items:center;gap:4px;background:#ffbf00;border:1.5px solid #cc9900;color:#1e293b;font-weight:700;padding:6px 14px 5px;border-radius:18px 18px 5px 5px;">
+                  เมื่อคลิก
+                  <svg viewBox="0 0 20 20" style="display:inline-block;margin:0 2px;vertical-align:middle;width:16px;height:16px;flex-shrink:0;" aria-hidden="true">
+                    <rect x="3" y="2" width="2.2" height="16" rx="1" fill="#45993d"/>
+                    <path d="M5 3 C8 1.5, 11 5.5, 16 3.5 L16 11 C11 13, 8 9, 5 10.5 Z" fill="#4cbf56" stroke="#3c9e44" stroke-width="0.8"/>
+                  </svg>
+                </div>
+                <div style="width:100%;max-width:340px;">
+                  <div style="display:flex;align-items:center;gap:5px;background:#ff9f1c;border:1.5px solid #cf8b17;border-radius:5px 5px 5px 0;padding:6px 12px;margin-top:-1px;color:#fff;font-weight:700;text-shadow:0 1px 1px rgba(0,0,0,0.22);">
+                    ทำซ้ำ <span style="background:#fff;color:#0f172a;border-radius:999px;padding:1px 10px;font-weight:700;line-height:1.25;text-shadow:none;">5</span>
+                  </div>
+                  <div style="display:flex;align-items:stretch;">
+                    <div style="width:16px;flex-shrink:0;background:#ff9f1c;border-left:1.5px solid #cf8b17;border-right:1.5px solid #cf8b17;"></div>
+                    <div style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;padding:0;margin-left:-1px;">
+                      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:5px;background:#9966ff;border:1.5px solid #774dcb;color:#fff;font-weight:700;padding:5px 10px;border-radius:5px;width:100%;">
+                        พูด <span style="background:#fff;color:#0f172a;border-radius:999px;padding:1px 8px;font-weight:600;line-height:1.25;">Hello!</span> เป็นเวลา <span style="background:#fff;color:#0f172a;border-radius:999px;padding:1px 8px;font-weight:600;line-height:1.25;">2</span> วินาที
+                      </div>
+                      <div style="display:inline-flex;align-items:center;gap:5px;background:#ff9f1c;border:1.5px solid #cf8b17;color:#fff;font-weight:700;padding:5px 10px;border-radius:5px;margin-top:-1px;text-shadow:0 1px 1px rgba(0,0,0,0.22);">
+                        รอ <span style="background:#fff;color:#0f172a;border-radius:999px;padding:1px 8px;font-weight:700;line-height:1.25;text-shadow:none;">2</span> วินาที
+                      </div>
+                    </div>
+                  </div>
+                  <div style="display:flex;justify-content:flex-end;align-items:center;background:#ff9f1c;border:1.5px solid #cf8b17;border-radius:0 5px 5px 5px;height:20px;padding-right:10px;">
+                    <svg viewBox="0 0 20 20" style="display:inline-block;margin:0;width:13px;height:13px;flex-shrink:0;" aria-hidden="true">
+                      <path d="M5.79 13.54 A5.5 5.5 0 1 0 11.42 4.69" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+                      <polygon points="8.6,4.2 11.8,2.3 11.8,7.1" fill="#fff"/>
+                    </svg>
+                  </div>
+                </div>
               </div>
             </div>
+
+            <!-- แบบที่ 3 -->
+            <div style="border:1.5px solid #cbd5e1;border-radius:14px;padding:12px 14px;background:#f8fafc;">
+              <div style="font-weight:700;font-size:15px;color:#0f172a;margin-bottom:10px;">3.</div>
+              <div style="display:flex;flex-direction:column;align-items:flex-start;">
+                <div style="display:inline-flex;align-items:center;gap:4px;background:#ffbf00;border:1.5px solid #cc9900;color:#1e293b;font-weight:700;padding:6px 14px 5px;border-radius:18px 18px 5px 5px;">
+                  เมื่อคลิก
+                  <svg viewBox="0 0 20 20" style="display:inline-block;margin:0 2px;vertical-align:middle;width:16px;height:16px;flex-shrink:0;" aria-hidden="true">
+                    <rect x="3" y="2" width="2.2" height="16" rx="1" fill="#45993d"/>
+                    <path d="M5 3 C8 1.5, 11 5.5, 16 3.5 L16 11 C11 13, 8 9, 5 10.5 Z" fill="#4cbf56" stroke="#3c9e44" stroke-width="0.8"/>
+                  </svg>
+                </div>
+                <div style="display:inline-flex;align-items:center;gap:5px;background:#ff9f1c;border:1.5px solid #cf8b17;color:#fff;font-weight:700;padding:5px 12px;border-radius:5px;margin-top:-1px;text-shadow:0 1px 1px rgba(0,0,0,0.22);">
+                  รอ <span style="background:#fff;color:#0f172a;border-radius:999px;padding:1px 9px;font-weight:700;line-height:1.25;text-shadow:none;">5</span> วินาที
+                </div>
+              </div>
+            </div>
+
+            <!-- แบบที่ 4 -->
+            <div style="border:1.5px solid #cbd5e1;border-radius:14px;padding:12px 14px;background:#f8fafc;">
+              <div style="font-weight:700;font-size:15px;color:#0f172a;margin-bottom:10px;">4.</div>
+              <div style="display:flex;flex-direction:column;align-items:flex-start;">
+                <div style="display:inline-flex;align-items:center;gap:4px;background:#ffbf00;border:1.5px solid #cc9900;color:#1e293b;font-weight:700;padding:6px 14px 5px;border-radius:18px 18px 5px 5px;">
+                  เมื่อคลิก
+                  <svg viewBox="0 0 20 20" style="display:inline-block;margin:0 2px;vertical-align:middle;width:16px;height:16px;flex-shrink:0;" aria-hidden="true">
+                    <rect x="3" y="2" width="2.2" height="16" rx="1" fill="#45993d"/>
+                    <path d="M5 3 C8 1.5, 11 5.5, 16 3.5 L16 11 C11 13, 8 9, 5 10.5 Z" fill="#4cbf56" stroke="#3c9e44" stroke-width="0.8"/>
+                  </svg>
+                </div>
+                <div style="width:100%;max-width:340px;">
+                  <div style="display:flex;align-items:center;gap:5px;background:#ff9f1c;border:1.5px solid #cf8b17;border-radius:5px 5px 5px 0;padding:6px 12px;margin-top:-1px;color:#fff;font-weight:700;text-shadow:0 1px 1px rgba(0,0,0,0.22);">
+                    ทำซ้ำ <span style="background:#fff;color:#0f172a;border-radius:999px;padding:1px 10px;font-weight:700;line-height:1.25;text-shadow:none;">10</span>
+                  </div>
+                  <div style="display:flex;align-items:stretch;">
+                    <div style="width:16px;flex-shrink:0;background:#ff9f1c;border-left:1.5px solid #cf8b17;border-right:1.5px solid #cf8b17;"></div>
+                    <div style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;padding:0;margin-left:-1px;">
+                      <div style="display:inline-flex;align-items:center;gap:5px;background:#9966ff;border:1.5px solid #774dcb;color:#fff;font-weight:700;padding:5px 10px;border-radius:5px;width:100%;">
+                        พูด <span style="background:#fff;color:#0f172a;border-radius:999px;padding:1px 8px;font-weight:600;line-height:1.25;">Hello!</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div style="display:flex;justify-content:flex-end;align-items:center;background:#ff9f1c;border:1.5px solid #cf8b17;border-radius:0 5px 5px 5px;height:20px;padding-right:10px;">
+                    <svg viewBox="0 0 20 20" style="display:inline-block;margin:0;width:13px;height:13px;flex-shrink:0;" aria-hidden="true">
+                      <path d="M5.79 13.54 A5.5 5.5 0 1 0 11.42 4.69" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+                      <polygon points="8.6,4.2 11.8,2.3 11.8,7.1" fill="#fff"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
       `
